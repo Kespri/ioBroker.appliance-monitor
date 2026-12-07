@@ -17,6 +17,7 @@ tells you when the appliance will be finished.
 
 ## Contents
 
+- [Supported devices](#supported-devices)
 - [Installation](#installation)
 - [Languages](#languages)
 - [Set up the first appliance](#set-up-the-first-appliance)
@@ -33,6 +34,18 @@ tells you when the appliance will be finished.
 - [Development](#development)
 - [Changelog](#changelog)
 - [License](#license)
+
+## Supported devices
+
+The adapter works with any datapoint that reports the power in watts, or with a status datapoint of the appliance.
+Tested and common examples:
+
+| Device | Manufacturer | ioBroker adapter |
+| --- | --- | --- |
+| Homematic IP switch and measurement plug HmIP-PSM(-CH), tested | [eQ-3 Homematic IP](https://homematic-ip.com) | [hm-rpc](https://github.com/ioBroker/ioBroker.hm-rpc) |
+| Shelly Plug S and other Shelly devices with power metering | [Shelly](https://www.shelly.com) | [shelly](https://github.com/iobroker-community-adapters/ioBroker.shelly) |
+| Plugs with Tasmota firmware | [Tasmota](https://tasmota.github.io/docs/) | [sonoff](https://github.com/ioBroker/ioBroker.sonoff) |
+| Appliances with Home Connect (status instead of power) | [Home Connect](https://www.home-connect.com) | [homeconnect](https://github.com/iobroker-community-adapters/ioBroker.homeconnect) |
 
 ## Installation
 

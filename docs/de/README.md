@@ -17,6 +17,7 @@ sagt, wann das Gerät voraussichtlich fertig ist.
 
 ## Inhalt
 
+- [Unterstützte Geräte](#unterstützte-geräte)
 - [Installation](#installation)
 - [Sprachen](#sprachen)
 - [Erstes Gerät einrichten](#erstes-gerät-einrichten)
@@ -31,6 +32,18 @@ sagt, wann das Gerät voraussichtlich fertig ist.
 - [Anknüpfen mit Skript oder Szene](#anknüpfen-mit-skript-oder-szene)
 - [Apple Home und Google Home](#apple-home-und-google-home)
 - [Entwickeln](#entwickeln)
+
+## Unterstützte Geräte
+
+Der Adapter arbeitet mit jedem Datenpunkt, der die Leistung in Watt meldet, oder mit einem Status-Datenpunkt des Geräts.
+Getestete und verbreitete Beispiele:
+
+| Gerät | Hersteller | ioBroker-Adapter |
+| --- | --- | --- |
+| Homematic IP Schalt-Mess-Steckdose HmIP-PSM(-CH), getestet | [eQ-3 Homematic IP](https://homematic-ip.com) | [hm-rpc](https://github.com/ioBroker/ioBroker.hm-rpc) |
+| Shelly Plug S und andere Shelly-Geräte mit Leistungsmessung | [Shelly](https://www.shelly.com) | [shelly](https://github.com/iobroker-community-adapters/ioBroker.shelly) |
+| Steckdosen mit Tasmota-Firmware | [Tasmota](https://tasmota.github.io/docs/) | [sonoff](https://github.com/ioBroker/ioBroker.sonoff) |
+| Geräte mit Home Connect (Status statt Leistung) | [Home Connect](https://www.home-connect.com) | [homeconnect](https://github.com/iobroker-community-adapters/ioBroker.homeconnect) |
 
 ## Installation
 
