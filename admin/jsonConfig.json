@@ -731,7 +731,7 @@
                             "md": 12,
                             "lg": 12,
                             "xl": 12,
-                            "text": "When the appliance is off (below standby power), the adapter switches the plug off after the set time. It never switches during a run, a pause, in standby, while “finished” or during a learning run. Shortly before switching it checks the power once more. You switch the plug back on yourself, e.g. via app, button or script.",
+                            "text": "When the appliance is off (power below “Off below (W)” under Detection), the adapter switches the plug off after the set time. It never switches during a run, a pause, in standby, while “finished” or during a learning run. Shortly before switching it checks the power once more. You switch the plug back on yourself, e.g. via app, button or script.",
                             "style": {
                                 "whiteSpace": "pre-line",
                                 "backgroundColor": "rgba(66, 165, 245, 0.10)",

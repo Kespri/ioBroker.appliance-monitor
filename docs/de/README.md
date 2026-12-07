@@ -97,12 +97,12 @@ bei einer Änderung einen Wert schicken.
 - Fehlstart: Läufe unter der **Mindestlaufzeit** werden verworfen, z. B. kurze Spitzen beim Einschalten.
 - Neustart: Im Status „Fertig“ gilt statt „Start bestätigen nach“ das Feld **Neustart bestätigen nach**. Der
   Knitterschutz des Tumblers dreht die Trommel kurz und löst damit keinen neuen Lauf aus.
-- Aus oder Standby: Unter der Standby-Schwelle gilt das Gerät als ausgeschaltet. Das beendet den Status „Fertig“
+- Aus oder Standby: Unter **Aus unter** gilt das Gerät als ausgeschaltet. Das beendet den Status „Fertig“
   (wenn **Fertig-Status beenden** auf automatisch steht) und stoppt die Erinnerungen.
 
 Standardwerte pro Gerätetyp:
 
-| Typ | Start ab | bestätigt nach | Ende unter | bestätigt nach | Standby unter | Mindestlaufzeit | Neustart im Status „Fertig“ |
+| Typ | Start ab | bestätigt nach | Ende unter | bestätigt nach | Aus unter | Mindestlaufzeit | Neustart im Status „Fertig“ |
 |---|---|---|---|---|---|---|---|
 | Waschmaschine | 10 W | 30 s | 4 W | 7 min | 0,8 W | 5 min | 30 s |
 | Tumbler | 60 W | 60 s | 15 W | 5 min | 0,8 W | 10 min | 150 s |
@@ -471,7 +471,7 @@ Ende-Prüfung nutzen** (Standard: an) gilt:
   Lücke aus. Liegt sie über „Ende unter“ und ist der Zähler um mindestens 1 Wh gestiegen, lief das Gerät noch. Das
   Ende wird verschoben, im Log steht „Läuft noch: Energiezähler +… Wh …“.
 - Ist „Ende bestätigen nach“ abgelaufen, die letzte Meldung aber älter als 3 Minuten und das Gerät noch eingeschaltet
-  (Leistung mindestens „Standby ab“), wartet der Adapter auf die nächste Meldung. Erst ihr Zählerstand entscheidet. Nach
+  (Leistung mindestens „Aus unter“), wartet der Adapter auf die nächste Meldung. Erst ihr Zählerstand entscheidet. Nach
   spätestens 30 Minuten meldet er trotzdem „fertig“.
 - Der Verbrauch in den Lücken zählt zum Lauf.
 
@@ -480,7 +480,7 @@ Als Faustregel für den Empfang gelten (RSSI in der CCU, keine offiziellen Werte
 als Router dazwischen („Gerät dient als Router“) oder mit der Zentrale näher am Gerät.
 
 **Strom sparen (optional)**: Mit **Ausschalten über** und **Ausschalten nach (min)** schaltet der Adapter die
-Steckdose aus, wenn das Gerät so lange im Status „Aus“ war, also unter „Standby ab“. Während eines Laufs, einer Pause,
+Steckdose aus, wenn das Gerät so lange im Status „Aus“ war, also unter „Aus unter“. Während eines Laufs, einer Pause,
 im Standby, bei „fertig“ und während eines Lernlaufs schaltet er nie. Kurz vor dem Schalten liest er die Leistung noch
 einmal; ist sie gestiegen, beginnt die Zeit von vorn. Pro Aus-Phase schaltet er einmal. Mit eingetragenem
 Schalt-Datenpunkt merkt er, wenn die Steckdose wieder eingeschaltet wird, und zählt dann neu. Das Ausschalten löst
