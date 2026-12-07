@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "news": {
+      "0.3.6": {
+        "en": "Releases are now published from GitHub with provenance; the news list only contains versions available on npm",
+        "de": "Versionen werden jetzt von GitHub aus mit Herkunftsnachweis veröffentlicht; die Neuigkeiten enthalten nur noch Versionen, die es auf npm gibt",
+        "ru": "Версии теперь публикуются из GitHub с подтверждением происхождения; список новостей содержит только версии, доступные в npm",
+        "pt": "As versões agora são publicadas a partir do GitHub com comprovação de origem; a lista de novidades contém apenas versões disponíveis no npm",
+        "nl": "Versies worden nu vanuit GitHub gepubliceerd met herkomstbewijs; het nieuwsoverzicht bevat alleen nog versies die op npm staan",
+        "fr": "Les versions sont désormais publiées depuis GitHub avec preuve de provenance ; la liste des nouveautés ne contient que les versions disponibles sur npm",
+        "it": "Le versioni vengono ora pubblicate da GitHub con attestazione di provenienza; l'elenco delle novità contiene solo versioni disponibili su npm",
+        "es": "Las versiones se publican ahora desde GitHub con prueba de procedencia; la lista de novedades solo contiene versiones disponibles en npm",
+        "pl": "Wersje są teraz publikowane z GitHuba z potwierdzeniem pochodzenia; lista nowości zawiera tylko wersje dostępne w npm",
+        "uk": "Версії тепер публікуються з GitHub із підтвердженням походження; список новин містить лише версії, доступні в npm",
+        "zh-cn": "版本现在从 GitHub 发布并附带来源证明；更新说明只包含 npm 上可用的版本"
+      },
       "0.3.5": {
         "en": "\"Off below\": the sensible range also fits appliances with a small standby draw",
         "de": "„Aus unter“: der sinnvolle Bereich passt auch bei Geräten mit kleinem Standby-Verbrauch",
@@ -15,71 +28,6 @@
         "pl": "„Wyłączone poniżej”: rozsądny zakres pasuje też do urządzeń z małym poborem w trybie czuwania",
         "uk": "«Вимк. нижче»: розумний діапазон підходить і для приладів із невеликим споживанням у режимі очікування",
         "zh-cn": "“低于此值为关闭”：合理范围也适用于待机耗电较小的设备"
-      },
-      "0.3.4": {
-        "en": "Admin: times under the threshold fields are shown in seconds like the fields themselves; \"Off below\" no longer reports a too high value because of single readings while switching off",
-        "de": "Admin: Zeiten unter den Schwellwert-Feldern stehen wie die Felder in Sekunden; „Aus unter“ meldet wegen einzelner Messwerte beim Ausschalten keinen zu hohen Wert mehr",
-        "ru": "Админка: время под полями порогов показывается в секундах, как и в самих полях; «Выкл. ниже» больше не считает значение слишком высоким из-за отдельных измерений при выключении",
-        "pt": "Admin: os tempos sob os campos de limiar aparecem em segundos, como os próprios campos; \"Desligado abaixo de\" já não indica um valor demasiado alto por causa de leituras isoladas ao desligar",
-        "nl": "Admin: tijden onder de drempelvelden staan net als de velden in seconden; \"Uit onder\" meldt geen te hoge waarde meer door losse metingen bij het uitschakelen",
-        "fr": "Admin : les durées sous les champs de seuil sont en secondes comme les champs eux-mêmes ; « Éteint en dessous de » ne signale plus une valeur trop élevée à cause de mesures isolées à l'extinction",
-        "it": "Admin: i tempi sotto i campi di soglia sono in secondi come i campi stessi; \"Spento sotto\" non segnala più un valore troppo alto a causa di singole misure allo spegnimento",
-        "es": "Admin: los tiempos bajo los campos de umbral se muestran en segundos como los propios campos; \"Apagado por debajo de\" ya no indica un valor demasiado alto por lecturas sueltas al apagar",
-        "pl": "Admin: czasy pod polami progów są podawane w sekundach, tak jak w polach; „Wyłączone poniżej” nie zgłasza już zbyt wysokiej wartości z powodu pojedynczych pomiarów przy wyłączaniu",
-        "uk": "Адмінка: час під полями порогів показано в секундах, як і в самих полях; «Вимк. нижче» більше не вважає значення завищеним через окремі вимірювання під час вимкнення",
-        "zh-cn": "管理界面：阈值字段下方的时间与字段本身一样以秒显示；“低于此值为关闭”不再因关机时的个别读数而提示数值过高"
-      },
-      "0.3.3": {
-        "en": "Admin: fields without a threshold suggestion show whether the value fits the collected data (✅ with the sensible range, ℹ️ outside of it, ⏳ while data is missing)",
-        "de": "Admin: Felder ohne Schwellwert-Vorschlag zeigen, ob der Wert zu den gesammelten Daten passt (✅ mit sinnvollem Bereich, ℹ️ ausserhalb, ⏳ solange Daten fehlen)",
-        "ru": "Админка: поля без предложения порога показывают, подходит ли значение к собранным данным (✅ с разумным диапазоном, ℹ️ вне его, ⏳ пока данных мало)",
-        "pt": "Admin: campos sem sugestão de limiar mostram se o valor se ajusta aos dados recolhidos (✅ com o intervalo sensato, ℹ️ fora dele, ⏳ enquanto faltam dados)",
-        "nl": "Admin: velden zonder drempelvoorstel tonen of de waarde past bij de verzamelde gegevens (✅ met zinvol bereik, ℹ️ daarbuiten, ⏳ zolang gegevens ontbreken)",
-        "fr": "Admin : les champs sans suggestion de seuil indiquent si la valeur correspond aux données collectées (✅ avec la plage conseillée, ℹ️ en dehors, ⏳ tant que les données manquent)",
-        "it": "Admin: i campi senza suggerimento di soglia mostrano se il valore è adatto ai dati raccolti (✅ con l'intervallo consigliato, ℹ️ al di fuori, ⏳ finché mancano dati)",
-        "es": "Admin: los campos sin sugerencia de umbral muestran si el valor encaja con los datos recogidos (✅ con el rango sensato, ℹ️ fuera de él, ⏳ mientras faltan datos)",
-        "pl": "Admin: pola bez propozycji progu pokazują, czy wartość pasuje do zebranych danych (✅ z rozsądnym zakresem, ℹ️ poza nim, ⏳ dopóki brakuje danych)",
-        "uk": "Адмінка: поля без пропозиції порогу показують, чи підходить значення до зібраних даних (✅ з розумним діапазоном, ℹ️ поза ним, ⏳ поки даних замало)",
-        "zh-cn": "管理界面：没有阈值建议的字段会显示该值是否符合收集的数据（✅ 并给出合理范围，ℹ️ 超出范围，⏳ 数据尚不足）"
-      },
-      "0.3.2": {
-        "en": "Admin: input fields share a row evenly (1 = full width, 2 = halves, 3 = thirds, 4 = quarters) and wrap on narrow screens; hidden fields no longer leave a gap; emoji, status value, sound and priority fields are translated",
-        "de": "Admin: Eingabefelder teilen sich die Zeile gleichmässig (1 = ganze Breite, 2 = Hälften, 3 = Drittel, 4 = Viertel) und brechen bei schmalem Fenster um; ausgeblendete Felder lassen keine Lücke mehr; Emoji-, Statuswert-, Ton- und Prioritätsfelder sind übersetzt",
-        "ru": "Админка: поля ввода делят строку поровну (1 = вся ширина, 2 = половины, 3 = трети, 4 = четверти) и переносятся на узком экране; скрытые поля больше не оставляют пустого места; поля эмодзи, значений статуса, звука и приоритета переведены",
-        "pt": "Admin: os campos dividem a linha por igual (1 = largura total, 2 = metades, 3 = terços, 4 = quartos) e quebram em ecrãs estreitos; campos ocultos já não deixam espaço vazio; campos de emoji, valores de estado, som e prioridade traduzidos",
-        "nl": "Admin: invoervelden verdelen de regel gelijk (1 = volle breedte, 2 = helften, 3 = derden, 4 = kwarten) en lopen door op smalle schermen; verborgen velden laten geen gat meer; velden voor emoji, statuswaarden, geluid en prioriteit vertaald",
-        "fr": "Admin : les champs se partagent la ligne à parts égales (1 = pleine largeur, 2 = moitiés, 3 = tiers, 4 = quarts) et passent à la ligne sur écran étroit ; les champs masqués ne laissent plus de vide ; champs emoji, valeurs de statut, son et priorité traduits",
-        "it": "Admin: i campi si dividono la riga in parti uguali (1 = larghezza intera, 2 = metà, 3 = terzi, 4 = quarti) e vanno a capo su schermi stretti; i campi nascosti non lasciano più spazi vuoti; campi emoji, valori di stato, suono e priorità tradotti",
-        "es": "Admin: los campos se reparten la fila por igual (1 = ancho completo, 2 = mitades, 3 = tercios, 4 = cuartos) y saltan de línea en pantallas estrechas; los campos ocultos ya no dejan hueco; campos de emoji, valores de estado, sonido y prioridad traducidos",
-        "pl": "Admin: pola dzielą wiersz po równo (1 = pełna szerokość, 2 = połowy, 3 = tercje, 4 = ćwiartki) i zawijają się na wąskim ekranie; ukryte pola nie zostawiają już luki; pola emoji, wartości statusu, dźwięku i priorytetu przetłumaczone",
-        "uk": "Адмінка: поля введення ділять рядок порівну (1 = уся ширина, 2 = половини, 3 = третини, 4 = чверті) і переносяться на вузькому екрані; приховані поля більше не залишають порожнього місця; поля емодзі, значень статусу, звуку та пріоритету перекладено",
-        "zh-cn": "管理界面：输入字段平均分配一行（1 个 = 全宽，2 个 = 各半，3 个 = 各三分之一，4 个 = 各四分之一），窄屏时自动换行；隐藏字段不再留下空白；表情、状态值、提示音和优先级字段已翻译"
-      },
-      "0.3.1": {
-        "en": "Admin: section \"Detection\" sorted by status with subheadings (off and standby, running, pause, finished, after \"finished\", aborted); power saving hint names the field \"Off below (W)\"",
-        "de": "Admin: Abschnitt „Erkennung“ nach Status sortiert, mit Zwischentiteln (Aus und Standby, Läuft, Pause, Fertig, Nach „Fertig“, Abgebrochen); Hinweis bei Strom sparen nennt das Feld „Aus unter (W)“",
-        "ru": "Админка: раздел «Распознавание» упорядочен по статусам с подзаголовками (выкл. и ожидание, работает, пауза, завершено, после «Завершено», отменено); подсказка экономии энергии называет поле «Выкл. ниже (Вт)»",
-        "pt": "Admin: secção “Detecção” ordenada por estado com subtítulos (desligado e standby, em funcionamento, pausa, concluído, depois de “Concluído”, interrompido); a dica de poupança de energia indica o campo “Desligado abaixo de (W)”",
-        "nl": "Admin: sectie “Detectie” gesorteerd op status met tussenkoppen (uit en stand-by, actief, pauze, klaar, na “Klaar”, afgebroken); hint bij stroom besparen noemt het veld “Uit onder (W)”",
-        "fr": "Admin : section « Détection » triée par statut avec sous-titres (éteint et veille, en marche, pause, terminé, après « Terminé », annulé) ; l’aide pour l’économie d’énergie nomme le champ « Éteint en dessous de (W) »",
-        "it": "Admin: sezione “Rilevamento” ordinata per stato con sottotitoli (spento e standby, in funzione, pausa, terminato, dopo “Terminato”, annullato); il suggerimento sul risparmio energetico indica il campo “Spento sotto (W)”",
-        "es": "Admin: sección “Detección” ordenada por estado con subtítulos (apagado y standby, en marcha, pausa, terminado, después de “Terminado”, cancelado); la ayuda de ahorro de energía nombra el campo “Apagado por debajo de (W)”",
-        "pl": "Admin: sekcja „Wykrywanie” uporządkowana według statusu z podtytułami (wyłączone i czuwanie, pracuje, pauza, zakończone, po „Zakończone”, przerwane); podpowiedź oszczędzania energii wskazuje pole „Wyłączone poniżej (W)”",
-        "uk": "Адмінка: розділ «Визначення» впорядковано за статусами з підзаголовками (вимк. і очікування, працює, пауза, завершено, після «Завершено», скасовано); підказка щодо економії енергії називає поле «Вимкнено нижче (Вт)»",
-        "zh-cn": "管理界面：“检测”部分按状态排序并加小标题（关闭和待机、运行中、暂停、已完成、“已完成”之后、已中止）；节能提示指明字段“低于此值为关闭 (W)”"
-      },
-      "0.3.0": {
-        "en": "First public release: detects start, pause, end and abort of appliances from the power of a smart plug; voice (Alexa, SayIt, Fully Kiosk) and messages (WhatsApp, Telegram, Signal, Pushover, e-mail and more); learning run, cost, history; admin in 11 languages",
-        "de": "Erste öffentliche Version: erkennt Start, Pause, Ende und Abbruch von Geräten über die Leistung einer Messsteckdose; Sprache (Alexa, SayIt, Fully Kiosk) und Nachrichten (WhatsApp, Telegram, Signal, Pushover, E-Mail und mehr); Lernlauf, Kosten, Verlauf; Admin in 11 Sprachen",
-        "ru": "Первый публичный выпуск: определяет запуск, паузу, окончание и прерывание работы приборов по мощности умной розетки; голос (Alexa, SayIt, Fully Kiosk) и сообщения (WhatsApp, Telegram, Signal, Pushover, e-mail и др.); обучающий запуск, стоимость, история; админка на 11 языках",
-        "pt": "Primeira versão pública: deteta início, pausa, fim e interrupção de aparelhos pela potência de uma tomada inteligente; voz (Alexa, SayIt, Fully Kiosk) e mensagens (WhatsApp, Telegram, Signal, Pushover, e-mail e mais); ciclo de aprendizagem, custo, histórico; admin em 11 idiomas",
-        "nl": "Eerste openbare versie: herkent start, pauze, einde en afbreken van apparaten aan het vermogen van een slimme stekker; spraak (Alexa, SayIt, Fully Kiosk) en berichten (WhatsApp, Telegram, Signal, Pushover, e-mail en meer); leerrun, kosten, historie; admin in 11 talen",
-        "fr": "Première version publique : détecte le démarrage, la pause, la fin et l'interruption des appareils à partir de la puissance d'une prise connectée ; voix (Alexa, SayIt, Fully Kiosk) et messages (WhatsApp, Telegram, Signal, Pushover, e-mail et plus) ; cycle d'apprentissage, coût, historique ; admin en 11 langues",
-        "it": "Prima versione pubblica: rileva avvio, pausa, fine e interruzione degli elettrodomestici dalla potenza di una presa smart; voce (Alexa, SayIt, Fully Kiosk) e messaggi (WhatsApp, Telegram, Signal, Pushover, e-mail e altro); ciclo di apprendimento, costi, cronologia; admin in 11 lingue",
-        "es": "Primera versión pública: detecta inicio, pausa, fin e interrupción de electrodomésticos por la potencia de un enchufe inteligente; voz (Alexa, SayIt, Fully Kiosk) y mensajes (WhatsApp, Telegram, Signal, Pushover, e-mail y más); ciclo de aprendizaje, coste, historial; admin en 11 idiomas",
-        "pl": "Pierwsza publiczna wersja: rozpoznaje start, pauzę, koniec i przerwanie pracy urządzeń na podstawie mocy z inteligentnego gniazdka; głos (Alexa, SayIt, Fully Kiosk) i wiadomości (WhatsApp, Telegram, Signal, Pushover, e-mail i inne); cykl uczący, koszty, historia; admin w 11 językach",
-        "uk": "Перший публічний випуск: розпізнає запуск, паузу, завершення та переривання роботи приладів за потужністю розумної розетки; голос (Alexa, SayIt, Fully Kiosk) і повідомлення (WhatsApp, Telegram, Signal, Pushover, e-mail тощо); навчальний запуск, вартість, історія; адмінка 11 мовами",
-        "zh-cn": "首个公开版本：根据智能插座的功率识别电器的启动、暂停、结束和中止；语音（Alexa、SayIt、Fully Kiosk）和消息（WhatsApp、Telegram、Signal、Pushover、电子邮件等）；学习运行、费用、历史记录；管理界面支持 11 种语言"
       }
     },
     "titleLang": {

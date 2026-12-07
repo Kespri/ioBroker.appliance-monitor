@@ -816,6 +816,11 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.6
+
+- Releases are now published from GitHub with provenance (npm trusted publishing)
+- The news list in io-package.json only contains versions available on npm
+
 ### 0.3.5
 
 - "Off below": the sensible range also fits appliances that draw a little power while switched off (e.g. 0.2 W)
