@@ -829,6 +829,11 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.7
+
+- Datapoint `status` now has the role `text` instead of `state` (every state needs a valid role); existing
+  installations are updated on start
+
 ### 0.3.6
 
 - Releases are now published from GitHub with provenance (npm trusted publishing)

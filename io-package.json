@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "news": {
+      "0.3.7": {
+        "en": "Datapoint \"status\" now has the role \"text\" instead of \"state\"; existing installations are updated on start",
+        "de": "Datenpunkt „status“ hat jetzt die Rolle „text“ statt „state“; bestehende Installationen werden beim Start angepasst",
+        "ru": "Точка данных «status» теперь имеет роль «text» вместо «state»; существующие установки обновляются при запуске",
+        "pt": "O ponto de dados \"status\" agora tem a função \"text\" em vez de \"state\"; instalações existentes são atualizadas ao iniciar",
+        "nl": "Datapunt \"status\" heeft nu de rol \"text\" in plaats van \"state\"; bestaande installaties worden bij het starten bijgewerkt",
+        "fr": "Le point de données « status » a désormais le rôle « text » au lieu de « state » ; les installations existantes sont mises à jour au démarrage",
+        "it": "Il datapoint \"status\" ora ha il ruolo \"text\" invece di \"state\"; le installazioni esistenti vengono aggiornate all'avvio",
+        "es": "El punto de datos \"status\" ahora tiene el rol \"text\" en lugar de \"state\"; las instalaciones existentes se actualizan al iniciar",
+        "pl": "Punkt danych „status” ma teraz rolę „text” zamiast „state”; istniejące instalacje są aktualizowane przy starcie",
+        "uk": "Точка даних «status» тепер має роль «text» замість «state»; наявні встановлення оновлюються під час запуску",
+        "zh-cn": "数据点“status”的角色现在为“text”而不是“state”；现有安装在启动时更新"
+      },
       "0.3.6": {
         "en": "Releases are now published from GitHub with provenance; the news list only contains versions available on npm",
         "de": "Versionen werden jetzt von GitHub aus mit Herkunftsnachweis veröffentlicht; die Neuigkeiten enthalten nur noch Versionen, die es auf npm gibt",

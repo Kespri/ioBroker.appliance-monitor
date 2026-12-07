@@ -164,6 +164,12 @@ test('full adapter: start/end detection, energy from counter, alexa + whatsapp o
     assert.equal(st('info.connection'), true);
     assert.equal(st('waschmaschine.status'), 'standby');
     assert.ok(a.objects.has(`${NS}.waschmaschine.control.confirm`));
+    // every state needs a valid role, never the bare "state"
+    for (const [id, o] of a.objects) {
+        if (id.startsWith(`${NS}.`) && o.type === 'state') {
+            assert.notEqual(o.common.role, 'state', id);
+        }
+    }
 
     await washCycle(a, clock, feed, t0);
 

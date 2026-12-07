@@ -787,7 +787,7 @@ class ApplianceMonitor extends utils.Adapter {
 
         /** @type {[string, Partial<ioBroker.StateCommon>][]} */
         const states = [
-            ['status', { name: 'Status', type: 'string', role: 'state', states: { ...this.statusText }, def: 'off' }],
+            ['status', { name: 'Status', type: 'string', role: 'text', states: { ...this.statusText }, def: 'off' }],
             ['statusText', { name: I.name('Status (Text)', 'Status (text)'), type: 'string', role: 'text', def: '' }],
             ['running', { name: I.name('Läuft', 'Running'), type: 'boolean', role: 'indicator.working', def: false }],
             ['finished', { name: I.name('Fertig, noch nicht erledigt', 'Finished, not done yet'), type: 'boolean', role: 'indicator', def: false }],
