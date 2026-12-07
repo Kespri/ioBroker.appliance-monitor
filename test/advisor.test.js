@@ -39,7 +39,7 @@ test('Ende bestätigen: longest pause too close -> longer value; much too long -
     const d = { ...A.emptyData(), pauses: [200000, 460000, 300000] };
     const s = A.advise(dryer({ endDelay: 300 }), d);
     assert.equal(s.endDelay.value, 660); // 460*1.3+60 = 658 -> 660
-    assert.match(s.endDelay.reason, /7:40 min/);
+    assert.match(s.endDelay.reason, /: 460 s$/);
     // fitting value -> nothing
     assert.equal(A.advise(dryer({ endDelay: 660 }), d).endDelay, undefined);
     // tiny pauses, 30 min delay -> suggest shorter
@@ -133,7 +133,7 @@ test('fieldInfo: ✅ inside the range, ℹ️ outside, ⏳ without data, suggest
     assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r, 15), 'Standard: 15 · ✅ passt (3 Läufe, sinnvoll 9–59 W)');
     assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r, 6), 'Standard: 15 · ℹ️ sinnvoll 9–59 W (3 Läufe)');
     assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r), 'Standard: 15 · ✅ passt (3 Läufe, sinnvoll 9–59 W)', 'empty field = default');
-    assert.equal(A.fieldInfo('dryer', 'endDelay', {}, null, r, 300), 'Standard: 300 · ✅ passt (3 Läufe, sinnvoll 2:00 min – 7:00 min)');
+    assert.equal(A.fieldInfo('dryer', 'endDelay', {}, null, r, 300), 'Standard: 300 · ✅ passt (3 Läufe, sinnvoll 120–420 s)');
     assert.equal(A.fieldInfo('dryer', 'startPower', {}, null, r, 60), 'Standard: 60 · ✅ passt (3 Läufe, sinnvoll ab 16 W)');
     assert.equal(A.fieldInfo('dryer', 'restartDelay', {}, null, r, 150), 'Standard: 150 – im Status Fertig (Knitterschutz) · ✅ passt (3 Läufe, kaum Bewegungen nach dem Ende gemessen)');
     const w = A.ranges(dryer(), { ...dryerData(), durations: [4099791] });
@@ -153,4 +153,8 @@ test('ranges: washer with a low end threshold keeps the safe minimum, no push to
         durations: [6678873, 5263182, 1148951, 2854272, 8544406],
     };
     assert.equal(A.fieldInfo('washer', 'endPower', {}, null, A.ranges(cfg, d), 4), 'Standard: 4 · ✅ passt (5 Läufe, sinnvoll 4–7.9 W)');
+    // single readings while switching off (0.2-0.6 W) must not push "Aus unter" below the usual 1.1 W after the end
+    assert.equal(A.fieldInfo('washer', 'standbyPower', {}, null, A.ranges(cfg, d), 0.8), 'Standard: 0.8 · ✅ passt (5 Läufe, sinnvoll 0.1–0.8 W)');
+    // times in seconds, like the field
+    assert.equal(A.fieldInfo('washer', 'minRunTime', {}, null, A.ranges(cfg, d), 300), 'Standard: 300 – kürzere Läufe werden ignoriert · ✅ passt (5 Läufe, sinnvoll bis 660 s)');
 });

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "news": {
+      "0.3.4": {
+        "en": "Admin: times under the threshold fields are shown in seconds like the fields themselves; \"Off below\" no longer reports a too high value because of single readings while switching off",
+        "de": "Admin: Zeiten unter den Schwellwert-Feldern stehen wie die Felder in Sekunden; „Aus unter“ meldet wegen einzelner Messwerte beim Ausschalten keinen zu hohen Wert mehr",
+        "ru": "Админка: время под полями порогов показывается в секундах, как и в самих полях; «Выкл. ниже» больше не считает значение слишком высоким из-за отдельных измерений при выключении",
+        "pt": "Admin: os tempos sob os campos de limiar aparecem em segundos, como os próprios campos; \"Desligado abaixo de\" já não indica um valor demasiado alto por causa de leituras isoladas ao desligar",
+        "nl": "Admin: tijden onder de drempelvelden staan net als de velden in seconden; \"Uit onder\" meldt geen te hoge waarde meer door losse metingen bij het uitschakelen",
+        "fr": "Admin : les durées sous les champs de seuil sont en secondes comme les champs eux-mêmes ; « Éteint en dessous de » ne signale plus une valeur trop élevée à cause de mesures isolées à l'extinction",
+        "it": "Admin: i tempi sotto i campi di soglia sono in secondi come i campi stessi; \"Spento sotto\" non segnala più un valore troppo alto a causa di singole misure allo spegnimento",
+        "es": "Admin: los tiempos bajo los campos de umbral se muestran en segundos como los propios campos; \"Apagado por debajo de\" ya no indica un valor demasiado alto por lecturas sueltas al apagar",
+        "pl": "Admin: czasy pod polami progów są podawane w sekundach, tak jak w polach; „Wyłączone poniżej” nie zgłasza już zbyt wysokiej wartości z powodu pojedynczych pomiarów przy wyłączaniu",
+        "uk": "Адмінка: час під полями порогів показано в секундах, як і в самих полях; «Вимк. нижче» більше не вважає значення завищеним через окремі вимірювання під час вимкнення",
+        "zh-cn": "管理界面：阈值字段下方的时间与字段本身一样以秒显示；“低于此值为关闭”不再因关机时的个别读数而提示数值过高"
+      },
       "0.3.3": {
         "en": "Admin: fields without a threshold suggestion show whether the value fits the collected data (✅ with the sensible range, ℹ️ outside of it, ⏳ while data is missing)",
         "de": "Admin: Felder ohne Schwellwert-Vorschlag zeigen, ob der Wert zu den gesammelten Daten passt (✅ mit sinnvollem Bereich, ℹ️ ausserhalb, ⏳ solange Daten fehlen)",

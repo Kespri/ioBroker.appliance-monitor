@@ -533,7 +533,7 @@ test('threshold suggestions: collected per run, written to states, answered for 
     assert.equal(st('waschmaschine.stats.runs'), 3);
     assert.equal(st('waschmaschine.suggestions.endDelay'), 450); // 300 s pause * 1.3 + 60
     assert.equal(st('waschmaschine.suggestions.count'), 1);
-    assert.match(st('waschmaschine.suggestions.text'), /^Ende bestätigen nach: 450 s statt 320 s \(längste Pause .*5:00 min\)$/);
+    assert.match(st('waschmaschine.suggestions.text'), /^Ende bestätigen nach: 450 s statt 320 s \(längste Pause .*300 s\)$/);
     assert.deepEqual(JSON.parse(st('waschmaschine.suggestions.data')).pauses, [300000, 300000, 300000]);
     // not applied: detector still uses the configured value
     assert.equal(a.devices.get('waschmaschine').cfg.endDelay, 320);
@@ -544,15 +544,15 @@ test('threshold suggestions: collected per run, written to states, answered for 
         a.onMessage({ command, message, from: 'system.adapter.admin.0', callback: { id: 1 } });
         return a.sent[0]?.message;
     };
-    assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'endDelay', type: 'washer' }), 'Standard: 420 · 💡 Vorschlag: 450 s (längste Pause in den letzten 3 Läufen: 5:00 min)');
+    assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'endDelay', type: 'washer' }), 'Standard: 420 · 💡 Vorschlag: 450 s (längste Pause in den letzten 3 Läufen: 300 s)');
     // 3 runs, but too few idle readings yet for "Start ab"
     assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'startPower', type: 'washer' }), 'Standard: 10 · ⏳ noch zu wenig Messwerte');
     // fields without a suggestion show the sensible range, checked against the value in the field (also unsaved)
     assert.equal(
         ask('getSuggestion', { name: 'Waschmaschine', key: 'minRunTime', type: 'washer', value: '300' }),
-        'Standard: 300 – kürzere Läufe werden ignoriert · ✅ passt (3 Läufe, sinnvoll bis 47:00 min)',
+        'Standard: 300 – kürzere Läufe werden ignoriert · ✅ passt (3 Läufe, sinnvoll bis 2820 s)',
     );
-    assert.match(ask('getSuggestion', { name: 'Waschmaschine', key: 'minRunTime', type: 'washer', value: '3000' }), /· ℹ️ sinnvoll bis 47:00 min \(3 Läufe\)$/);
+    assert.match(ask('getSuggestion', { name: 'Waschmaschine', key: 'minRunTime', type: 'washer', value: '3000' }), /· ℹ️ sinnvoll bis 2820 s \(3 Läufe\)$/);
     assert.equal(ask('getSuggestion', { name: 'Unbekannt', key: 'endDelay', type: 'dryer' }), 'Standard: 300');
     assert.ok(ask('applySuggestions', { name: 'Unbekannt' }).error);
 
@@ -903,8 +903,8 @@ test('Lernlauf: button start, auto stop after switching off, hints with ✅, app
     assert.equal(r.off, 0.2);
     assert.equal(r.on, 1.1);
     assert.equal(st('suggestions.endDelay'), 450);
-    assert.match(st('suggestions.text'), /Ende bestätigen nach: 450 s statt 320 s \(Lernlauf: längste Pause im Programm 5:00 min\)/);
-    assert.equal(await ask('getSuggestion', { name: 'Waschmaschine', key: 'endDelay', type: 'washer' }), 'Standard: 420 · 💡 Lernlauf: 450 s (längste Pause im Programm 5:00 min)');
+    assert.match(st('suggestions.text'), /Ende bestätigen nach: 450 s statt 320 s \(Lernlauf: längste Pause im Programm 300 s\)/);
+    assert.equal(await ask('getSuggestion', { name: 'Waschmaschine', key: 'endDelay', type: 'washer' }), 'Standard: 420 · 💡 Lernlauf: 450 s (längste Pause im Programm 300 s)');
     assert.equal(
         await ask('getSuggestion', { name: 'Waschmaschine', key: 'standbyPower', type: 'washer' }),
         'Standard: 0.8 · ✅ Lernlauf: deckt sich mit dem eingestellten Wert (ausgeschaltet 0.2 W, eingeschaltet 1.1 W)',

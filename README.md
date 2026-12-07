@@ -816,6 +816,12 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.4
+
+- Admin: times under the threshold fields (ranges, suggestions, reasons) are shown in seconds like the fields themselves,
+  so you can compare them directly
+- "Off below" no longer calls a correct value too high because of single readings while the appliance switches off
+
 ### 0.3.3
 
 - Admin: fields without a threshold suggestion now show whether the value fits the collected data – ✅ with the
