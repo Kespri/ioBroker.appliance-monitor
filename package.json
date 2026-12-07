@@ -1,0 +1,61 @@
+{
+  "name": "iobroker.appliance-monitor",
+  "version": "0.24.0",
+  "description": "Detects start, pause and end of household appliances (washing machine, dryer, dishwasher) via a smart plug or status datapoint and notifies by speech and messages",
+  "author": {
+    "name": "Kespri",
+    "email": "51025431+Kespri@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/Kespri/ioBroker.appliance-monitor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kespri/ioBroker.appliance-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kespri/ioBroker.appliance-monitor/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "appliance",
+    "washing machine",
+    "dryer",
+    "dishwasher",
+    "power",
+    "smart plug",
+    "notification",
+    "alexa",
+    "whatsapp",
+    "telegram"
+  ],
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "lib/",
+    "main.js",
+    "io-package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3"
+  },
+  "scripts": {
+    "test:js": "node --test \"test/*.test.js\"",
+    "test:package": "mocha test/package.js --exit",
+    "test:integration": "mocha test/integration.js --exit",
+    "test": "npm run test:js && npm run test:package",
+    "lint": "eslint -c eslint.config.mjs .",
+    "translate": "translate-adapter"
+  },
+  "devDependencies": {
+    "@iobroker/adapter-dev": "^1.5.0",
+    "@iobroker/eslint-config": "^2.3.4",
+    "@iobroker/testing": "^6.3.4",
+    "mocha": "^12.0.3"
+  },
+  "readmeFilename": "README.md"
+}
