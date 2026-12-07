@@ -164,10 +164,32 @@ test('full adapter: start/end detection, energy from counter, alexa + whatsapp o
     assert.equal(st('info.connection'), true);
     assert.equal(st('waschmaschine.status'), 'standby');
     assert.ok(a.objects.has(`${NS}.waschmaschine.control.confirm`));
-    // every state needs a valid role, never the bare "state"
-    for (const [id, o] of a.objects) {
-        if (id.startsWith(`${NS}.`) && o.type === 'state') {
-            assert.notEqual(o.common.role, 'state', id);
+    // object rules of the ioBroker object structure check
+    const LANGS = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
+    const ioPkg = require('../io-package.json');
+    const own = [...a.objects].filter(([id]) => id.startsWith(`${NS}.`));
+    for (const o of ioPkg.instanceObjects) {
+        own.push([`${NS}.${o._id}`, o]);
+    }
+    for (const [id, o] of own) {
+        const c = o.common || {};
+        if (c.name && typeof c.name === 'object') {
+            for (const l of LANGS) {
+                assert.ok(typeof c.name[l] === 'string' && c.name[l] && !/\{\d\}/.test(c.name[l]), `${id}: name.${l}`);
+            }
+        }
+        if (o.type !== 'state') {
+            continue;
+        }
+        // every state needs a valid role, never the bare "state"
+        assert.notEqual(c.role, 'state', id);
+        // E1006: the default must match the type
+        if ('def' in c) {
+            assert.equal(typeof c.def, c.type === 'json' ? 'string' : c.type, `${id}: def`);
+        }
+        // E1011: "level" roles are for writable states
+        if (/^level/.test(c.role)) {
+            assert.equal(c.write, true, `${id}: role ${c.role} needs write`);
         }
     }
 
@@ -1451,7 +1473,10 @@ test('system language not German: English default texts, units, status, logs and
     assert.equal(speaks[0].val, '40;Waschmaschine has started.');
     assert.match(speaks[2].val, /^40;Waschmaschine is finished\. Runtime 1 hour 19 minutes, consumption 0\.\d\d kilowatt-hours, cost \d+ centimes\.$/);
     assert.equal(st('waschmaschine.statusText'), 'Finished');
-    assert.deepEqual(a.objects.get(`${NS}.waschmaschine.running`).common.name, { en: 'Running', de: 'Läuft' });
+    const runName = a.objects.get(`${NS}.waschmaschine.running`).common.name;
+    assert.equal(runName.en, 'Running');
+    assert.equal(runName.de, 'Läuft');
+    assert.equal(runName.fr, 'En marche');
     assert.ok(a.logs.some(l => /Start detected/.test(l)));
     assert.ok(!a.logs.some(l => /Start erkannt/.test(l)));
     assert.match(st('waschmaschine.stats.historyHtml'), /Completed/);

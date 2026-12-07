@@ -61,7 +61,7 @@ Ukrainian and Chinese.
 Texts the adapter creates itself follow the ioBroker system language: German if the system language is German,
 English otherwise. This covers the default notification texts, the words for durations, energy and money, status and
 summary texts, the history list and the log. Every one of these texts can be overwritten in the settings, in any
-language. Datapoint names are written in English and German.
+language. Datapoint names are available in all 11 languages.
 
 ## Set up the first appliance
 
@@ -829,6 +829,12 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.8
+
+- Datapoint names in all 11 languages (before only English and German)
+- Suggestion datapoints start with 0 instead of null, `progress` has the role `value` instead of `level` (it is
+  read-only); existing installations are updated on start
+
 ### 0.3.7
 
 - Datapoint `status` now has the role `text` instead of `state` (every state needs a valid role); existing

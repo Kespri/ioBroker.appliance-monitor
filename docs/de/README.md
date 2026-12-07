@@ -60,7 +60,7 @@ Spanisch, Polnisch, Ukrainisch und Chinesisch.
 Texte, die der Adapter selbst erzeugt, richten sich nach der Systemsprache von ioBroker: Deutsch, wenn die Systemsprache
 Deutsch ist, sonst Englisch. Das gilt für die Standardtexte der Meldungen, die Wörter für Dauer, Energie und Geld, die
 Status- und Übersichtstexte, die Verlaufsliste und das Log. Jeden dieser Texte kann man in den Einstellungen
-überschreiben, in jeder Sprache. Die Namen der Datenpunkte stehen auf Deutsch und Englisch.
+überschreiben, in jeder Sprache. Die Namen der Datenpunkte gibt es in allen 11 Sprachen.
 
 ## Erstes Gerät einrichten
 

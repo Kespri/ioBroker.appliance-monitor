@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "news": {
+      "0.3.8": {
+        "en": "Datapoint names in all 11 languages; suggestion datapoints start with 0 instead of null; \"progress\" has the role \"value\"",
+        "de": "Datenpunkt-Namen in allen 11 Sprachen; Vorschlags-Datenpunkte starten mit 0 statt null; „progress“ hat die Rolle „value“",
+        "ru": "Названия точек данных на всех 11 языках; точки предложений начинаются с 0 вместо null; «progress» имеет роль «value»",
+        "pt": "Nomes dos pontos de dados nos 11 idiomas; pontos de sugestão começam com 0 em vez de null; \"progress\" tem a função \"value\"",
+        "nl": "Datapuntnamen in alle 11 talen; voorstel-datapunten starten met 0 in plaats van null; \"progress\" heeft de rol \"value\"",
+        "fr": "Noms des points de données dans les 11 langues ; les points de suggestion commencent à 0 au lieu de null ; « progress » a le rôle « value »",
+        "it": "Nomi dei datapoint in tutte le 11 lingue; i datapoint dei suggerimenti partono da 0 invece di null; \"progress\" ha il ruolo \"value\"",
+        "es": "Nombres de los puntos de datos en los 11 idiomas; los puntos de sugerencia empiezan en 0 en lugar de null; \"progress\" tiene el rol \"value\"",
+        "pl": "Nazwy punktów danych we wszystkich 11 językach; punkty propozycji zaczynają od 0 zamiast null; „progress” ma rolę „value”",
+        "uk": "Назви точок даних усіма 11 мовами; точки пропозицій починаються з 0 замість null; «progress» має роль «value»",
+        "zh-cn": "数据点名称支持全部 11 种语言；建议数据点初始值为 0 而不是 null；“progress”的角色为“value”"
+      },
       "0.3.7": {
         "en": "Datapoint \"status\" now has the role \"text\" instead of \"state\"; existing installations are updated on start",
         "de": "Datenpunkt „status“ hat jetzt die Rolle „text“ statt „state“; bestehende Installationen werden beim Start angepasst",
@@ -339,7 +352,19 @@
       "_id": "info",
       "type": "channel",
       "common": {
-        "name": "Information"
+        "name": {
+          "en": "Information",
+          "de": "Information",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
       },
       "native": {}
     },
@@ -348,7 +373,19 @@
       "type": "state",
       "common": {
         "role": "indicator.connected",
-        "name": "Geräte werden überwacht",
+        "name": {
+          "en": "Appliances are monitored",
+          "de": "Geräte werden überwacht",
+          "ru": "Приборы контролируются",
+          "pt": "Os aparelhos são monitorizados",
+          "nl": "Apparaten worden bewaakt",
+          "fr": "Les appareils sont surveillés",
+          "it": "Gli apparecchi sono monitorati",
+          "es": "Los aparatos están supervisados",
+          "pl": "Urządzenia są monitorowane",
+          "uk": "Прилади контролюються",
+          "zh-cn": "设备正在监控中"
+        },
         "type": "boolean",
         "read": true,
         "write": false,

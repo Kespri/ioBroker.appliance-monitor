@@ -441,7 +441,7 @@ class ApplianceMonitor extends utils.Adapter {
             wanted.add(`${this.namespace}.${full}`);
             await this.extendObjectAsync(full, {
                 type: 'state',
-                common: { name: I.name(`${name} benutzen`, `Use ${name}`), type: 'boolean', role: 'switch.enable', read: true, write: true, def: true },
+                common: { name: I.name('{0} benutzen', 'Use {0}', name), type: 'boolean', role: 'switch.enable', read: true, write: true, def: true },
                 native: {},
             });
             const st = await this.getStateAsync(full);
@@ -819,7 +819,7 @@ class ApplianceMonitor extends utils.Adapter {
             ['runtimeText', { name: I.name('Laufzeit (Text)', 'Runtime (text)'), type: 'string', role: 'text', def: '' }],
             ['remaining', { name: I.name('Restzeit (geschätzt)', 'Remaining time (estimated)'), type: 'number', role: 'value.interval', unit: 'min', def: 0 }],
             ['remainingText', { name: I.name('Restzeit (Text)', 'Remaining time (text)'), type: 'string', role: 'text', def: '' }],
-            ['progress', { name: I.name('Fortschritt (geschätzt)', 'Progress (estimated)'), type: 'number', role: 'level', unit: '%', min: 0, max: 100, def: 0 }],
+            ['progress', { name: I.name('Fortschritt (geschätzt)', 'Progress (estimated)'), type: 'number', role: 'value', unit: '%', min: 0, max: 100, def: 0 }],
             ['estimatedEnd', { name: I.name('Voraussichtliches Ende', 'Estimated end'), type: 'string', role: 'text', def: '' }],
             ['startedAt', { name: I.name('Gestartet um', 'Started at'), type: 'number', role: 'date', def: 0 }],
             ['endedAt', { name: I.name('Beendet um', 'Ended at'), type: 'number', role: 'date', def: 0 }],
@@ -835,15 +835,12 @@ class ApplianceMonitor extends utils.Adapter {
             ['stats.avgDuration', { name: I.name('Typische Laufzeit (Median)', 'Typical runtime (median)'), type: 'number', role: 'value.interval', unit: 'min', def: 0 }],
             ['stats.avgEnergy', { name: I.name('Typischer Verbrauch (Median)', 'Typical consumption (median)'), type: 'number', role: 'value.energy', unit: 'kWh', def: 0 }],
             ['stats.lastRun', { name: I.name('Letzter Lauf', 'Last run'), type: 'string', role: 'json', def: '' }],
-            [
-                'stats.historyJson',
-                { name: I.name(`Letzte ${this.maxRuns} Läufe (Rohdaten, ältester zuerst)`, `Last ${this.maxRuns} runs (raw data, oldest first)`), type: 'string', role: 'json', def: '[]' },
-            ],
-            ['stats.historyHtml', { name: I.name(`Letzte ${this.maxRuns} Läufe (HTML für vis)`, `Last ${this.maxRuns} runs (HTML for vis)`), type: 'string', role: 'html', def: '' }],
+            ['stats.historyJson', { name: I.name('Letzte {0} Läufe (Rohdaten, ältester zuerst)', 'Last {0} runs (raw data, oldest first)', this.maxRuns), type: 'string', role: 'json', def: '[]' }],
+            ['stats.historyHtml', { name: I.name('Letzte {0} Läufe (HTML für vis)', 'Last {0} runs (HTML for vis)', this.maxRuns), type: 'string', role: 'html', def: '' }],
             [
                 'stats.historyTable',
                 {
-                    name: I.name(`Letzte ${this.maxRuns} Läufe (JSON-Tabelle für vis, neuester zuerst)`, `Last ${this.maxRuns} runs (JSON table for vis, newest first)`),
+                    name: I.name('Letzte {0} Läufe (JSON-Tabelle für vis, neuester zuerst)', 'Last {0} runs (JSON table for vis, newest first)', this.maxRuns),
                     type: 'string',
                     role: 'json',
                     def: '[]',
@@ -871,7 +868,7 @@ class ApplianceMonitor extends utils.Adapter {
             ],
         ];
         for (const key of A.KEYS) {
-            sug.push([`suggestions.${key}`, { name: I.name(`Vorschlag ${A.LABELS_DE[key]}`, `Suggestion ${A.LABELS_EN[key]}`), type: 'number', role: 'value', unit: A.UNIT[key], def: null }]);
+            sug.push([`suggestions.${key}`, { name: I.name('Vorschlag {0}', 'Suggestion {0}', I.name(A.LABELS_DE[key], A.LABELS_EN[key])), type: 'number', role: 'value', unit: A.UNIT[key], def: 0 }]);
         }
         for (const [id, common] of sug) {
             await this.extendObjectAsync(`${k}.${id}`, { type: 'state', common: { read: true, write: false, ...common }, native: {} });
