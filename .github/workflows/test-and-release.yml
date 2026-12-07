@@ -55,8 +55,8 @@ jobs:
                   node-version: ${{ matrix.node-version }}
                   os: ${{ matrix.os }}
 
-    # Deploys the final package to NPM via trusted publishing (OIDC, no token),
-    # see https://github.com/ioBroker/testing-action-deploy
+    # Stages the package on npm via trusted publishing (OIDC, no token). The staged version only goes live after
+    # the maintainer approves it with 2FA: `npm stage approve <id>` or on npmjs.com. Then creates the GitHub release.
     deploy:
         needs: [check-and-lint, adapter-tests]
         if: |
@@ -68,8 +68,43 @@ jobs:
             contents: write
             id-token: write
         steps:
-            - uses: ioBroker/testing-action-deploy@v1
+            - uses: actions/checkout@v5
+
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '22.x'
-                  build: false
-                  github-token: ${{ secrets.GITHUB_TOKEN }}
+                  node-version: '24.x'
+                  registry-url: 'https://registry.npmjs.org'
+
+            # npm stage needs npm >= 11.15
+            - name: Update npm
+              run: npm install -g npm@11
+
+            - name: Check that the tag matches package.json
+              run: |
+                  VERSION="$(node -p "require('./package.json').version")"
+                  if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+                      echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+                      exit 1
+                  fi
+
+            - name: Stage package on npm (approve with 2FA afterwards)
+              run: |
+                  if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+                      npm stage publish --access public --tag next
+                  else
+                      npm stage publish --access public
+                  fi
+
+            - name: Create GitHub release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  VERSION="${GITHUB_REF_NAME#v}"
+                  awk -v h="### $VERSION" '$0 == h { f = 1; next } /^##/ { if (f) exit } f' README.md > notes.md
+                  if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+                      echo "Release $GITHUB_REF_NAME already exists"
+                  else
+                      PRE=""
+                      if [[ "$VERSION" == *-* ]]; then PRE="--prerelease"; fi
+                      gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md $PRE
+                  fi
