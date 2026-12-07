@@ -804,41 +804,15 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.24.0
+### 0.3.0
 
-- Admin in 11 languages (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn)
-- Texts the adapter creates itself (default notifications, words and units, status, summary and history texts, log,
-  admin replies) follow the system language: German if the system language is German, English otherwise
-- Datapoint names in English and German
-- README in English, German manual in `docs/de/README.md`
-- ESLint, package checks and tests in GitHub Actions; Node.js 22 or newer
-
-### 0.23.0
-
-- New outputs: Fully Kiosk Browser (speech on wall tablets) and Awtrix pixel clock (awtrix-light / awtrix-ng); README:
-  Apple Home and Google Home
-
-### 0.22.0
-
-- New summary datapoints: summary.anyAborted, abortedNames, anyPaused, pausedNames
-
-### 0.21.0
-
-- Optional power saving: switch the plug off after X minutes in status off (never during a run, pause, standby,
-  finished or learning run); new event "plug off"
-
-### 0.20.2
-
-- Admin: section "Datapoints" with sub-headings "reads only" and "writes"
-
-### 0.20.1
-
-- Admin: liveness query with its own heading, info box and both fields side by side
-
-### 0.20.0
-
-- Liveness query: if the plug is silent for 5 min during a run, a value is written to a chosen datapoint (HmIP:
-  virtual channel 5) so the hub notices a power outage at once (UNREACH)
+- First public release
+- Detects start, pause, end and abort of appliances from the power of a smart plug (or from a status datapoint)
+- Voice output (Alexa, SayIt, Fully Kiosk Browser, Awtrix) and messages (WhatsApp, Telegram, Signal, Pushover,
+  Pushsafer, ntfy, e-mail, Matrix, Discord) with quiet times and recipient tables
+- Learning run and threshold suggestions, energy and cost per run, history as JSON, table and HTML list for vis
+- Power outage detection, liveness check and optional power saving at the plug
+- Admin in 11 languages; texts the adapter creates follow the system language (German or English)
 
 ## License
 

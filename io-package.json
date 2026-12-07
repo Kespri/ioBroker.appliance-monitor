@@ -1,98 +1,20 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.24.0",
+    "version": "0.3.0",
     "news": {
-      "0.24.0": {
-        "en": "Admin and texts in 11 languages; texts the adapter creates follow the system language (German or English); English README; ESLint and GitHub Actions tests",
-        "de": "Admin und Texte in 11 Sprachen; vom Adapter erzeugte Texte folgen der Systemsprache (Deutsch oder Englisch); englisches README; ESLint und Tests mit GitHub Actions",
-        "ru": "Админка и тексты на 11 языках; тексты, создаваемые адаптером, следуют языку системы (немецкий или английский); README на английском; ESLint и тесты в GitHub Actions",
-        "pt": "Admin e textos em 11 idiomas; os textos criados pelo adaptador seguem o idioma do sistema (alemão ou inglês); README em inglês; ESLint e testes no GitHub Actions",
-        "nl": "Admin en teksten in 11 talen; teksten die de adapter zelf maakt volgen de systeemtaal (Duits of Engels); Engelse README; ESLint en tests met GitHub Actions",
-        "fr": "Admin et textes en 11 langues ; les textes créés par l'adaptateur suivent la langue du système (allemand ou anglais) ; README en anglais ; ESLint et tests avec GitHub Actions",
-        "it": "Admin e testi in 11 lingue; i testi creati dall'adattatore seguono la lingua di sistema (tedesco o inglese); README in inglese; ESLint e test con GitHub Actions",
-        "es": "Admin y textos en 11 idiomas; los textos que crea el adaptador siguen el idioma del sistema (alemán o inglés); README en inglés; ESLint y pruebas con GitHub Actions",
-        "pl": "Admin i teksty w 11 językach; teksty tworzone przez adapter są w języku systemu (niemiecki lub angielski); README po angielsku; ESLint i testy w GitHub Actions",
-        "uk": "Адмінка й тексти 11 мовами; тексти, які створює адаптер, відповідають мові системи (німецька або англійська); README англійською; ESLint і тести в GitHub Actions",
-        "zh-cn": "管理界面和文本支持 11 种语言；适配器生成的文本跟随系统语言（德语或英语）；英文 README；ESLint 和 GitHub Actions 测试"
-      },
-      "0.23.0": {
-        "en": "New outputs: Fully Kiosk Browser (speech on wall tablets) and Awtrix pixel clock (awtrix-light / awtrix-ng); README: Apple Home and Google Home",
-        "de": "Neue Ausgaben: Fully Kiosk Browser (Sprache auf Wand-Tablets) und Awtrix-Pixeluhr (awtrix-light / awtrix-ng); README: Apple Home und Google Home",
-        "ru": "Новые выходы: Fully Kiosk Browser (голосовой вывод на настенных планшетах) и пиксельные часы Awtrix (awtrix-light / awtrix-ng); README: Apple Home и Google Home",
-        "pt": "Novas saídas: Fully Kiosk Browser (voz em tablets de parede) e relógio de pixels Awtrix (awtrix-light / awtrix-ng); README: Apple Home e Google Home",
-        "nl": "Nieuwe uitvoer: Fully Kiosk Browser (spraak op wandtablets) en Awtrix-pixelklok (awtrix-light / awtrix-ng); README: Apple Home en Google Home",
-        "fr": "Nouvelles sorties : Fully Kiosk Browser (sortie vocale sur tablettes murales) et horloge à pixels Awtrix (awtrix-light / awtrix-ng) ; README : Apple Home et Google Home",
-        "it": "Nuove uscite: Fully Kiosk Browser (uscita vocale sui tablet a parete) e orologio a pixel Awtrix (awtrix-light / awtrix-ng); README: Apple Home e Google Home",
-        "es": "Nuevas salidas: Fully Kiosk Browser (voz en tablets de pared) y reloj de píxeles Awtrix (awtrix-light / awtrix-ng); README: Apple Home y Google Home",
-        "pl": "Nowe wyjścia: Fully Kiosk Browser (komunikaty głosowe na tabletach ściennych) i zegar pikselowy Awtrix (awtrix-light / awtrix-ng); README: Apple Home i Google Home",
-        "uk": "Нові виходи: Fully Kiosk Browser (мовлення на настінних планшетах) і піксельний годинник Awtrix (awtrix-light / awtrix-ng); README: Apple Home і Google Home",
-        "zh-cn": "新增输出：Fully Kiosk Browser（在壁挂平板上播报语音）和 Awtrix 像素时钟（awtrix-light / awtrix-ng）；README：Apple Home 和 Google Home"
-      },
-      "0.22.0": {
-        "en": "New summary datapoints: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "de": "Neue Sammel-Datenpunkte: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "ru": "Новые точки данных сводки: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "pt": "Novos pontos de dados de resumo: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "nl": "Nieuwe overzichtsdatapunten: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "fr": "Nouveaux points de données de synthèse : summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "it": "Nuovi datapoint di riepilogo: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "es": "Nuevos puntos de datos de resumen: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "pl": "Nowe punkty danych podsumowania: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "uk": "Нові точки даних підсумку: summary.anyAborted, abortedNames, anyPaused, pausedNames",
-        "zh-cn": "新增汇总数据点：summary.anyAborted、abortedNames、anyPaused、pausedNames"
-      },
-      "0.21.0": {
-        "en": "Optional power saving: switch the plug off after X minutes in status off (never during a run, pause, standby, finished or learning run); new event \"plug off\"",
-        "de": "Optional Strom sparen: Steckdose nach X Minuten im Status „Aus“ ausschalten (nie während Lauf, Pause, Standby, „fertig“ oder Lernlauf); neues Ereignis „Steckdose aus“",
-        "ru": "Экономия энергии (по желанию): выключение розетки через X минут в статусе off (никогда во время цикла, паузы, режима ожидания, состояния «завершено» или обучающего цикла); новое событие «розетка выкл.»",
-        "pt": "Poupança de energia opcional: desligar a tomada após X minutos no estado off (nunca durante um ciclo, pausa, standby, concluído ou ciclo de aprendizagem); novo evento \"tomada desligada\"",
-        "nl": "Optioneel stroom besparen: stekker na X minuten in status off uitschakelen (nooit tijdens een cyclus, pauze, standby, klaar of leercyclus); nieuwe gebeurtenis \"stekker uit\"",
-        "fr": "Économie d'énergie facultative : éteindre la prise après X minutes à l'état off (jamais pendant un cycle, une pause, en veille, à l'état « terminé » ou pendant un cycle d'apprentissage) ; nouvel événement « prise éteinte »",
-        "it": "Risparmio energetico opzionale: spegne la presa dopo X minuti nello stato off (mai durante un ciclo, una pausa, in standby, nello stato finished o durante un ciclo di apprendimento); nuovo evento \"presa spenta\"",
-        "es": "Ahorro de energía opcional: apagar el enchufe tras X minutos en estado off (nunca durante un ciclo, una pausa, standby, finished ni un ciclo de aprendizaje); nuevo evento \"enchufe apagado\"",
-        "pl": "Opcjonalne oszczędzanie energii: wyłączenie gniazdka po X minutach w statusie off (nigdy podczas pracy, pauzy, czuwania, w stanie finished ani podczas przebiegu uczącego); nowe zdarzenie „gniazdko wyłączone”",
-        "uk": "Необов'язкова економія енергії: вимикати розетку через X хвилин у стані off (ніколи під час циклу, паузи, очікування, стану «завершено» чи навчального циклу); нова подія «розетку вимкнено»",
-        "zh-cn": "可选节能：状态为 off 持续 X 分钟后关闭插座（运行、暂停、待机、已完成或学习运行期间绝不关闭）；新增事件“插座已关闭”"
-      },
-      "0.20.2": {
-        "en": "Admin: section \"Datapoints\" with sub-headings \"reads only\" and \"writes\"",
-        "de": "Admin: Abschnitt „Datenpunkte“ mit Zwischentiteln „Messung und Zustand (liest nur)“ und „Stromausfall schneller erkennen (schreibt)“",
-        "ru": "Админка: раздел «Точки данных» с подзаголовками «только чтение» и «запись»",
-        "pt": "Admin: seção \"Pontos de dados\" com subtítulos \"só leitura\" e \"escreve\"",
-        "nl": "Admin: sectie \"Datapunten\" met tussenkoppen \"alleen lezen\" en \"schrijft\"",
-        "fr": "Admin : section « Points de données » avec les sous-titres « lecture seule » et « écrit »",
-        "it": "Admin: sezione \"Datapoint\" con i sottotitoli \"solo lettura\" e \"scrive\"",
-        "es": "Admin: sección \"Puntos de datos\" con los subtítulos \"solo lectura\" y \"escribe\"",
-        "pl": "Admin: sekcja „Punkty danych” z podtytułami „tylko odczyt” i „zapisuje”",
-        "uk": "Адмін: розділ «Точки даних» з підзаголовками «лише читання» і «запис»",
-        "zh-cn": "管理界面：“数据点”部分，含子标题“只读”和“写入”"
-      },
-      "0.20.1": {
-        "en": "Admin: liveness query with its own heading, info box and both fields side by side",
-        "de": "Admin: Lebenszeichen-Abfrage mit eigener Überschrift „Stromausfall schneller erkennen“, Hinweisbox und beiden Feldern nebeneinander",
-        "ru": "Админка: проверка связи с собственным заголовком, информационным блоком и обоими полями рядом",
-        "pt": "Admin: consulta de sinal de vida com título próprio, caixa de informação e os dois campos lado a lado",
-        "nl": "Admin: levenscontrole met eigen kop, infovak en beide velden naast elkaar",
-        "fr": "Admin : requête de signe de vie avec son propre titre, un encadré d'information et les deux champs côte à côte",
-        "it": "Admin: verifica di attività con titolo proprio, riquadro informativo ed entrambi i campi affiancati",
-        "es": "Admin: consulta de actividad con título propio, cuadro informativo y ambos campos uno al lado del otro",
-        "pl": "Admin: zapytanie o aktywność z własnym nagłówkiem, polem informacyjnym i oboma polami obok siebie",
-        "uk": "Адмін: перевірка зв'язку з власним заголовком, інформаційним блоком і обома полями поруч",
-        "zh-cn": "管理界面：存活查询有独立标题、信息框，两个字段并排显示"
-      },
-      "0.20.0": {
-        "en": "Liveness query: if the plug is silent for 5 min during a run, a value is written to a chosen datapoint (HmIP: virtual channel 5) so the hub notices a power outage at once (UNREACH)",
-        "de": "Lebenszeichen-Abfrage: schweigt die Steckdose während eines Laufs 5 min, schreibt der Adapter einen Wert in einen gewählten Datenpunkt (HmIP: virtueller Kanal 5), damit die Zentrale einen Stromausfall sofort erkennt (UNREACH)",
-        "ru": "Проверка связи: если во время цикла розетка молчит 5 мин, в выбранную точку данных записывается значение (HmIP: виртуальный канал 5), чтобы хаб сразу заметил отключение питания (UNREACH)",
-        "pt": "Consulta de sinal de vida: se a tomada ficar em silêncio durante 5 min em um ciclo, é escrito um valor em um ponto de dados escolhido (HmIP: canal virtual 5) para que a central detecte de imediato uma falha de energia (UNREACH)",
-        "nl": "Levenscontrole: blijft de stekker tijdens een cyclus 5 min stil, dan wordt een waarde naar een gekozen datapunt geschreven (HmIP: virtueel kanaal 5), zodat de centrale stroomuitval direct opmerkt (UNREACH)",
-        "fr": "Requête de signe de vie : si la prise reste muette 5 min pendant un cycle, une valeur est écrite dans un point de données choisi (HmIP : canal virtuel 5) pour que la centrale détecte immédiatement une coupure de courant (UNREACH)",
-        "it": "Verifica di attività: se la presa resta silenziosa per 5 min durante un ciclo, viene scritto un valore in un datapoint a scelta (HmIP: canale virtuale 5), così la centrale rileva subito un'interruzione di corrente (UNREACH)",
-        "es": "Consulta de actividad: si el enchufe permanece en silencio 5 min durante un ciclo, se escribe un valor en el punto de datos elegido (HmIP: canal virtual 5) para que la central detecte de inmediato un corte de corriente (UNREACH)",
-        "pl": "Zapytanie o aktywność: jeśli gniazdko milczy przez 5 min podczas pracy, do wybranego punktu danych zapisywana jest wartość (HmIP: kanał wirtualny 5), dzięki czemu centrala od razu zauważa zanik zasilania (UNREACH)",
-        "uk": "Перевірка зв'язку: якщо розетка мовчить 5 хв під час циклу, у вибрану точку даних записується значення (HmIP: віртуальний канал 5), щоб хаб одразу помітив зникнення живлення (UNREACH)",
-        "zh-cn": "存活查询：运行期间插座 5 分钟没有消息时，向所选数据点写入一个值（HmIP：虚拟通道 5），使网关立即发现断电（UNREACH）"
+      "0.3.0": {
+        "en": "First public release: detects start, pause, end and abort of appliances from the power of a smart plug; voice (Alexa, SayIt, Fully Kiosk) and messages (WhatsApp, Telegram, Signal, Pushover, e-mail and more); learning run, cost, history; admin in 11 languages",
+        "de": "Erste öffentliche Version: erkennt Start, Pause, Ende und Abbruch von Geräten über die Leistung einer Messsteckdose; Sprache (Alexa, SayIt, Fully Kiosk) und Nachrichten (WhatsApp, Telegram, Signal, Pushover, E-Mail und mehr); Lernlauf, Kosten, Verlauf; Admin in 11 Sprachen",
+        "ru": "Первый публичный выпуск: определяет запуск, паузу, окончание и прерывание работы приборов по мощности умной розетки; голос (Alexa, SayIt, Fully Kiosk) и сообщения (WhatsApp, Telegram, Signal, Pushover, e-mail и др.); обучающий запуск, стоимость, история; админка на 11 языках",
+        "pt": "Primeira versão pública: deteta início, pausa, fim e interrupção de aparelhos pela potência de uma tomada inteligente; voz (Alexa, SayIt, Fully Kiosk) e mensagens (WhatsApp, Telegram, Signal, Pushover, e-mail e mais); ciclo de aprendizagem, custo, histórico; admin em 11 idiomas",
+        "nl": "Eerste openbare versie: herkent start, pauze, einde en afbreken van apparaten aan het vermogen van een slimme stekker; spraak (Alexa, SayIt, Fully Kiosk) en berichten (WhatsApp, Telegram, Signal, Pushover, e-mail en meer); leerrun, kosten, historie; admin in 11 talen",
+        "fr": "Première version publique : détecte le démarrage, la pause, la fin et l'interruption des appareils à partir de la puissance d'une prise connectée ; voix (Alexa, SayIt, Fully Kiosk) et messages (WhatsApp, Telegram, Signal, Pushover, e-mail et plus) ; cycle d'apprentissage, coût, historique ; admin en 11 langues",
+        "it": "Prima versione pubblica: rileva avvio, pausa, fine e interruzione degli elettrodomestici dalla potenza di una presa smart; voce (Alexa, SayIt, Fully Kiosk) e messaggi (WhatsApp, Telegram, Signal, Pushover, e-mail e altro); ciclo di apprendimento, costi, cronologia; admin in 11 lingue",
+        "es": "Primera versión pública: detecta inicio, pausa, fin e interrupción de electrodomésticos por la potencia de un enchufe inteligente; voz (Alexa, SayIt, Fully Kiosk) y mensajes (WhatsApp, Telegram, Signal, Pushover, e-mail y más); ciclo de aprendizaje, coste, historial; admin en 11 idiomas",
+        "pl": "Pierwsza publiczna wersja: rozpoznaje start, pauzę, koniec i przerwanie pracy urządzeń na podstawie mocy z inteligentnego gniazdka; głos (Alexa, SayIt, Fully Kiosk) i wiadomości (WhatsApp, Telegram, Signal, Pushover, e-mail i inne); cykl uczący, koszty, historia; admin w 11 językach",
+        "uk": "Перший публічний випуск: розпізнає запуск, паузу, завершення та переривання роботи приладів за потужністю розумної розетки; голос (Alexa, SayIt, Fully Kiosk) і повідомлення (WhatsApp, Telegram, Signal, Pushover, e-mail тощо); навчальний запуск, вартість, історія; адмінка 11 мовами",
+        "zh-cn": "首个公开版本：根据智能插座的功率识别电器的启动、暂停、结束和中止；语音（Alexa、SayIt、Fully Kiosk）和消息（WhatsApp、Telegram、Signal、Pushover、电子邮件等）；学习运行、费用、历史记录；管理界面支持 11 种语言"
       }
     },
     "titleLang": {
