@@ -98,3 +98,59 @@ test('fieldInfo: default of the device type, plus suggestion', () => {
     assert.equal(A.fieldInfo('dryer', 'endDelay', { endDelay: { value: 660, reason: 'x' } }), 'Standard: 300 · 💡 Vorschlag: 660 s (x)');
     assert.equal(A.fieldInfo('washer', 'foo', null), '');
 });
+
+// Tumbler data from a real installation (3 runs, no pauses, ~3.7 W after the end)
+const dryerData = () => ({
+    ...A.emptyData(),
+    idle: [...rep(0, 286), ...rep(3.87, 14)],
+    finished: [3.8, 3.75, 4.88, 3.32, 4.29, 3.98, ...rep(3.7, 57)],
+    pauses: [0, 0, 0],
+    durations: [4099791, 6341216, 4704862],
+});
+
+test('ranges: sensible span per field, lower end never the raw measurement', () => {
+    const r = A.ranges(dryer({ standbyPower: 2.5 }), dryerData());
+    assert.deepEqual(r.endPower, { lo: 9, hi: 59, runs: 3 });
+    assert.deepEqual(r.startPower, { lo: 16, runs: 3 });
+    assert.deepEqual(r.endDelay, { lo: 120, hi: 420, runs: 3 });
+    assert.deepEqual(r.minRunTime, { hi: 2400, runs: 3 });
+    assert.equal(r.standbyPower.lo, 0.1);
+    assert.ok(r.standbyPower.hi < 3.32, 'below the lowest readings after the end');
+    assert.ok(r.startDelay.note && r.restartDelay.note);
+});
+
+test('ranges: wait while runs or readings are missing', () => {
+    const r = A.ranges(dryer(), { ...dryerData(), pauses: [0], durations: [4099791] });
+    for (const k of A.KEYS) {
+        assert.equal(r[k].wait, true, k);
+    }
+    const r2 = A.ranges(dryer(), { ...dryerData(), finished: [3.7] });
+    assert.deepEqual(r2.endPower, { wait: true, runs: 3 });
+});
+
+test('fieldInfo: ✅ inside the range, ℹ️ outside, ⏳ without data, suggestion first', () => {
+    const r = A.ranges(dryer({ standbyPower: 2.5 }), dryerData());
+    assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r, 15), 'Standard: 15 · ✅ passt (3 Läufe, sinnvoll 9–59 W)');
+    assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r, 6), 'Standard: 15 · ℹ️ sinnvoll 9–59 W (3 Läufe)');
+    assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r), 'Standard: 15 · ✅ passt (3 Läufe, sinnvoll 9–59 W)', 'empty field = default');
+    assert.equal(A.fieldInfo('dryer', 'endDelay', {}, null, r, 300), 'Standard: 300 · ✅ passt (3 Läufe, sinnvoll 2:00 min – 7:00 min)');
+    assert.equal(A.fieldInfo('dryer', 'startPower', {}, null, r, 60), 'Standard: 60 · ✅ passt (3 Läufe, sinnvoll ab 16 W)');
+    assert.equal(A.fieldInfo('dryer', 'restartDelay', {}, null, r, 150), 'Standard: 150 – im Status Fertig (Knitterschutz) · ✅ passt (3 Läufe, kaum Bewegungen nach dem Ende gemessen)');
+    const w = A.ranges(dryer(), { ...dryerData(), durations: [4099791] });
+    assert.equal(A.fieldInfo('dryer', 'minRunTime', {}, null, w, 600), 'Standard: 600 – kürzere Läufe werden ignoriert · ⏳ noch zu wenig Daten (1 von 3 Läufen)');
+    // a suggestion or a learning-run match wins over the range
+    assert.equal(A.fieldInfo('dryer', 'endDelay', { endDelay: { value: 660, reason: 'x' } }, null, r, 300), 'Standard: 300 · 💡 Vorschlag: 660 s (x)');
+    assert.match(A.fieldInfo('dryer', 'endPower', {}, { endPower: 'y' }, r, 15), /✅ Lernlauf/);
+});
+
+test('ranges: washer with a low end threshold keeps the safe minimum, no push to a higher value', () => {
+    const cfg = washer({ startPower: 8, endDelay: 420 });
+    const d = {
+        ...A.emptyData(),
+        idle: [...rep(0, 285), ...rep(0.28, 15)],
+        finished: [1.06, 1.06, 0.18, ...rep(1.08, 29), 0.57, ...rep(3.18, 21), 0, 1.04, 1.04, 1.04, 0.59, 0.25],
+        pauses: [195717, 220758, 48269, 743188, 70442],
+        durations: [6678873, 5263182, 1148951, 2854272, 8544406],
+    };
+    assert.equal(A.fieldInfo('washer', 'endPower', {}, null, A.ranges(cfg, d), 4), 'Standard: 4 · ✅ passt (5 Läufe, sinnvoll 4–7.9 W)');
+});

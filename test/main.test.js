@@ -545,7 +545,14 @@ test('threshold suggestions: collected per run, written to states, answered for 
         return a.sent[0]?.message;
     };
     assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'endDelay', type: 'washer' }), 'Standard: 420 · 💡 Vorschlag: 450 s (längste Pause in den letzten 3 Läufen: 5:00 min)');
-    assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'startPower', type: 'washer' }), 'Standard: 10');
+    // 3 runs, but too few idle readings yet for "Start ab"
+    assert.equal(ask('getSuggestion', { name: 'Waschmaschine', key: 'startPower', type: 'washer' }), 'Standard: 10 · ⏳ noch zu wenig Messwerte');
+    // fields without a suggestion show the sensible range, checked against the value in the field (also unsaved)
+    assert.equal(
+        ask('getSuggestion', { name: 'Waschmaschine', key: 'minRunTime', type: 'washer', value: '300' }),
+        'Standard: 300 – kürzere Läufe werden ignoriert · ✅ passt (3 Läufe, sinnvoll bis 47:00 min)',
+    );
+    assert.match(ask('getSuggestion', { name: 'Waschmaschine', key: 'minRunTime', type: 'washer', value: '3000' }), /· ℹ️ sinnvoll bis 47:00 min \(3 Läufe\)$/);
     assert.equal(ask('getSuggestion', { name: 'Unbekannt', key: 'endDelay', type: 'dryer' }), 'Standard: 300');
     assert.ok(ask('applySuggestions', { name: 'Unbekannt' }).error);
 

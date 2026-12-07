@@ -1271,7 +1271,7 @@
                                 "_hint_standbyPower": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"standbyPower\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"standbyPower\",\"type\":\"${data.type}\",\"value\":\"${data.standbyPower}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1339,7 +1339,7 @@
                                 "_hint_startPower": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"startPower\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"startPower\",\"type\":\"${data.type}\",\"value\":\"${data.startPower}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1387,7 +1387,7 @@
                                 "_hint_startDelay": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"startDelay\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"startDelay\",\"type\":\"${data.type}\",\"value\":\"${data.startDelay}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1522,7 +1522,7 @@
                                 "_hint_endPower": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"endPower\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"endPower\",\"type\":\"${data.type}\",\"value\":\"${data.endPower}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1570,7 +1570,7 @@
                                 "_hint_endDelay": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"endDelay\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"endDelay\",\"type\":\"${data.type}\",\"value\":\"${data.endDelay}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1618,7 +1618,7 @@
                                 "_hint_minRunTime": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"minRunTime\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"minRunTime\",\"type\":\"${data.type}\",\"value\":\"${data.minRunTime}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",
@@ -1752,7 +1752,7 @@
                                 "_hint_restartDelay": {
                                     "type": "textSendTo",
                                     "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"restartDelay\",\"type\":\"${data.type}\"}",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"restartDelay\",\"type\":\"${data.type}\",\"value\":\"${data.restartDelay}\"}",
                                     "alsoDependsOn": [
                                         "name",
                                         "type",

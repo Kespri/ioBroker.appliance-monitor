@@ -142,6 +142,15 @@ program start, the longest pause per run and the runtimes. If a set value does n
 below the field, and `<appliance>.suggestions.*` holds text, count, JSON and one number per value. This needs at least
 3 runs, about 20 minutes idle and 10 minutes in status "finished".
 
+Fields without a suggestion show how the value fits the collected data:
+
+- "✅ fits (3 runs, sensible 9–59 W)": the value lies in the sensible range. The range starts above the measured
+  level with a margin on purpose – a value just above the measurement would delay the end
+- "ℹ️ sensible 9–59 W (3 runs)": outside the range, but not wrong enough for a suggestion
+- "⏳ not enough data yet (1 of 3 runs)": the adapter is still collecting
+
+The check uses the value in the field, also before saving.
+
 The adapter never changes anything by itself. **💡 Apply all suggestions** fills in all suggestions and saves.
 **Discard suggestions** hides them until a different value results and deletes the learning run result. **Automatic
 suggestions** in the General tab switches the suggestions off completely; the learning run still works.
@@ -807,6 +816,12 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.3
+
+- Admin: fields without a threshold suggestion now show whether the value fits the collected data – ✅ with the
+  sensible range, ℹ️ outside of it, ⏳ while there are not enough runs yet. The range never starts at the raw
+  measurement, so it does not tempt you to set a too tight value
+
 ### 0.3.2
 
 - Admin: input fields share a row evenly – one field takes the full width, two take half each, three a third, four a

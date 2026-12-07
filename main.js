@@ -516,6 +516,7 @@ class ApplianceMonitor extends utils.Adapter {
             learnResult: null, // measurements of the last learning run (until applied / discarded)
             dismissed: {}, // auto suggestions hidden with "Verwerfen": key -> value
             learnMatches: {}, // learning run: key -> reason, where the setting already fits
+            ranges: {}, // sensible range per threshold from the collected data (A.ranges)
         };
         delete cfg.row;
         try {
@@ -1689,6 +1690,8 @@ class ApplianceMonitor extends utils.Adapter {
     async updateSuggestions(dev, saveData = false) {
         // long-term suggestions (switchable in tab Allgemein; data is collected anyway)
         const raw = this.config.autoSuggestions === false ? {} : A.advise(dev.cfg, dev.adv);
+        // sensible ranges for the fields without a suggestion (✅ / ℹ️ / ⏳ under the field)
+        dev.ranges = this.config.autoSuggestions === false ? {} : A.ranges(dev.cfg, dev.adv);
         // discarded values stay hidden until a different value is suggested
         const dismissedBefore = JSON.stringify(dev.dismissed);
         for (const k of Object.keys(dev.dismissed)) {
@@ -1821,6 +1824,8 @@ class ApplianceMonitor extends utils.Adapter {
     async discardSuggestions(dev) {
         dev.learnResult = null;
         const raw = this.config.autoSuggestions === false ? {} : A.advise(dev.cfg, dev.adv);
+        // sensible ranges for the fields without a suggestion (✅ / ℹ️ / ⏳ under the field)
+        dev.ranges = this.config.autoSuggestions === false ? {} : A.ranges(dev.cfg, dev.adv);
         for (const [k, v] of Object.entries(raw)) {
             dev.dismissed[k] = v.value;
         }
@@ -2091,9 +2096,13 @@ class ApplianceMonitor extends utils.Adapter {
                     reply([{ label: t('Alle', 'All'), value: R.ALL }, ...names.map(n => ({ label: n, value: n }))]);
                     break;
                 }
-                case 'getSuggestion':
-                    reply(A.fieldInfo(msg.type, msg.key, dev ? dev.suggestions : null, dev ? dev.learnMatches : null));
+                case 'getSuggestion': {
+                    // value in the field (also unsaved); empty = default of the device type
+                    const raw = msg.value === undefined || msg.value === null ? '' : String(msg.value).trim().replace(',', '.');
+                    const value = raw === '' || !Number.isFinite(Number(raw)) ? undefined : Number(raw);
+                    reply(A.fieldInfo(msg.type, msg.key, dev ? dev.suggestions : null, dev ? dev.learnMatches : null, dev ? dev.ranges : null, value));
                     break;
+                }
                 case 'getLearnStatus':
                     reply(dev ? this.learnStatus(dev) : t('Gerät erst speichern', 'Save the appliance first'));
                     break;

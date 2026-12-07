@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "news": {
+      "0.3.3": {
+        "en": "Admin: fields without a threshold suggestion show whether the value fits the collected data (✅ with the sensible range, ℹ️ outside of it, ⏳ while data is missing)",
+        "de": "Admin: Felder ohne Schwellwert-Vorschlag zeigen, ob der Wert zu den gesammelten Daten passt (✅ mit sinnvollem Bereich, ℹ️ ausserhalb, ⏳ solange Daten fehlen)",
+        "ru": "Админка: поля без предложения порога показывают, подходит ли значение к собранным данным (✅ с разумным диапазоном, ℹ️ вне его, ⏳ пока данных мало)",
+        "pt": "Admin: campos sem sugestão de limiar mostram se o valor se ajusta aos dados recolhidos (✅ com o intervalo sensato, ℹ️ fora dele, ⏳ enquanto faltam dados)",
+        "nl": "Admin: velden zonder drempelvoorstel tonen of de waarde past bij de verzamelde gegevens (✅ met zinvol bereik, ℹ️ daarbuiten, ⏳ zolang gegevens ontbreken)",
+        "fr": "Admin : les champs sans suggestion de seuil indiquent si la valeur correspond aux données collectées (✅ avec la plage conseillée, ℹ️ en dehors, ⏳ tant que les données manquent)",
+        "it": "Admin: i campi senza suggerimento di soglia mostrano se il valore è adatto ai dati raccolti (✅ con l'intervallo consigliato, ℹ️ al di fuori, ⏳ finché mancano dati)",
+        "es": "Admin: los campos sin sugerencia de umbral muestran si el valor encaja con los datos recogidos (✅ con el rango sensato, ℹ️ fuera de él, ⏳ mientras faltan datos)",
+        "pl": "Admin: pola bez propozycji progu pokazują, czy wartość pasuje do zebranych danych (✅ z rozsądnym zakresem, ℹ️ poza nim, ⏳ dopóki brakuje danych)",
+        "uk": "Адмінка: поля без пропозиції порогу показують, чи підходить значення до зібраних даних (✅ з розумним діапазоном, ℹ️ поза ним, ⏳ поки даних замало)",
+        "zh-cn": "管理界面：没有阈值建议的字段会显示该值是否符合收集的数据（✅ 并给出合理范围，ℹ️ 超出范围，⏳ 数据尚不足）"
+      },
       "0.3.2": {
         "en": "Admin: input fields share a row evenly (1 = full width, 2 = halves, 3 = thirds, 4 = quarters) and wrap on narrow screens; hidden fields no longer leave a gap; emoji, status value, sound and priority fields are translated",
         "de": "Admin: Eingabefelder teilen sich die Zeile gleichmässig (1 = ganze Breite, 2 = Hälften, 3 = Drittel, 4 = Viertel) und brechen bei schmalem Fenster um; ausgeblendete Felder lassen keine Lücke mehr; Emoji-, Statuswert-, Ton- und Prioritätsfelder sind übersetzt",
