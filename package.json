@@ -9,7 +9,7 @@
   "homepage": "https://github.com/Kespri/ioBroker.appliance-monitor",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kespri/ioBroker.appliance-monitor.git"
+    "url": "git+https://github.com/Kespri/ioBroker.appliance-monitor.git"
   },
   "bugs": {
     "url": "https://github.com/Kespri/ioBroker.appliance-monitor/issues"
