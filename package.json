@@ -4,7 +4,7 @@
   "description": "Detects start, pause and end of household appliances (washing machine, dryer, dishwasher) via a smart plug or status datapoint and notifies by speech and messages",
   "author": {
     "name": "Kespri",
-    "email": "51025431+Kespri@users.noreply.github.com"
+    "email": "kespri@protonmail.com"
   },
   "homepage": "https://github.com/Kespri/ioBroker.appliance-monitor",
   "repository": {

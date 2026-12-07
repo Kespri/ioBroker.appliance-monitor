@@ -44,7 +44,7 @@
       "zh-cn": "通过智能插座或家电状态数据点检测家用电器的启动、暂停和结束，并通过语音（Alexa、SayIt、Fully Kiosk）和消息（WhatsApp、Telegram、Pushover、Signal、电子邮件、Matrix、Discord、Pushsafer、ntfy、Awtrix）发送通知"
     },
     "authors": [
-      "Kespri <51025431+Kespri@users.noreply.github.com>"
+      "Kespri <kespri@protonmail.com>"
     ],
     "keywords": [
       "washing machine",
