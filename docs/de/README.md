@@ -89,6 +89,9 @@ Admin merkt sich im Browser, welche offen sind.
 Der Adapter reagiert auf jeden neuen Leistungswert und arbeitet mit Zeitfenstern. Das passt zu Steckdosen, die nur
 bei einer Änderung einen Wert schicken.
 
+Im Admin ordnet der Abschnitt „Erkennung“ die Felder nach dem Status, zu dem sie führen: Aus und Standby, Läuft,
+Pause, Fertig, Nach „Fertig“ und Abgebrochen.
+
 - Start: Die Leistung bleibt **Start bestätigen nach** Sekunden über **Start ab**. Die Startzeit wird auf den
   ersten Wert über der Schwelle zurückgerechnet.
 - Ende: Die Leistung bleibt **Ende bestätigen nach** Sekunden unter **Ende unter**. Dieses Fenster muss länger

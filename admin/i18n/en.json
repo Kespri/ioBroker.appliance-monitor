@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.",
     "Discard suggestions": "Discard suggestions",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "hides the current suggestions until a new one arrives; deletes the learning run result",
-    "End, pause & reminder": "End, pause & reminder",
     "End “finished” state": "End “finished” state",
     "manually": "manually",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "As soon as the appliance is switched off. You can also acknowledge via control.confirm.",
@@ -547,5 +546,10 @@
     "Custom CSS": "Custom CSS",
     "Include custom style": "Include custom style",
     "Appends the CSS at the end, even if “Include style” is off": "Appends the CSS at the end, even if “Include style” is off",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "Status: off → standby → running → (pause) → finished / aborted → off",
+    "Off and standby": "Off and standby",
+    "Running": "Running",
+    "After “finished”": "After “finished”",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”."
 }

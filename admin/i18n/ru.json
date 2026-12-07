@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "Прибор выкл. → начать обучающий цикл → включить → запустить программу → выключить после окончания → останавливается сам (или нажмите ещё раз). Если какой-то части не хватает, адаптер пропускает это предложение.",
     "Discard suggestions": "Отклонить предложения",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "скрывает текущие предложения до появления нового; удаляет результат обучающего цикла",
-    "End, pause & reminder": "Конец, пауза и напоминание",
     "End “finished” state": "Сброс состояния «завершено»",
     "manually": "вручную",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "Как только прибор выключен. Подтвердить можно также через control.confirm.",
@@ -547,5 +546,10 @@
     "Custom CSS": "Свой CSS",
     "Include custom style": "Подключить свой стиль",
     "Appends the CSS at the end, even if “Include style” is off": "Добавляет CSS в конец, даже если «Подключить стиль» выключен",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Классы: .apm-list (всё), .apm-bar (кнопки: label, input:checked+label), .apm-search, .apm-tbl (таблица), th, td, tr.apm-done / tr.apm-abort, столбцы .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, пустой список td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Классы: .apm-list (всё), .apm-bar (кнопки: label, input:checked+label), .apm-search, .apm-tbl (таблица), th, td, tr.apm-done / tr.apm-abort, столбцы .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, пустой список td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "Статус: выкл. → ожидание → работает → (пауза) → завершено / отменено → выкл.",
+    "Off and standby": "Выкл. и ожидание",
+    "Running": "Работает",
+    "After “finished”": "После «Завершено»",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "Сбой питания (статус «прервано») настраивается в разделе «Точки данных»: «Доступность» и «Макс. перерыв (мин)»."
 }

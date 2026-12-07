@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "news": {
+      "0.3.1": {
+        "en": "Admin: section \"Detection\" sorted by status with subheadings (off and standby, running, pause, finished, after \"finished\", aborted); power saving hint names the field \"Off below (W)\"",
+        "de": "Admin: Abschnitt „Erkennung“ nach Status sortiert, mit Zwischentiteln (Aus und Standby, Läuft, Pause, Fertig, Nach „Fertig“, Abgebrochen); Hinweis bei Strom sparen nennt das Feld „Aus unter (W)“",
+        "ru": "Админка: раздел «Распознавание» упорядочен по статусам с подзаголовками (выкл. и ожидание, работает, пауза, завершено, после «Завершено», отменено); подсказка экономии энергии называет поле «Выкл. ниже (Вт)»",
+        "pt": "Admin: secção “Detecção” ordenada por estado com subtítulos (desligado e standby, em funcionamento, pausa, concluído, depois de “Concluído”, interrompido); a dica de poupança de energia indica o campo “Desligado abaixo de (W)”",
+        "nl": "Admin: sectie “Detectie” gesorteerd op status met tussenkoppen (uit en stand-by, actief, pauze, klaar, na “Klaar”, afgebroken); hint bij stroom besparen noemt het veld “Uit onder (W)”",
+        "fr": "Admin : section « Détection » triée par statut avec sous-titres (éteint et veille, en marche, pause, terminé, après « Terminé », annulé) ; l’aide pour l’économie d’énergie nomme le champ « Éteint en dessous de (W) »",
+        "it": "Admin: sezione “Rilevamento” ordinata per stato con sottotitoli (spento e standby, in funzione, pausa, terminato, dopo “Terminato”, annullato); il suggerimento sul risparmio energetico indica il campo “Spento sotto (W)”",
+        "es": "Admin: sección “Detección” ordenada por estado con subtítulos (apagado y standby, en marcha, pausa, terminado, después de “Terminado”, cancelado); la ayuda de ahorro de energía nombra el campo “Apagado por debajo de (W)”",
+        "pl": "Admin: sekcja „Wykrywanie” uporządkowana według statusu z podtytułami (wyłączone i czuwanie, pracuje, pauza, zakończone, po „Zakończone”, przerwane); podpowiedź oszczędzania energii wskazuje pole „Wyłączone poniżej (W)”",
+        "uk": "Адмінка: розділ «Визначення» впорядковано за статусами з підзаголовками (вимк. і очікування, працює, пауза, завершено, після «Завершено», скасовано); підказка щодо економії енергії називає поле «Вимкнено нижче (Вт)»",
+        "zh-cn": "管理界面：“检测”部分按状态排序并加小标题（关闭和待机、运行中、暂停、已完成、“已完成”之后、已中止）；节能提示指明字段“低于此值为关闭 (W)”"
+      },
       "0.3.0": {
         "en": "First public release: detects start, pause, end and abort of appliances from the power of a smart plug; voice (Alexa, SayIt, Fully Kiosk) and messages (WhatsApp, Telegram, Signal, Pushover, e-mail and more); learning run, cost, history; admin in 11 languages",
         "de": "Erste öffentliche Version: erkennt Start, Pause, Ende und Abbruch von Geräten über die Leistung einer Messsteckdose; Sprache (Alexa, SayIt, Fully Kiosk) und Nachrichten (WhatsApp, Telegram, Signal, Pushover, E-Mail und mehr); Lernlauf, Kosten, Verlauf; Admin in 11 Sprachen",

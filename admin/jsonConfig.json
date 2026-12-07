@@ -1088,7 +1088,105 @@
                             "size": 4,
                             "xs": 12,
                             "sm": 12,
+                            "newLine": true
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_detectFlow",
+                            "text": "Status: off → standby → running → (pause) → finished / aborted → off",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
                             "newLine": true,
+                            "style": {
+                                "fontSize": "0.8rem",
+                                "lineHeight": 1.6,
+                                "opacity": 0.75,
+                                "marginBottom": "4px"
+                            }
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetOff",
+                            "text": "Off and standby",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "4px",
+                                "marginBottom": "4px"
+                            },
+                            "hidden": "data.source === 'state'"
+                        },
+                        {
+                            "type": "panel",
+                            "attr": "_p_standbyPower",
+                            "items": {
+                                "standbyPower": {
+                                    "type": "number",
+                                    "label": "Off below (W)",
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "md": 12
+                                },
+                                "_hint_standbyPower": {
+                                    "type": "textSendTo",
+                                    "command": "getSuggestion",
+                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"standbyPower\",\"type\":\"${data.type}\"}",
+                                    "alsoDependsOn": [
+                                        "name",
+                                        "type",
+                                        "standbyPower"
+                                    ],
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "style": {
+                                        "fontSize": "0.75rem",
+                                        "lineHeight": 1.66,
+                                        "marginTop": "-5px",
+                                        "opacity": 0.6
+                                    },
+                                    "md": 12
+                                }
+                            },
+                            "style": {
+                                "width": "clamp(calc(25% - 12px), (1200px - 100%) * 999, clamp(calc(50% - 8px), (600px - 100%) * 999, 100%)) !important",
+                                "alignContent": "flex-start !important",
+                                "& label.MuiInputLabel-shrink": {
+                                    "color": "text.primary",
+                                    "fontWeight": 500
+                                },
+                                "marginBottom": "8px"
+                            },
+                            "hidden": "data.source === 'state'"
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetRun",
+                            "text": "Running",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "12px",
+                                "marginBottom": "4px"
+                            },
                             "hidden": "data.source === 'state'"
                         },
                         {
@@ -1172,6 +1270,87 @@
                                     "fontWeight": 500
                                 },
                                 "marginBottom": "8px"
+                            },
+                            "hidden": "data.source === 'state'"
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetPause",
+                            "text": "Pause",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "12px",
+                                "marginBottom": "4px"
+                            }
+                        },
+                        {
+                            "type": "panel",
+                            "attr": "_p_maxPauseHours",
+                            "style": {
+                                "width": "clamp(calc(25% - 12px), (1200px - 100%) * 999, clamp(calc(50% - 8px), (600px - 100%) * 999, 100%)) !important",
+                                "alignContent": "flex-start !important",
+                                "& label.MuiInputLabel-shrink": {
+                                    "color": "text.primary",
+                                    "fontWeight": 500
+                                },
+                                "marginBottom": "8px"
+                            },
+                            "items": {
+                                "maxPauseHours": {
+                                    "type": "number",
+                                    "label": "Max. pause (h)",
+                                    "help": "longer pause = abort, 0 = unlimited",
+                                    "default": 12,
+                                    "min": 0,
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "md": 12
+                                }
+                            }
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_detPauseOutage",
+                            "text": "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.8rem",
+                                "lineHeight": 1.6,
+                                "opacity": 0.75,
+                                "marginBottom": "4px"
+                            }
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetFinished",
+                            "text": "Finished",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "12px",
+                                "marginBottom": "4px"
                             },
                             "hidden": "data.source === 'state'"
                         },
@@ -1261,48 +1440,6 @@
                         },
                         {
                             "type": "panel",
-                            "attr": "_p_standbyPower",
-                            "items": {
-                                "standbyPower": {
-                                    "type": "number",
-                                    "label": "Off below (W)",
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "md": 12
-                                },
-                                "_hint_standbyPower": {
-                                    "type": "textSendTo",
-                                    "command": "getSuggestion",
-                                    "jsonData": "{\"name\":\"${data.name}\",\"key\":\"standbyPower\",\"type\":\"${data.type}\"}",
-                                    "alsoDependsOn": [
-                                        "name",
-                                        "type",
-                                        "standbyPower"
-                                    ],
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "style": {
-                                        "fontSize": "0.75rem",
-                                        "lineHeight": 1.66,
-                                        "marginTop": "-5px",
-                                        "opacity": 0.6
-                                    },
-                                    "md": 12
-                                }
-                            },
-                            "style": {
-                                "width": "clamp(calc(25% - 12px), (1200px - 100%) * 999, clamp(calc(50% - 8px), (600px - 100%) * 999, 100%)) !important",
-                                "alignContent": "flex-start !important",
-                                "& label.MuiInputLabel-shrink": {
-                                    "color": "text.primary",
-                                    "fontWeight": 500
-                                },
-                                "marginBottom": "8px"
-                            },
-                            "hidden": "data.source === 'state'"
-                        },
-                        {
-                            "type": "panel",
                             "attr": "_p_minRunTime",
                             "items": {
                                 "minRunTime": {
@@ -1342,6 +1479,86 @@
                                 "marginBottom": "8px"
                             },
                             "hidden": "data.source === 'state'"
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetAfter",
+                            "text": "After “finished”",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "12px",
+                                "marginBottom": "4px"
+                            }
+                        },
+                        {
+                            "type": "panel",
+                            "attr": "_p_finish",
+                            "items": {
+                                "finishReset": {
+                                    "type": "select",
+                                    "label": "End “finished” state",
+                                    "default": "auto",
+                                    "options": [
+                                        {
+                                            "label": "automatic",
+                                            "value": "auto"
+                                        },
+                                        {
+                                            "label": "manually",
+                                            "value": "manual"
+                                        }
+                                    ],
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "md": 12
+                                },
+                                "_frHelpAuto": {
+                                    "type": "staticText",
+                                    "text": "As soon as the appliance is switched off. You can also acknowledge via control.confirm.",
+                                    "hidden": "data.finishReset === 'manual'",
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "style": {
+                                        "fontSize": "0.75rem",
+                                        "lineHeight": 1.66,
+                                        "marginTop": "-5px",
+                                        "opacity": 0.6
+                                    },
+                                    "md": 12
+                                },
+                                "_frHelpManual": {
+                                    "type": "staticText",
+                                    "text": "Only via control.confirm (e.g. vis button, Alexa routine). Switching off is ignored, reminders continue until acknowledged.",
+                                    "hidden": "data.finishReset !== 'manual'",
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "style": {
+                                        "fontSize": "0.75rem",
+                                        "lineHeight": 1.66,
+                                        "marginTop": "-5px",
+                                        "opacity": 0.6
+                                    },
+                                    "md": 12
+                                }
+                            },
+                            "style": {
+                                "width": "clamp(calc(50% - 8px), (600px - 100%) * 999, 100%) !important",
+                                "alignContent": "flex-start !important",
+                                "& label.MuiInputLabel-shrink": {
+                                    "color": "text.primary",
+                                    "fontWeight": 500
+                                },
+                                "marginBottom": "8px"
+                            }
                         },
                         {
                             "type": "panel",
@@ -1384,6 +1601,61 @@
                                 "marginBottom": "8px"
                             },
                             "hidden": "data.source === 'state'"
+                        },
+                        {
+                            "type": "staticText",
+                            "attr": "_subDetAborted",
+                            "text": "Aborted",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12,
+                            "newLine": true,
+                            "style": {
+                                "fontSize": "0.95rem",
+                                "fontWeight": 600,
+                                "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
+                                "paddingBottom": "4px",
+                                "marginTop": "12px",
+                                "marginBottom": "4px"
+                            }
+                        },
+                        {
+                            "type": "panel",
+                            "attr": "_p_abort",
+                            "items": {
+                                "abortDetection": {
+                                    "type": "checkbox",
+                                    "label": "Detect abort",
+                                    "default": false,
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "md": 12
+                                },
+                                "_abortHelp": {
+                                    "type": "staticText",
+                                    "text": "switched off after < 50 % of the typical runtime",
+                                    "xs": 12,
+                                    "sm": 12,
+                                    "style": {
+                                        "fontSize": "0.75rem",
+                                        "lineHeight": 1.66,
+                                        "marginTop": "-13px",
+                                        "opacity": 0.6
+                                    },
+                                    "md": 12
+                                }
+                            },
+                            "style": {
+                                "width": "clamp(calc(50% - 8px), (600px - 100%) * 999, 100%) !important",
+                                "alignContent": "flex-start !important",
+                                "& label.MuiInputLabel-shrink": {
+                                    "color": "text.primary",
+                                    "fontWeight": 500
+                                },
+                                "marginBottom": "8px"
+                            }
                         },
                         {
                             "type": "staticText",
@@ -1546,108 +1818,11 @@
                         {
                             "type": "header",
                             "attr": "_hSecEnd",
-                            "text": "End, pause & reminder",
+                            "text": "Reminder",
                             "size": 4,
                             "xs": 12,
                             "sm": 12,
                             "newLine": true
-                        },
-                        {
-                            "type": "panel",
-                            "attr": "_p_finish",
-                            "items": {
-                                "finishReset": {
-                                    "type": "select",
-                                    "label": "End “finished” state",
-                                    "default": "auto",
-                                    "options": [
-                                        {
-                                            "label": "automatic",
-                                            "value": "auto"
-                                        },
-                                        {
-                                            "label": "manually",
-                                            "value": "manual"
-                                        }
-                                    ],
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "md": 12
-                                },
-                                "_frHelpAuto": {
-                                    "type": "staticText",
-                                    "text": "As soon as the appliance is switched off. You can also acknowledge via control.confirm.",
-                                    "hidden": "data.finishReset === 'manual'",
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "style": {
-                                        "fontSize": "0.75rem",
-                                        "lineHeight": 1.66,
-                                        "marginTop": "-5px",
-                                        "opacity": 0.6
-                                    },
-                                    "md": 12
-                                },
-                                "_frHelpManual": {
-                                    "type": "staticText",
-                                    "text": "Only via control.confirm (e.g. vis button, Alexa routine). Switching off is ignored, reminders continue until acknowledged.",
-                                    "hidden": "data.finishReset !== 'manual'",
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "style": {
-                                        "fontSize": "0.75rem",
-                                        "lineHeight": 1.66,
-                                        "marginTop": "-5px",
-                                        "opacity": 0.6
-                                    },
-                                    "md": 12
-                                }
-                            },
-                            "style": {
-                                "width": "clamp(calc(50% - 8px), (600px - 100%) * 999, 100%) !important",
-                                "alignContent": "flex-start !important",
-                                "& label.MuiInputLabel-shrink": {
-                                    "color": "text.primary",
-                                    "fontWeight": 500
-                                },
-                                "marginBottom": "8px"
-                            }
-                        },
-                        {
-                            "type": "panel",
-                            "attr": "_p_abort",
-                            "items": {
-                                "abortDetection": {
-                                    "type": "checkbox",
-                                    "label": "Detect abort",
-                                    "default": false,
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "md": 12
-                                },
-                                "_abortHelp": {
-                                    "type": "staticText",
-                                    "text": "switched off after < 50 % of the typical runtime",
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "style": {
-                                        "fontSize": "0.75rem",
-                                        "lineHeight": 1.66,
-                                        "marginTop": "-13px",
-                                        "opacity": 0.6
-                                    },
-                                    "md": 12
-                                }
-                            },
-                            "style": {
-                                "width": "clamp(calc(50% - 8px), (600px - 100%) * 999, 100%) !important",
-                                "alignContent": "flex-start !important",
-                                "& label.MuiInputLabel-shrink": {
-                                    "color": "text.primary",
-                                    "fontWeight": 500
-                                },
-                                "marginBottom": "8px"
-                            }
                         },
                         {
                             "type": "panel",
@@ -1690,31 +1865,6 @@
                                     "type": "number",
                                     "label": "Number of reminders",
                                     "help": "Empty = value from “General” tab",
-                                    "min": 0,
-                                    "xs": 12,
-                                    "sm": 12,
-                                    "md": 12
-                                }
-                            }
-                        },
-                        {
-                            "type": "panel",
-                            "attr": "_p_maxPauseHours",
-                            "style": {
-                                "width": "clamp(calc(25% - 12px), (1200px - 100%) * 999, clamp(calc(50% - 8px), (600px - 100%) * 999, 100%)) !important",
-                                "alignContent": "flex-start !important",
-                                "& label.MuiInputLabel-shrink": {
-                                    "color": "text.primary",
-                                    "fontWeight": 500
-                                },
-                                "marginBottom": "8px"
-                            },
-                            "items": {
-                                "maxPauseHours": {
-                                    "type": "number",
-                                    "label": "Max. pause (h)",
-                                    "help": "longer pause = abort, 0 = unlimited",
-                                    "default": 12,
                                     "min": 0,
                                     "xs": 12,
                                     "sm": 12,

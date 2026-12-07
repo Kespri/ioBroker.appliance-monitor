@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "关闭家电 → 开始学习运行 → 打开家电 → 启动程序 → 结束后关闭家电 → 自动停止（或再次点击）。如果缺少某个环节，适配器会跳过相应建议。",
     "Discard suggestions": "放弃建议",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "隐藏当前建议，直到出现新建议；删除学习运行结果",
-    "End, pause & reminder": "结束、暂停和提醒",
     "End “finished” state": "结束“已完成”状态",
     "manually": "手动",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "家电关闭后立即结束。也可以通过 control.confirm 确认。",
@@ -547,5 +546,10 @@
     "Custom CSS": "自定义 CSS",
     "Include custom style": "包含自定义样式",
     "Appends the CSS at the end, even if “Include style” is off": "将 CSS 追加到末尾，即使“包含样式”已关闭",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "类：.apm-list（全部）、.apm-bar（按钮：label、input:checked+label）、.apm-search、.apm-tbl（表格）、th、td、tr.apm-done / tr.apm-abort，列 .apm-c-date、-start、-end、-duration、-energy、-cost、-aborted，空列表 td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "类：.apm-list（全部）、.apm-bar（按钮：label、input:checked+label）、.apm-search、.apm-tbl（表格）、th、td、tr.apm-done / tr.apm-abort，列 .apm-c-date、-start、-end、-duration、-energy、-cost、-aborted，空列表 td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "状态：关闭 → 待机 → 运行中 →（暂停）→ 已完成 / 已中止 → 关闭",
+    "Off and standby": "关闭和待机",
+    "Running": "运行中",
+    "After “finished”": "“已完成”之后",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "停电（状态“中断”）在“数据点”中设置：“可达性”和“最长中断（分钟）”。"
 }

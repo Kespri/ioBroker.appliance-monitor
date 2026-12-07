@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "Apparaat uit → leercyclus starten → inschakelen → programma starten → na het einde uitschakelen → stopt vanzelf (of nogmaals klikken). Ontbreekt een deel, dan slaat de adapter dat voorstel over.",
     "Discard suggestions": "Voorstellen negeren",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "verbergt de huidige voorstellen tot er een nieuw komt; wist het resultaat van de leercyclus",
-    "End, pause & reminder": "Einde, pauze en herinnering",
     "End “finished” state": "Status “klaar” beëindigen",
     "manually": "handmatig",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "Zodra het apparaat wordt uitgeschakeld. Bevestigen kan ook via control.confirm.",
@@ -547,5 +546,10 @@
     "Custom CSS": "Eigen CSS",
     "Include custom style": "Eigen stijl meenemen",
     "Appends the CSS at the end, even if “Include style” is off": "Voegt de CSS aan het einde toe, ook als “Stijl meenemen” uit staat",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Klassen: .apm-list (alles), .apm-bar (knoppen: label, input:checked+label), .apm-search, .apm-tbl (tabel), th, td, tr.apm-done / tr.apm-abort, kolommen .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, lege lijst td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Klassen: .apm-list (alles), .apm-bar (knoppen: label, input:checked+label), .apm-search, .apm-tbl (tabel), th, td, tr.apm-done / tr.apm-abort, kolommen .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, lege lijst td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "Status: uit → stand-by → actief → (pauze) → klaar / afgebroken → uit",
+    "Off and standby": "Uit en stand-by",
+    "Running": "Actief",
+    "After “finished”": "Na “Klaar”",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "Een stroomstoring (status “onderbroken”) stel je in bij Datapunten: “Bereikbaarheid” en “Max. onderbreking (min)”."
 }

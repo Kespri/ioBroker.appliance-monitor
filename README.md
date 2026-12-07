@@ -90,6 +90,9 @@ remembers in the browser which ones are open.
 The adapter reacts to every new power value and works with time windows. This suits plugs that send a value only
 when the power changes.
 
+In the admin, the section "Detection" groups the fields by the status they lead to: off and standby, running,
+pause, finished, after "finished" and aborted.
+
 - Start: the power stays above **Start above** for **Confirm start after** seconds. The adapter dates the start back
   to the first value above the threshold.
 - End: the power stays below **End below** for **Confirm end after** seconds. This window must be longer than the
@@ -804,6 +807,13 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.1
+
+- Admin: the section "Detection" is sorted by status with subheadings (off and standby, running, pause, finished,
+  after "finished", aborted); **Max. pause**, **End “finished” state** and **Detect abort** moved there, the section
+  "Reminder" keeps the reminder fields
+- Power saving hint names the field "Off below (W)" instead of a "standby power" that does not exist
+
 ### 0.3.0
 
 - First public release

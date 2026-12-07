@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "Urządzenie wyłączone → start przebiegu uczącego → włącz → uruchom program → po zakończeniu wyłącz → kończy się samo (lub kliknij ponownie). Jeśli czegoś brakuje, adapter pomija daną sugestię.",
     "Discard suggestions": "Odrzuć sugestie",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "ukrywa bieżące sugestie do czasu pojawienia się nowej; usuwa wynik przebiegu uczącego",
-    "End, pause & reminder": "Koniec, pauza i przypomnienie",
     "End “finished” state": "Zakończ stan „zakończone”",
     "manually": "ręcznie",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "Gdy tylko urządzenie zostanie wyłączone. Możesz też potwierdzić przez control.confirm.",
@@ -547,5 +546,10 @@
     "Custom CSS": "Własny CSS",
     "Include custom style": "Dołącz własny styl",
     "Appends the CSS at the end, even if “Include style” is off": "Dołącza CSS na końcu, nawet gdy „Dołącz styl” jest wyłączone",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Klasy: .apm-list (całość), .apm-bar (przyciski: label, input:checked+label), .apm-search, .apm-tbl (tabela), th, td, tr.apm-done / tr.apm-abort, kolumny .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, pusta lista td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Klasy: .apm-list (całość), .apm-bar (przyciski: label, input:checked+label), .apm-search, .apm-tbl (tabela), th, td, tr.apm-done / tr.apm-abort, kolumny .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, pusta lista td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "Status: wyłączone → czuwanie → pracuje → (pauza) → zakończone / przerwane → wyłączone",
+    "Off and standby": "Wyłączone i czuwanie",
+    "Running": "Pracuje",
+    "After “finished”": "Po „Zakończone”",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "Awarię zasilania (status „przerwane”) ustawiasz w sekcji Punkty danych: „Osiągalność” i „Maks. przerwa (min)”."
 }

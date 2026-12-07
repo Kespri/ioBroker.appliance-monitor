@@ -74,7 +74,6 @@
     "Appliance off → start learning run → switch on → start program → switch off after the end → stops by itself (or click again). If a part is missing, the adapter skips that suggestion.": "Appareil éteint → démarrer le cycle d'apprentissage → allumer → lancer le programme → éteindre après la fin → s'arrête tout seul (ou cliquer à nouveau). S'il manque une partie, l'adaptateur ignore cette suggestion.",
     "Discard suggestions": "Rejeter les suggestions",
     "hides the current suggestions until a new one arrives; deletes the learning run result": "masque les suggestions actuelles jusqu'à la prochaine ; supprime le résultat du cycle d'apprentissage",
-    "End, pause & reminder": "Fin, pause et rappel",
     "End “finished” state": "Quitter l'état « terminé »",
     "manually": "manuellement",
     "As soon as the appliance is switched off. You can also acknowledge via control.confirm.": "Dès que l'appareil est éteint. Vous pouvez aussi acquitter via control.confirm.",
@@ -547,5 +546,10 @@
     "Custom CSS": "CSS personnalisé",
     "Include custom style": "Inclure le style personnalisé",
     "Appends the CSS at the end, even if “Include style” is off": "Ajoute le CSS à la fin, même si « Inclure le style » est désactivé",
-    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Classes : .apm-list (tout), .apm-bar (boutons : label, input:checked+label), .apm-search, .apm-tbl (tableau), th, td, tr.apm-done / tr.apm-abort, colonnes .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, liste vide td.apm-empty"
+    "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty": "Classes : .apm-list (tout), .apm-bar (boutons : label, input:checked+label), .apm-search, .apm-tbl (tableau), th, td, tr.apm-done / tr.apm-abort, colonnes .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, liste vide td.apm-empty",
+    "Status: off → standby → running → (pause) → finished / aborted → off": "Statut : éteint → veille → en marche → (pause) → terminé / annulé → éteint",
+    "Off and standby": "Éteint et veille",
+    "Running": "En marche",
+    "After “finished”": "Après « Terminé »",
+    "A power outage (status “interrupted”) is set under Datapoints: “Reachability” and “Max. interruption (min)”.": "Une coupure de courant (statut « interrompu ») se règle sous Points de données : « Joignabilité » et « Interruption max. (min) »."
 }

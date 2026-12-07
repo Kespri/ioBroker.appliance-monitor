@@ -1,6 +1,6 @@
 {
   "name": "iobroker.appliance-monitor",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Detects start, pause and end of household appliances (washing machine, dryer, dishwasher) via a smart plug or status datapoint and notifies by speech and messages",
   "author": {
     "name": "Kespri",
