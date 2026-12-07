@@ -155,6 +155,13 @@ test('ranges: washer with a low end threshold keeps the safe minimum, no push to
     assert.equal(A.fieldInfo('washer', 'endPower', {}, null, A.ranges(cfg, d), 4), 'Standard: 4 · ✅ passt (5 Läufe, sinnvoll 4–7.9 W)');
     // single readings while switching off (0.2-0.6 W) must not push "Aus unter" below the usual 1.1 W after the end
     assert.equal(A.fieldInfo('washer', 'standbyPower', {}, null, A.ranges(cfg, d), 0.8), 'Standard: 0.8 · ✅ passt (5 Läufe, sinnvoll 0.1–0.8 W)');
+    // live data: standby draw 0.2-0.3 W, about 1 W after the end
+    const live = {
+        ...d,
+        idle: [0.98, 1.0, ...rep(0.18, 267), 3.18, ...rep(0.28, 30)],
+        finished: [0, ...rep(0.98, 64), 0.2, 0.24, ...rep(1.08, 40), 0.57, 0.59, ...rep(3.18, 21), 0.25],
+    };
+    assert.equal(A.fieldInfo('washer', 'standbyPower', {}, null, A.ranges(cfg, live), 0.8), 'Standard: 0.8 · ✅ passt (5 Läufe, sinnvoll 0.2–0.8 W)');
     // times in seconds, like the field
     assert.equal(A.fieldInfo('washer', 'minRunTime', {}, null, A.ranges(cfg, d), 300), 'Standard: 300 – kürzere Läufe werden ignoriert · ✅ passt (5 Läufe, sinnvoll bis 660 s)');
 });

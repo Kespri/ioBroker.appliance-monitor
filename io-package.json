@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "news": {
+      "0.3.5": {
+        "en": "\"Off below\": the sensible range also fits appliances with a small standby draw",
+        "de": "„Aus unter“: der sinnvolle Bereich passt auch bei Geräten mit kleinem Standby-Verbrauch",
+        "ru": "«Выкл. ниже»: разумный диапазон подходит и для приборов с небольшим потреблением в режиме ожидания",
+        "pt": "\"Desligado abaixo de\": o intervalo sensato também serve para aparelhos com pequeno consumo em standby",
+        "nl": "\"Uit onder\": het zinvolle bereik past ook bij apparaten met een klein stand-byverbruik",
+        "fr": "« Éteint en dessous de » : la plage conseillée convient aussi aux appareils avec une petite consommation en veille",
+        "it": "\"Spento sotto\": l'intervallo consigliato va bene anche per apparecchi con un piccolo consumo in standby",
+        "es": "\"Apagado por debajo de\": el rango sensato también sirve para aparatos con un pequeño consumo en espera",
+        "pl": "„Wyłączone poniżej”: rozsądny zakres pasuje też do urządzeń z małym poborem w trybie czuwania",
+        "uk": "«Вимк. нижче»: розумний діапазон підходить і для приладів із невеликим споживанням у режимі очікування",
+        "zh-cn": "“低于此值为关闭”：合理范围也适用于待机耗电较小的设备"
+      },
       "0.3.4": {
         "en": "Admin: times under the threshold fields are shown in seconds like the fields themselves; \"Off below\" no longer reports a too high value because of single readings while switching off",
         "de": "Admin: Zeiten unter den Schwellwert-Feldern stehen wie die Felder in Sekunden; „Aus unter“ meldet wegen einzelner Messwerte beim Ausschalten keinen zu hohen Wert mehr",
