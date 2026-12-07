@@ -1448,7 +1448,7 @@ class ApplianceMonitor extends utils.Adapter {
             this.clearTimeout(this.flushTimer);
             this.flushTimer = null;
         }
-        let wait = null;
+        let flushInMs = null;
         for (const kind of HELD_KINDS) {
             if (![...this.devices.values()].some(d => d.held[kind])) {
                 continue;
@@ -1458,13 +1458,13 @@ class ApplianceMonitor extends utils.Adapter {
                 ms = T.msUntilTime(this.notifier.quietEnd(kind)) ?? 60_000;
                 ms += 1000; // safely after the end of the window
             }
-            wait = wait === null ? ms : Math.min(wait, ms);
+            flushInMs = flushInMs === null ? ms : Math.min(flushInMs, ms);
         }
-        if (wait !== null) {
+        if (flushInMs !== null) {
             this.flushTimer = this.setTimeout(() => {
                 this.flushTimer = null;
                 this.flushHeld().catch(e => this.log.error(`send held: ${e.message}`));
-            }, wait);
+            }, flushInMs);
         }
     }
 

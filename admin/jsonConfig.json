@@ -19,7 +19,11 @@
                         "padding": "8px 12px",
                         "fontSize": "0.75rem",
                         "lineHeight": 1.6
-                    }
+                    },
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "devices": {
                     "type": "accordion",
@@ -2396,7 +2400,11 @@
                         "borderBottom": "2px solid rgb(33, 150, 243)",
                         "paddingBottom": "16px",
                         "marginBottom": "-8px"
-                    }
+                    },
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 }
             }
         },
@@ -2417,7 +2425,11 @@
                         "padding": "8px 12px",
                         "fontSize": "0.75rem",
                         "lineHeight": 1.6
-                    }
+                    },
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "_secDefaults": {
                     "type": "panel",
@@ -2448,7 +2460,9 @@
                                     "help": "Default: {name} has started.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2470,7 +2484,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2492,7 +2508,9 @@
                                     "help": "Default: {name} is finished. Runtime {duration}, consumption {energy}, cost {cost}.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2514,7 +2532,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2536,7 +2556,9 @@
                                     "help": "Default: Reminder: {name} has been finished for {sinceEnd} and is not emptied yet.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2558,7 +2580,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2580,7 +2604,9 @@
                                     "help": "Default: {name} was aborted after {duration}.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2602,7 +2628,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2624,7 +2652,9 @@
                                     "help": "Default: {name} will be finished in about {remaining}.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2646,7 +2676,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2668,7 +2700,9 @@
                                     "help": "Default: {name} is paused.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2690,7 +2724,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2712,7 +2748,9 @@
                                     "help": "Default: {name} is running again.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2734,7 +2772,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2756,7 +2796,9 @@
                                     "help": "Default: {name}: power outage, the program is interrupted.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2778,7 +2820,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2800,7 +2844,9 @@
                                     "help": "Default: {name} has power again and continues.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2822,7 +2868,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2844,7 +2892,9 @@
                                     "help": "Default: {name}: plug switched off to save power.",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2866,7 +2916,9 @@
                                     "help": "Empty = same as 🔊",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -2887,7 +2939,11 @@
                             "type": "staticText",
                             "text": "The datapoint .status always stays off / standby / running / paused / finished / aborted. Here you set what .statusText shows, e.g. in Italian. Empty = default.",
                             "xs": 12,
-                            "newLine": true
+                            "newLine": true,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_statusTextOff": {
                             "type": "panel",
@@ -2907,7 +2963,9 @@
                                     "help": "Default: Off",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -2930,7 +2988,9 @@
                                     "help": "Default: Standby",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2952,7 +3012,9 @@
                                     "help": "Default: Running",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2974,7 +3036,9 @@
                                     "help": "Default: Paused",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -2996,7 +3060,9 @@
                                     "help": "Default: Interrupted",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3018,7 +3084,9 @@
                                     "help": "Default: Finished",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3041,7 +3109,9 @@
                                     "help": "Default: Aborted",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -3076,7 +3146,9 @@
                                     "help": "Default: {name} running, about {remaining} left",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3099,7 +3171,9 @@
                                     "help": "Default: {name} running",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3121,7 +3195,9 @@
                                     "help": "Default: {name} is finished",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3144,7 +3220,9 @@
                                     "help": "Default: All appliances off",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3166,7 +3244,9 @@
                                     "help": "Default: {name} paused",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3189,7 +3269,9 @@
                                     "help": "Default: {name} interrupted (power outage)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -3262,7 +3344,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_alexaGroupHint": {
                             "type": "staticText",
@@ -3273,7 +3359,11 @@
                                 "lineHeight": 1.66,
                                 "marginTop": "-5px",
                                 "opacity": 0.6
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_alexaAnnouncement": {
                             "type": "panel",
@@ -3292,7 +3382,9 @@
                                     "label": "As announcement with chime (Commands.announcement)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3327,7 +3419,9 @@
                                     "label": "Use SayIt",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3349,7 +3443,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.sayitEnabled"
@@ -3372,7 +3468,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.sayitEnabled"
@@ -3431,7 +3529,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_fullyHint": {
                             "type": "staticText",
@@ -3442,7 +3544,11 @@
                                 "lineHeight": 1.66,
                                 "marginTop": "-5px",
                                 "opacity": 0.6
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -3474,7 +3580,9 @@
                                     "label": "No speech during quiet hours (messages still arrive)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3496,7 +3604,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.quietEnabled"
@@ -3519,7 +3629,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.quietEnabled"
@@ -3543,7 +3655,9 @@
                                     "type": "checkbox",
                                     "label": "Send speech later",
                                     "help": "The adapter sends the message as soon as possible (quiet hours over; presence still applies)",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.quietEnabled",
@@ -3560,7 +3674,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_presenceId": {
                             "type": "panel",
@@ -3580,7 +3698,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": "Link speech to a datapoint: speaks only on true or a number above 0 (e.g. number of people at home)"
+                                    "help": "Link speech to a datapoint: speaks only on true or a number above 0 (e.g. number of people at home)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -3617,7 +3737,11 @@
                                 "padding": "8px 12px",
                                 "fontSize": "0.75rem",
                                 "lineHeight": 1.6
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_subLayoutBase": {
                             "type": "staticText",
@@ -3630,7 +3754,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_msgHeader": {
                             "type": "panel",
@@ -3650,7 +3778,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Header (optional)",
-                                    "help": "e.g. 🏠 Home · {name} = appliance · empty = no header"
+                                    "help": "e.g. 🏠 Home · {name} = appliance · empty = no header",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3672,7 +3802,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Divider below the header",
-                                    "hidden": "!data.msgHeader"
+                                    "hidden": "!data.msgHeader",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3694,7 +3826,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Emoji before the message",
-                                    "help": "If your text already starts with an emoji, the adapter adds none"
+                                    "help": "If your text already starts with an emoji, the adapter adds none",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3716,7 +3850,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Formatted e-mail (HTML with table)",
-                                    "help": "Runtime, consumption, cost etc. as a table"
+                                    "help": "Runtime, consumption, cost etc. as a table",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3732,7 +3868,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "data.msgEmoji === false"
+                            "hidden": "data.msgEmoji === false",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_emojiStart": {
                             "type": "panel",
@@ -3754,7 +3894,9 @@
                                     "label": "Emoji start",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3778,7 +3920,9 @@
                                     "label": "Emoji finished",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3802,7 +3946,9 @@
                                     "label": "Emoji reminder",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3826,7 +3972,9 @@
                                     "label": "Emoji abort",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3850,7 +3998,9 @@
                                     "label": "Emoji almost done",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3874,7 +4024,9 @@
                                     "label": "Emoji pause",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3898,7 +4050,9 @@
                                     "label": "Emoji resumed",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3922,7 +4076,9 @@
                                     "label": "Emoji power outage",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3946,7 +4102,9 @@
                                     "label": "Emoji power restored",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -3970,7 +4128,9 @@
                                     "label": "Emoji plug off",
                                     "help": "empty = no emoji",
                                     "hidden": "data.msgEmoji === false",
-                                    "noTranslation": true
+                                    "noTranslation": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -4004,7 +4164,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -4060,7 +4222,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_whatsappRecHint": {
                             "type": "staticText",
@@ -4072,7 +4238,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.whatsappEnabled"
+                            "hidden": "!data.whatsappEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -4104,7 +4274,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -4160,7 +4332,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_telegramRecHint": {
                             "type": "staticText",
@@ -4172,7 +4348,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.telegramEnabled"
+                            "hidden": "!data.telegramEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -4204,7 +4384,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -4260,7 +4442,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_pushoverRecHint": {
                             "type": "staticText",
@@ -4272,7 +4458,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.pushoverEnabled"
+                            "hidden": "!data.pushoverEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_sub_pushoverGeneral": {
                             "type": "staticText",
@@ -4286,7 +4476,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.pushoverEnabled"
+                            "hidden": "!data.pushoverEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_pushoverPriority": {
                             "type": "panel",
@@ -4328,7 +4522,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": 0
+                                    "default": 0,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled",
@@ -4452,7 +4648,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled"
@@ -4514,7 +4712,9 @@
                                         }
                                     ],
                                     "default": 0,
-                                    "hidden": "String(data.pushoverPriority) === '2'"
+                                    "hidden": "String(data.pushoverPriority) === '2'",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled"
@@ -4531,7 +4731,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.pushoverEnabled"
+                            "hidden": "!data.pushoverEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_pushoverPerEvent": {
                             "type": "panel",
@@ -4551,7 +4755,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Advanced settings",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled",
@@ -4567,7 +4773,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
+                            "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_row_pushoverStart": {
                             "type": "panel",
@@ -4605,7 +4815,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioStart": {
                                     "xs": 12,
@@ -4639,7 +4851,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundStart": {
                                     "xs": 12,
@@ -4746,7 +4960,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlStart": {
                                     "xs": 12,
@@ -4797,7 +5013,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioStart) === '2' || (String(data.pushoverPrioStart ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioStart) === '2' || (String(data.pushoverPrioStart ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -4838,7 +5056,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioEnd": {
                                     "xs": 12,
@@ -4872,7 +5092,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundEnd": {
                                     "xs": 12,
@@ -4979,7 +5201,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlEnd": {
                                     "xs": 12,
@@ -5030,7 +5254,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioEnd) === '2' || (String(data.pushoverPrioEnd ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioEnd) === '2' || (String(data.pushoverPrioEnd ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -5071,7 +5297,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioReminder": {
                                     "xs": 12,
@@ -5105,7 +5333,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundReminder": {
                                     "xs": 12,
@@ -5212,7 +5442,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlReminder": {
                                     "xs": 12,
@@ -5263,7 +5495,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioReminder) === '2' || (String(data.pushoverPrioReminder ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioReminder) === '2' || (String(data.pushoverPrioReminder ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -5304,7 +5538,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioAbort": {
                                     "xs": 12,
@@ -5338,7 +5574,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundAbort": {
                                     "xs": 12,
@@ -5445,7 +5683,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlAbort": {
                                     "xs": 12,
@@ -5496,7 +5736,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioAbort) === '2' || (String(data.pushoverPrioAbort ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioAbort) === '2' || (String(data.pushoverPrioAbort ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -5537,7 +5779,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioSoon": {
                                     "xs": 12,
@@ -5571,7 +5815,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundSoon": {
                                     "xs": 12,
@@ -5678,7 +5924,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlSoon": {
                                     "xs": 12,
@@ -5729,7 +5977,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioSoon) === '2' || (String(data.pushoverPrioSoon ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioSoon) === '2' || (String(data.pushoverPrioSoon ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -5770,7 +6020,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioPause": {
                                     "xs": 12,
@@ -5804,7 +6056,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundPause": {
                                     "xs": 12,
@@ -5911,7 +6165,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlPause": {
                                     "xs": 12,
@@ -5962,7 +6218,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioPause) === '2' || (String(data.pushoverPrioPause ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioPause) === '2' || (String(data.pushoverPrioPause ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -6003,7 +6261,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioResume": {
                                     "xs": 12,
@@ -6037,7 +6297,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundResume": {
                                     "xs": 12,
@@ -6144,7 +6406,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlResume": {
                                     "xs": 12,
@@ -6195,7 +6459,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioResume) === '2' || (String(data.pushoverPrioResume ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioResume) === '2' || (String(data.pushoverPrioResume ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -6236,7 +6502,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioOutage": {
                                     "xs": 12,
@@ -6270,7 +6538,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundOutage": {
                                     "xs": 12,
@@ -6377,7 +6647,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlOutage": {
                                     "xs": 12,
@@ -6428,7 +6700,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioOutage) === '2' || (String(data.pushoverPrioOutage ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioOutage) === '2' || (String(data.pushoverPrioOutage ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -6469,7 +6743,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioOutageEnd": {
                                     "xs": 12,
@@ -6503,7 +6779,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundOutageEnd": {
                                     "xs": 12,
@@ -6610,7 +6888,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlOutageEnd": {
                                     "xs": 12,
@@ -6661,7 +6941,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioOutageEnd) === '2' || (String(data.pushoverPrioOutageEnd ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioOutageEnd) === '2' || (String(data.pushoverPrioOutageEnd ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -6702,7 +6984,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverPrioPlugOff": {
                                     "xs": 12,
@@ -6736,7 +7020,9 @@
                                             "value": 2
                                         }
                                     ],
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverSoundPlugOff": {
                                     "xs": 12,
@@ -6843,7 +7129,9 @@
                                             "label": "No sound (silent)",
                                             "value": "none"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushoverTtlPlugOff": {
                                     "xs": 12,
@@ -6894,7 +7182,9 @@
                                         }
                                     ],
                                     "default": "",
-                                    "hidden": "String(data.pushoverPrioPlugOff) === '2' || (String(data.pushoverPrioPlugOff ?? '') === '' && String(data.pushoverPriority) === '2')"
+                                    "hidden": "String(data.pushoverPrioPlugOff) === '2' || (String(data.pushoverPrioPlugOff ?? '') === '' && String(data.pushoverPriority) === '2')",
+                                    "lg": 3,
+                                    "xl": 3
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !data.pushoverPerEvent"
@@ -6911,7 +7201,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.pushoverEnabled || !(String(data.pushoverPriority)==='2' || (data.pushoverPerEvent && (String(data.pushoverPrioStart)==='2' || String(data.pushoverPrioEnd)==='2' || String(data.pushoverPrioReminder)==='2' || String(data.pushoverPrioAbort)==='2' || String(data.pushoverPrioSoon)==='2' || String(data.pushoverPrioPause)==='2' || String(data.pushoverPrioResume)==='2' || String(data.pushoverPrioOutage)==='2' || String(data.pushoverPrioOutageEnd)==='2' || String(data.pushoverPrioPlugOff)==='2')))"
+                            "hidden": "!data.pushoverEnabled || !(String(data.pushoverPriority)==='2' || (data.pushoverPerEvent && (String(data.pushoverPrioStart)==='2' || String(data.pushoverPrioEnd)==='2' || String(data.pushoverPrioReminder)==='2' || String(data.pushoverPrioAbort)==='2' || String(data.pushoverPrioSoon)==='2' || String(data.pushoverPrioPause)==='2' || String(data.pushoverPrioResume)==='2' || String(data.pushoverPrioOutage)==='2' || String(data.pushoverPrioOutageEnd)==='2' || String(data.pushoverPrioPlugOff)==='2')))",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_pushoverRetry": {
                             "type": "panel",
@@ -6934,7 +7228,9 @@
                                     "min": 30,
                                     "max": 10800,
                                     "default": 60,
-                                    "help": "at least 30 s"
+                                    "help": "at least 30 s",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !(String(data.pushoverPriority)==='2' || (data.pushoverPerEvent && (String(data.pushoverPrioStart)==='2' || String(data.pushoverPrioEnd)==='2' || String(data.pushoverPrioReminder)==='2' || String(data.pushoverPrioAbort)==='2' || String(data.pushoverPrioSoon)==='2' || String(data.pushoverPrioPause)==='2' || String(data.pushoverPrioResume)==='2' || String(data.pushoverPrioOutage)==='2' || String(data.pushoverPrioOutageEnd)==='2' || String(data.pushoverPrioPlugOff)==='2')))",
@@ -6961,7 +7257,9 @@
                                     "min": 30,
                                     "max": 10800,
                                     "default": 3600,
-                                    "help": "at most 10800 s (3 h) or until acknowledged"
+                                    "help": "at most 10800 s (3 h) or until acknowledged",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushoverEnabled || !(String(data.pushoverPriority)==='2' || (data.pushoverPerEvent && (String(data.pushoverPrioStart)==='2' || String(data.pushoverPrioEnd)==='2' || String(data.pushoverPrioReminder)==='2' || String(data.pushoverPrioAbort)==='2' || String(data.pushoverPrioSoon)==='2' || String(data.pushoverPrioPause)==='2' || String(data.pushoverPrioResume)==='2' || String(data.pushoverPrioOutage)==='2' || String(data.pushoverPrioOutageEnd)==='2' || String(data.pushoverPrioPlugOff)==='2')))"
@@ -6996,7 +7294,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -7052,7 +7352,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_signalRecHint": {
                             "type": "staticText",
@@ -7064,7 +7368,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.signalEnabled"
+                            "hidden": "!data.signalEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -7096,7 +7404,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -7152,7 +7462,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_emailRecHint": {
                             "type": "staticText",
@@ -7164,7 +7478,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.emailEnabled"
+                            "hidden": "!data.emailEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -7196,7 +7514,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -7246,7 +7566,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_matrixRecHint": {
                             "type": "staticText",
@@ -7258,7 +7582,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.matrixEnabled"
+                            "hidden": "!data.matrixEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -7290,7 +7618,9 @@
                                     "label": "active",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -7346,7 +7676,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_discordRecHint": {
                             "type": "staticText",
@@ -7358,7 +7692,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.discordEnabled"
+                            "hidden": "!data.discordEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -7390,7 +7728,9 @@
                                     "sm": 12,
                                     "md": 12,
                                     "type": "checkbox",
-                                    "label": "active"
+                                    "label": "active",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -7446,7 +7786,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_pushsaferRecHint": {
                             "type": "staticText",
@@ -7458,7 +7802,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.pushsaferEnabled"
+                            "hidden": "!data.pushsaferEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_sub_pushsaferGeneral": {
                             "type": "staticText",
@@ -7472,7 +7820,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.pushsaferEnabled"
+                            "hidden": "!data.pushsaferEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_pushsaferPriority": {
                             "type": "panel",
@@ -7519,7 +7871,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled",
@@ -7794,7 +8148,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled"
@@ -7811,7 +8167,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.pushsaferEnabled"
+                            "hidden": "!data.pushsaferEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_pushsaferPerEvent": {
                             "type": "panel",
@@ -7831,7 +8191,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Advanced settings",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled",
@@ -7847,7 +8209,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
+                            "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_row_pushsaferStart": {
                             "type": "panel",
@@ -7888,7 +8254,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioStart": {
                                     "xs": 12,
@@ -7923,7 +8291,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -7967,7 +8337,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioEnd": {
                                     "xs": 12,
@@ -8002,7 +8374,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8046,7 +8420,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioReminder": {
                                     "xs": 12,
@@ -8081,7 +8457,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8125,7 +8503,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioAbort": {
                                     "xs": 12,
@@ -8160,7 +8540,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8204,7 +8586,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioSoon": {
                                     "xs": 12,
@@ -8239,7 +8623,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8283,7 +8669,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioPause": {
                                     "xs": 12,
@@ -8318,7 +8706,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8362,7 +8752,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioResume": {
                                     "xs": 12,
@@ -8397,7 +8789,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8441,7 +8835,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioOutage": {
                                     "xs": 12,
@@ -8476,7 +8872,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8520,7 +8918,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioOutageEnd": {
                                     "xs": 12,
@@ -8555,7 +8955,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8599,7 +9001,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "pushsaferPrioPlugOff": {
                                     "xs": 12,
@@ -8634,7 +9038,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.pushsaferEnabled || !data.pushsaferPerEvent"
@@ -8669,7 +9075,9 @@
                                     "sm": 12,
                                     "md": 12,
                                     "type": "checkbox",
-                                    "label": "active"
+                                    "label": "active",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -8725,7 +9133,11 @@
                             "useCardFor": [
                                 "xs",
                                 "sm"
-                            ]
+                            ],
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_ntfyRecHint": {
                             "type": "staticText",
@@ -8737,7 +9149,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.ntfyEnabled"
+                            "hidden": "!data.ntfyEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_sub_ntfyGeneral": {
                             "type": "staticText",
@@ -8751,7 +9167,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.ntfyEnabled"
+                            "hidden": "!data.ntfyEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_ntfyPriority": {
                             "type": "panel",
@@ -8798,7 +9218,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.ntfyEnabled",
@@ -8816,7 +9238,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.ntfyEnabled"
+                            "hidden": "!data.ntfyEnabled",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_ntfyPerEvent": {
                             "type": "panel",
@@ -8836,7 +9262,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Advanced settings",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.ntfyEnabled",
@@ -8852,7 +9280,11 @@
                                 "marginTop": "-5px",
                                 "opacity": 0.6
                             },
-                            "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
+                            "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_row_ntfyStart": {
                             "type": "panel",
@@ -8893,7 +9325,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioStart": {
                                     "xs": 12,
@@ -8928,7 +9362,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -8972,7 +9408,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioEnd": {
                                     "xs": 12,
@@ -9007,7 +9445,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9051,7 +9491,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioReminder": {
                                     "xs": 12,
@@ -9086,7 +9528,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9130,7 +9574,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioAbort": {
                                     "xs": 12,
@@ -9165,7 +9611,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9209,7 +9657,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioSoon": {
                                     "xs": 12,
@@ -9244,7 +9694,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9288,7 +9740,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioPause": {
                                     "xs": 12,
@@ -9323,7 +9777,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9367,7 +9823,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioResume": {
                                     "xs": 12,
@@ -9402,7 +9860,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9446,7 +9906,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioOutage": {
                                     "xs": 12,
@@ -9481,7 +9943,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9525,7 +9989,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioOutageEnd": {
                                     "xs": 12,
@@ -9560,7 +10026,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9604,7 +10072,9 @@
                                     "md": 3,
                                     "style": {
                                         "fontWeight": 500
-                                    }
+                                    },
+                                    "lg": 3,
+                                    "xl": 3
                                 },
                                 "ntfyPrioPlugOff": {
                                     "xs": 12,
@@ -9639,7 +10109,9 @@
                                         }
                                     ],
                                     "noTranslation": true,
-                                    "default": ""
+                                    "default": "",
+                                    "lg": 4,
+                                    "xl": 4
                                 }
                             },
                             "hidden": "!data.ntfyEnabled || !data.ntfyPerEvent"
@@ -9674,7 +10146,9 @@
                                     "label": "Use Awtrix",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -9697,7 +10171,9 @@
                                     "help": "awtrix-light.0 (Awtrix 3) or awtrix-ng.0 (Awtrix NG)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.awtrixEnabled"
@@ -9723,7 +10199,9 @@
                                     "help": "how often the text scrolls through",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.awtrixEnabled"
@@ -9746,7 +10224,9 @@
                                     "help": "Name or number of an icon on the display",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.awtrixEnabled"
@@ -9768,7 +10248,9 @@
                                     "label": "Keep showing until the middle button is pressed",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.awtrixEnabled",
@@ -9783,7 +10265,11 @@
                                 "lineHeight": 1.66,
                                 "marginTop": "-5px",
                                 "opacity": 0.6
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         }
                     }
                 },
@@ -9816,7 +10302,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "No messages during quiet hours",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -9839,7 +10327,9 @@
                                     "type": "text",
                                     "label": "Quiet hours from (HH:MM)",
                                     "default": "22:00",
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.msgQuietEnabled"
@@ -9863,7 +10353,9 @@
                                     "type": "text",
                                     "label": "to (HH:MM)",
                                     "default": "07:00",
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.msgQuietEnabled"
@@ -9887,7 +10379,9 @@
                                     "type": "checkbox",
                                     "label": "Send message later",
                                     "help": "The adapter sends the message as soon as possible (quiet hours over)",
-                                    "default": false
+                                    "default": false,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.msgQuietEnabled",
@@ -9924,7 +10418,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": "Also write the message text to this datapoint, e.g. for vis"
+                                    "help": "Also write the message text to this datapoint, e.g. for vis",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -9950,7 +10446,11 @@
                         "lineHeight": 1.6,
                         "marginBottom": "12px"
                     },
-                    "text": "Set how the adapter puts times, energy and costs into words ({duration}, {remaining}, {energy}, {cost}, {start} etc.).\nEmpty = default (German if the ioBroker system language is German, English otherwise) · {n} stands for the number\nExample Italian: {n} ora / {n} ore / {n} minuto / {n} minuti, joiner “ e ” → “1 ora e 5 minuti”"
+                    "text": "Set how the adapter puts times, energy and costs into words ({duration}, {remaining}, {energy}, {cost}, {start} etc.).\nEmpty = default (German if the ioBroker system language is German, English otherwise) · {n} stands for the number\nExample Italian: {n} ora / {n} ore / {n} minuto / {n} minuti, joiner “ e ” → “1 ora e 5 minuti”",
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "_secDur": {
                     "type": "panel",
@@ -9981,7 +10481,9 @@
                                     "help": "Default: {n} hour",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10004,7 +10506,9 @@
                                     "help": "Default: {n} hours",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10026,7 +10530,9 @@
                                     "help": "Default: {n} minute",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10048,7 +10554,9 @@
                                     "help": "Default: {n} minutes",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10070,7 +10578,9 @@
                                     "help": "Default: space. E.g. “ and ” (with spaces)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10093,7 +10603,9 @@
                                     "help": "Default: less than 1 minute",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10115,7 +10627,9 @@
                                     "help": "Default: {m} min",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10137,7 +10651,9 @@
                                     "help": "Default: {h}:{mm} h",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -10172,7 +10688,9 @@
                                     "help": "Default: {n} watt-hours",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10195,7 +10713,9 @@
                                     "help": "Default: {n} kilowatt-hours",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10217,7 +10737,9 @@
                                     "help": "Default: . (point)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -10252,7 +10774,9 @@
                                     "help": "Default: CHF {n} francs, EUR {n} euros, otherwise {n} + currency",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10275,7 +10799,9 @@
                                     "help": "Default: {n} centimes / {n} cents. “-” = no subunit",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -10321,7 +10847,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10344,7 +10872,9 @@
                                     "help": "Default: DD/MM",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10366,7 +10896,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Suffix when sent later ({time})",
-                                    "help": "Default: (at {time}) – space = no suffix"
+                                    "help": "Default: (at {time}) – space = no suffix",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -10409,7 +10941,9 @@
                                     "step": 0.001,
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10431,7 +10965,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "help": "Empty = currency symbol from the ioBroker system settings",
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10454,7 +10990,9 @@
                                     "min": 0,
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10478,7 +11016,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "help": " "
+                                    "help": " ",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10501,7 +11041,9 @@
                                     "min": 0,
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10527,7 +11069,9 @@
                                     "help": "Plug unreachable or adapter stopped; after that: abort. 0 = power outage detection off",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10551,7 +11095,9 @@
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
-                                    "default": true
+                                    "default": true,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         }
@@ -10580,7 +11126,11 @@
                                 "borderRadius": "4px",
                                 "padding": "8px 12px",
                                 "marginBottom": "8px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_subHistContent": {
                             "type": "staticText",
@@ -10593,7 +11143,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_historyRuns": {
                             "type": "panel",
@@ -10615,7 +11169,9 @@
                                     "max": 500,
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10638,7 +11194,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Text for an empty list",
-                                    "help": "Default: No runs yet"
+                                    "help": "Default: No runs yet",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10659,7 +11217,9 @@
                                     "sm": 12,
                                     "md": 12,
                                     "type": "checkbox",
-                                    "label": "Currency for costs"
+                                    "label": "Currency for costs",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10674,7 +11234,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_colDate": {
                             "type": "panel",
@@ -10694,14 +11258,18 @@
                                     "help": "Default: Date",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowDate": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10724,14 +11292,18 @@
                                     "help": "Default: Start",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowStart": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10753,14 +11325,18 @@
                                     "help": "Default: End",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowEnd": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10782,14 +11358,18 @@
                                     "help": "Default: Duration",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowDuration": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10811,14 +11391,18 @@
                                     "help": "Default: kWh",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowEnergy": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10840,14 +11424,18 @@
                                     "help": "Default: Cost",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowCost": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10869,14 +11457,18 @@
                                     "help": "Default: Abort – shows ✖ for aborted runs",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 },
                                 "tableShowAborted": {
                                     "type": "checkbox",
                                     "label": "show",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -10888,7 +11480,11 @@
                             "style": {
                                 "fontSize": "0.8rem",
                                 "opacity": 0.75
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_subHistControls": {
                             "type": "staticText",
@@ -10901,7 +11497,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histFilter": {
                             "type": "panel",
@@ -10920,7 +11520,9 @@
                                     "sm": 12,
                                     "md": 12,
                                     "type": "checkbox",
-                                    "label": "Filter buttons (All, Completed, Abort)"
+                                    "label": "Filter buttons (All, Completed, Abort)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -10943,7 +11545,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Button “All”",
-                                    "help": "Default: All"
+                                    "help": "Default: All",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histFilter"
@@ -10966,7 +11570,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Button “Completed”",
-                                    "help": "Default: Completed"
+                                    "help": "Default: Completed",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histFilter"
@@ -10989,7 +11595,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Button “Abort”",
-                                    "help": "Default: Abort"
+                                    "help": "Default: Abort",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histFilter"
@@ -11011,7 +11619,9 @@
                                     "sm": 12,
                                     "md": 12,
                                     "type": "checkbox",
-                                    "label": "Search field (date, time, values)"
+                                    "label": "Search field (date, time, values)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -11034,7 +11644,9 @@
                                     "md": 12,
                                     "type": "text",
                                     "label": "Text in the empty search field",
-                                    "help": "Default: Search …"
+                                    "help": "Default: Search …",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histSearch"
@@ -11057,7 +11669,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Sort by clicking the column title",
-                                    "help": "▼ descending, ▲ ascending, third click = newest first"
+                                    "help": "▼ descending, ▲ ascending, third click = newest first",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             }
                         },
@@ -11072,7 +11686,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histStyle": {
                             "type": "panel",
@@ -11092,7 +11710,9 @@
                                     "md": 12,
                                     "type": "checkbox",
                                     "label": "Include style",
-                                    "help": "Built-in look (header, rows, colors). Off = only the basic rules for buttons and search"
+                                    "help": "Built-in look (header, rows, colors). Off = only the basic rules for buttons and search",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -11109,7 +11729,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.histStyle"
+                            "hidden": "!data.histStyle",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histHeadBg": {
                             "type": "panel",
@@ -11129,7 +11753,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Background",
-                                    "help": "Default: #5ed6f3"
+                                    "help": "Default: #5ed6f3",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11153,7 +11779,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Font color",
-                                    "help": "Default: #ffffff"
+                                    "help": "Default: #ffffff",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11178,7 +11806,9 @@
                                     "label": "Font size (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 19 px"
+                                    "help": "Default: 19 px",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11226,7 +11856,9 @@
                                             "label": "small caps",
                                             "value": "smallcaps"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11266,7 +11898,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11292,7 +11926,9 @@
                                     "label": "Padding top/bottom (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 6 px"
+                                    "help": "Default: 6 px",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11317,7 +11953,9 @@
                                     "label": "Padding left/right (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 14 px"
+                                    "help": "Default: 14 px",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11334,7 +11972,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.histStyle"
+                            "hidden": "!data.histStyle",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histRowBg1": {
                             "type": "panel",
@@ -11354,7 +11996,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Background odd rows",
-                                    "help": "Default: rgba(8,28,42,.28)"
+                                    "help": "Default: rgba(8,28,42,.28)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11378,7 +12022,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Background even rows",
-                                    "help": "Default: rgba(8,28,42,.12)"
+                                    "help": "Default: rgba(8,28,42,.12)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11401,7 +12047,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Font color",
-                                    "help": "Default: #ffffff"
+                                    "help": "Default: #ffffff",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11426,7 +12074,9 @@
                                     "label": "Font size (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 19 px – also applies to buttons and search field"
+                                    "help": "Default: 19 px – also applies to buttons and search field",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11474,7 +12124,9 @@
                                             "label": "small caps",
                                             "value": "smallcaps"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11500,7 +12152,9 @@
                                     "label": "Row height: padding top/bottom (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 11 px"
+                                    "help": "Default: 11 px",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11525,7 +12179,9 @@
                                     "label": "Padding left/right (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 14 px"
+                                    "help": "Default: 14 px",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11550,7 +12206,9 @@
                                     "label": "Divider: width (px)",
                                     "min": 0,
                                     "max": 200,
-                                    "help": "Default: 1 px, 0 = no line"
+                                    "help": "Default: 1 px, 0 = no line",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11573,7 +12231,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Divider: color",
-                                    "help": "Default: rgba(255,255,255,.10)"
+                                    "help": "Default: rgba(255,255,255,.10)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11591,7 +12251,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.histStyle"
+                            "hidden": "!data.histStyle",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histAlignDate": {
                             "type": "panel",
@@ -11628,7 +12292,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11669,7 +12335,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11709,7 +12377,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11749,7 +12419,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11789,7 +12461,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11830,7 +12504,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11870,7 +12546,9 @@
                                             "label": "right",
                                             "value": "right"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11887,7 +12565,11 @@
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
                             },
-                            "hidden": "!data.histStyle"
+                            "hidden": "!data.histStyle",
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histMutedColor": {
                             "type": "panel",
@@ -11907,7 +12589,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Muted text (date, empty text)",
-                                    "help": "Default: rgba(255,255,255,.62)"
+                                    "help": "Default: rgba(255,255,255,.62)",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
@@ -11931,7 +12615,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Aborted run (text and bar)",
-                                    "help": "Default: #ff6b6b"
+                                    "help": "Default: #ff6b6b",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -11954,7 +12640,9 @@
                                     "md": 12,
                                     "type": "color",
                                     "label": "Text in the selected button",
-                                    "help": "Default: #0f3a4f"
+                                    "help": "Default: #0f3a4f",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -12002,7 +12690,9 @@
                                             "label": "small caps",
                                             "value": "smallcaps"
                                         }
-                                    ]
+                                    ],
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "hidden": "!data.histStyle"
@@ -12018,7 +12708,11 @@
                                 "borderBottom": "1px solid rgba(128, 128, 128, 0.35)",
                                 "paddingBottom": "4px",
                                 "marginTop": "12px"
-                            }
+                            },
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
                         },
                         "_p_histOwnCss": {
                             "type": "panel",
@@ -12038,7 +12732,9 @@
                                     "help": "Appends the CSS at the end, even if “Include style” is off",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true
@@ -12063,7 +12759,9 @@
                                     "label": "Custom CSS",
                                     "minRows": 3,
                                     "maxRows": 12,
-                                    "help": "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty"
+                                    "help": "Classes: .apm-list (everything), .apm-bar (buttons: label, input:checked+label), .apm-search, .apm-tbl (table), th, td, tr.apm-done / tr.apm-abort, columns .apm-c-date, -start, -end, -duration, -energy, -cost, -aborted, empty list td.apm-empty",
+                                    "lg": 12,
+                                    "xl": 12
                                 }
                             },
                             "newLine": true,
