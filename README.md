@@ -807,6 +807,13 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.2
+
+- Admin: input fields share a row evenly – one field takes the full width, two take half each, three a third, four a
+  quarter; on narrow screens they wrap to two per row or one. Buttons and the per-event rows keep their layout
+- Hidden fields no longer leave an empty gap
+- Labels and hints of the emoji, status value, sound and priority fields are now translated
+
 ### 0.3.1
 
 - Admin: the section "Detection" is sorted by status with subheadings (off and standby, running, pause, finished,

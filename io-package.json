@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "news": {
+      "0.3.2": {
+        "en": "Admin: input fields share a row evenly (1 = full width, 2 = halves, 3 = thirds, 4 = quarters) and wrap on narrow screens; hidden fields no longer leave a gap; emoji, status value, sound and priority fields are translated",
+        "de": "Admin: Eingabefelder teilen sich die Zeile gleichmässig (1 = ganze Breite, 2 = Hälften, 3 = Drittel, 4 = Viertel) und brechen bei schmalem Fenster um; ausgeblendete Felder lassen keine Lücke mehr; Emoji-, Statuswert-, Ton- und Prioritätsfelder sind übersetzt",
+        "ru": "Админка: поля ввода делят строку поровну (1 = вся ширина, 2 = половины, 3 = трети, 4 = четверти) и переносятся на узком экране; скрытые поля больше не оставляют пустого места; поля эмодзи, значений статуса, звука и приоритета переведены",
+        "pt": "Admin: os campos dividem a linha por igual (1 = largura total, 2 = metades, 3 = terços, 4 = quartos) e quebram em ecrãs estreitos; campos ocultos já não deixam espaço vazio; campos de emoji, valores de estado, som e prioridade traduzidos",
+        "nl": "Admin: invoervelden verdelen de regel gelijk (1 = volle breedte, 2 = helften, 3 = derden, 4 = kwarten) en lopen door op smalle schermen; verborgen velden laten geen gat meer; velden voor emoji, statuswaarden, geluid en prioriteit vertaald",
+        "fr": "Admin : les champs se partagent la ligne à parts égales (1 = pleine largeur, 2 = moitiés, 3 = tiers, 4 = quarts) et passent à la ligne sur écran étroit ; les champs masqués ne laissent plus de vide ; champs emoji, valeurs de statut, son et priorité traduits",
+        "it": "Admin: i campi si dividono la riga in parti uguali (1 = larghezza intera, 2 = metà, 3 = terzi, 4 = quarti) e vanno a capo su schermi stretti; i campi nascosti non lasciano più spazi vuoti; campi emoji, valori di stato, suono e priorità tradotti",
+        "es": "Admin: los campos se reparten la fila por igual (1 = ancho completo, 2 = mitades, 3 = tercios, 4 = cuartos) y saltan de línea en pantallas estrechas; los campos ocultos ya no dejan hueco; campos de emoji, valores de estado, sonido y prioridad traducidos",
+        "pl": "Admin: pola dzielą wiersz po równo (1 = pełna szerokość, 2 = połowy, 3 = tercje, 4 = ćwiartki) i zawijają się na wąskim ekranie; ukryte pola nie zostawiają już luki; pola emoji, wartości statusu, dźwięku i priorytetu przetłumaczone",
+        "uk": "Адмінка: поля введення ділять рядок порівну (1 = уся ширина, 2 = половини, 3 = третини, 4 = чверті) і переносяться на вузькому екрані; приховані поля більше не залишають порожнього місця; поля емодзі, значень статусу, звуку та пріоритету перекладено",
+        "zh-cn": "管理界面：输入字段平均分配一行（1 个 = 全宽，2 个 = 各半，3 个 = 各三分之一，4 个 = 各四分之一），窄屏时自动换行；隐藏字段不再留下空白；表情、状态值、提示音和优先级字段已翻译"
+      },
       "0.3.1": {
         "en": "Admin: section \"Detection\" sorted by status with subheadings (off and standby, running, pause, finished, after \"finished\", aborted); power saving hint names the field \"Off below (W)\"",
         "de": "Admin: Abschnitt „Erkennung“ nach Status sortiert, mit Zwischentiteln (Aus und Standby, Läuft, Pause, Fertig, Nach „Fertig“, Abgebrochen); Hinweis bei Strom sparen nennt das Feld „Aus unter (W)“",
