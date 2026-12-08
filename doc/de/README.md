@@ -2,6 +2,10 @@
 
 **English: [README.md](../../README.md)**
 
+> [!NOTE]
+> **Teile des Codes wurden mit Hilfe von KI geschrieben.** Jede Änderung wird vor der Veröffentlichung vom Entwickler
+> geprüft, getestet und im Alltag betrieben.
+
 Der Adapter beobachtet Waschmaschine, Tumbler, Geschirrspüler und andere Haushaltsgeräte über die Leistung einer
 Messsteckdose (z. B. Homematic IP HmIP-PSM-CH, Shelly Plug, Tasmota) oder über den Status-Datenpunkt des Geräts
 (z. B. HomeConnect). Er erkennt Start, Pause, Ende und Abbruch und meldet das per Sprache (Alexa, SayIt, Fully Kiosk) und
@@ -59,8 +63,8 @@ Spanisch, Polnisch, Ukrainisch und Chinesisch.
 
 Texte, die der Adapter selbst erzeugt, richten sich nach der Systemsprache von ioBroker: Deutsch, wenn die Systemsprache
 Deutsch ist, sonst Englisch. Das gilt für die Standardtexte der Meldungen, die Wörter für Dauer, Energie und Geld, die
-Status- und Übersichtstexte, die Verlaufsliste und das Log. Jeden dieser Texte kann man in den Einstellungen
-überschreiben, in jeder Sprache. Die Namen der Datenpunkte gibt es in allen 11 Sprachen.
+Status- und Übersichtstexte und die Verlaufsliste. Jeden dieser Texte kann man in den Einstellungen
+überschreiben, in jeder Sprache. Die Namen der Datenpunkte gibt es in allen 11 Sprachen. Die Log-Meldungen sind immer Englisch.
 
 ## Erstes Gerät einrichten
 
@@ -485,7 +489,7 @@ Ende-Prüfung nutzen** (Standard: an) gilt:
 
 - Kommt nach einer Lücke wieder eine Meldung, rechnet der Adapter aus dem Zählerstand die mittlere Leistung in der
   Lücke aus. Liegt sie über „Ende unter“ und ist der Zähler um mindestens 1 Wh gestiegen, lief das Gerät noch. Das
-  Ende wird verschoben, im Log steht „Läuft noch: Energiezähler +… Wh …“.
+  Ende wird verschoben, im Log steht „Still running: energy meter +… Wh …“.
 - Ist „Ende bestätigen nach“ abgelaufen, die letzte Meldung aber älter als 3 Minuten und das Gerät noch eingeschaltet
   (Leistung mindestens „Aus unter“), wartet der Adapter auf die nächste Meldung. Erst ihr Zählerstand entscheidet. Nach
   spätestens 30 Minuten meldet er trotzdem „fertig“.
@@ -809,14 +813,6 @@ kommt auch in der Ruhezeit des Handys), Telegram, WhatsApp oder Signal.
 
 ## Entwickeln
 
-Node.js 20 oder neuer. Einzige Abhängigkeit zur Laufzeit ist `@iobroker/adapter-core`.
-
-```
-npm test
-npm pack
-```
-
-Die Admin-Texte sind englische Schlüssel mit Übersetzungen in `admin/i18n/<sprache>.json`; `test/i18n.test.js` prüft
-Schlüssel und Platzhalter jeder Sprache.
+Bauen, Tests und Veröffentlichen beschreibt [DEVELOPMENT.md](../../DEVELOPMENT.md) (Englisch).
 
 Änderungen: siehe [Changelog](../../README.md#changelog).

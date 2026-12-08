@@ -169,7 +169,13 @@ test('full adapter: start/end detection, energy from counter, alexa + whatsapp o
     const ioPkg = require('../io-package.json');
     const own = [...a.objects].filter(([id]) => id.startsWith(`${NS}.`));
     for (const o of ioPkg.instanceObjects) {
-        own.push([`${NS}.${o._id}`, o]);
+        const created = a.objects.get(`${NS}.${o._id}`);
+        // names of instanceObjects are set on start (js-controller keeps old names on an update)
+        if (created) {
+            assert.deepEqual(created.common.name, o.common.name, o._id);
+        } else {
+            own.push([`${NS}.${o._id}`, o]);
+        }
     }
     for (const [id, o] of own) {
         const c = o.common || {};
@@ -191,9 +197,38 @@ test('full adapter: start/end detection, energy from counter, alexa + whatsapp o
         if (/^level/.test(c.role)) {
             assert.equal(c.write, true, `${id}: role ${c.role} needs write`);
         }
+        // role / attribute rules of the ioBroker adapter checklist
+        if (/^(value|indicator|sensor)/.test(c.role)) {
+            assert.equal(c.write, false, `${id}: role ${c.role} must be read-only`);
+        }
+        if (/^value/.test(c.role)) {
+            assert.equal(c.type, 'number', `${id}: role ${c.role} needs type number`);
+        }
+        if (/^(indicator|switch)/.test(c.role)) {
+            assert.equal(c.type, 'boolean', `${id}: role ${c.role} needs type boolean`);
+            assert.equal(c.read, true, `${id}: role ${c.role} needs read`);
+        }
+        if (/^switch/.test(c.role)) {
+            assert.equal(c.write, true, `${id}: role ${c.role} needs write`);
+        }
+        if (c.role === 'button') {
+            assert.ok(c.write === true && c.read === false, `${id}: button must be write-only`);
+        }
+    }
+    // no object below a state, IDs unique without regard to case
+    const types = new Map(own.map(([id, o]) => [id, o.type]));
+    const lower = new Set();
+    for (const [id] of own) {
+        assert.notEqual(types.get(id.slice(0, id.lastIndexOf('.'))), 'state', `${id}: parent is a state`);
+        assert.ok(!lower.has(id.toLowerCase()), `${id}: ID differs only in case`);
+        lower.add(id.toLowerCase());
     }
 
     await washCycle(a, clock, feed, t0);
+    // logs are English even with German system language
+    assert.ok(a.logs.some(l => /Start detected/.test(l)));
+    const german = a.logs.filter(l => !l.startsWith('debug:') && /[äöüÄÖÜß]/.test(l));
+    assert.deepEqual(german, []);
 
     // speech: start + end on 2 active Echos, never the disabled one
     const speaks = a.foreignWrites.filter(w => w.id.startsWith('alexa2'));
@@ -608,14 +643,17 @@ test('currency: empty field = currency sign from the system settings; empty ther
 test('history: old stats.history is taken over into stats.historyJson and removed; number of runs is configurable', async () => {
     const clock = new FakeClock();
     const old = Array.from({ length: 60 }, (_, i) => ({ start: i * 1e7, end: i * 1e7 + 3.6e6, min: 60, kwh: 0.5, cost: 0.13, aborted: false }));
-    const a = await start(baseConfig({ historyRuns: 20 }), clock, ad => ad.states.set(`${NS}.waschmaschine.stats.history`, { val: JSON.stringify(old), ack: true }));
+    const a = await start(baseConfig({ historyRuns: 20 }), clock, ad => {
+        ad.objects.set(`${NS}.waschmaschine.stats.history`, { type: 'state', common: {} });
+        ad.states.set(`${NS}.waschmaschine.stats.history`, { val: JSON.stringify(old), ack: true });
+    });
     const st = id => a.states.get(`${NS}.${id}`)?.val;
     const json = JSON.parse(st('waschmaschine.stats.historyJson'));
     assert.equal(json.length, 20);
     assert.equal(json[19].start, 59e7); // newest kept
     assert.equal(JSON.parse(st('waschmaschine.stats.historyTable')).length, 20);
     assert.equal((st('waschmaschine.stats.historyHtml').match(/<tr class/g) || []).length, 20);
-    assert.ok(a.deleted.includes('waschmaschine.stats.history'));
+    assert.ok(a.deleted.includes(`${NS}.waschmaschine.stats.history`));
     assert.equal(st('waschmaschine.stats.history'), undefined);
     // default 50, limit 500
     const b = await start(baseConfig({ historyRuns: '' }), clock);
@@ -1104,7 +1142,7 @@ test('power outage: Shelly "online" (true = reachable), per device limit, migrat
     assert.equal(a.objects.get(`system.adapter.${NS}`).native.pushoverRetry, 60);
     assert.equal(a.objects.get(`system.adapter.${NS}`).native.whatsappInstance, undefined); // old field removed
     // settings written -> setup stopped, restarted with the new settings, no error
-    assert.equal(a.logs.filter(l => /Adapter startet neu/.test(l)).length, 1);
+    assert.equal(a.logs.filter(l => /adapter restarts/.test(l)).length, 1);
     assert.equal(a.logs.filter(l => /^error:/.test(l)).length, 0);
     assert.equal(a.foreignObjectWrites.filter(id => id === `system.adapter.${NS}`).length, 1); // only once
     a.onUnload(() => {});
@@ -1190,20 +1228,24 @@ test('outputs.*: switch per service and per named recipient, Alexa off, not conf
     t.after(() => (Date.now = realNow));
     const cfg = baseConfig({
         whatsappRecipients: [
-            { enabled: true, name: 'Kevin', instance: 'whatsapp-cmb.0', to: '', devices: ['*'] },
+            { enabled: true, name: 'Tom', instance: 'whatsapp-cmb.0', to: '', devices: ['*'] },
             { enabled: true, name: 'Anna', instance: 'whatsapp-cmb.1', to: '', devices: ['*'] },
         ],
     });
     const a = await start(cfg, clock, x => {
         x._putForeign('system.adapter.whatsapp-cmb.1', { common: { enabled: true } });
         x.objects.set(`${NS}.outputs.discord`, { type: 'state', common: {} }); // old, no longer set up
+        x.objects.set(`${NS}.outputs.matrix`, { type: 'state', common: { custom: { 'history.0': { enabled: true } } } }); // old, with history
     });
     const st = id => a.states.get(`${NS}.${id}`)?.val;
     assert.equal(st('outputs.whatsapp'), true);
-    assert.equal(st('outputs.whatsapp_kevin'), true);
+    assert.equal(st('outputs.whatsapp_tom'), true);
     assert.equal(st('outputs.whatsapp_anna'), true);
     assert.equal(st('outputs.alexa'), true);
     assert.equal(a.objects.has(`${NS}.outputs.discord`), false);
+    // custom settings (history …) are never lost: kept, with a warning
+    assert.equal(a.objects.has(`${NS}.outputs.matrix`), true);
+    assert.ok(a.logs.some(l => /outputs\.matrix is no longer used but has custom settings \(history\.0\)/.test(l)));
 
     await a.onStateChange(`${NS}.outputs.whatsapp_anna`, { val: false, ack: false });
     await a.onStateChange(`${NS}.outputs.alexa`, { val: false, ack: false });
@@ -1213,7 +1255,7 @@ test('outputs.*: switch per service and per named recipient, Alexa off, not conf
     assert.deepEqual(
         a.sent.map(s => s.instance),
         ['whatsapp-cmb.0'],
-    ); // only Kevin
+    ); // only Tom
     assert.equal(a.foreignWrites.filter(w => w.id.startsWith('alexa2')).length, 0);
 
     // whole service off
@@ -1295,7 +1337,7 @@ test('energy counter end check: subscribed, reveals a hidden spin, end postponed
     await go(clock, t0 + 39 * MIN); // old end would be 31 + 5 = 36 min
     assert.equal(st('waschmaschine.status'), 'running');
     assert.ok(
-        a.logs.some(l => /Läuft noch: Energiezähler \+20 Wh/.test(l)),
+        a.logs.some(l => /Still running: energy meter \+20 Wh/.test(l)),
         'hidden log',
     );
     // silence from minute 35: end delay over at 40, waits for the next message
@@ -1397,7 +1439,7 @@ test('power saving: plug switched off after X min in status off, never in standb
     await ticks(t0 + 195 * MIN);
     assert.equal(offs().length, 1, '20 min off: switched');
     assert.deepEqual([offs()[0].val, offs()[0].ack], [false, false]);
-    assert.ok(a.logs.some(l => /Steckdose ausgeschaltet \(seit 20 min aus, Strom sparen\)/.test(l)));
+    assert.ok(a.logs.some(l => /Plug switched off \(off for 20 min, power saving\)/.test(l)));
     assert.equal(a.states.get(`${NS}.waschmaschine.lastEvent`)?.val, 'plugOff');
     assert.ok(!a.foreignWrites.some(w => w.id === SW), 'never the actual-state datapoint');
     // relay reports off: no pause, no second write
@@ -1436,7 +1478,7 @@ test('power saving: not during a learning run; same datapoint as the liveness qu
         Object.assign(ad.config.devices[0], { offId: OFF, pingId: OFF, offAfterMin: 5 });
         ad._putForeign(OFF, { type: 'state', common: { type: 'boolean', write: true } }, true);
     });
-    assert.ok(b.logs.some(l => /Ausschalt-Datenpunkt ist der Abfrage-Datenpunkt/.test(l)));
+    assert.ok(b.logs.some(l => /Switch-off datapoint is the query datapoint/.test(l)));
     b.onUnload(() => {});
 });
 
@@ -1447,7 +1489,7 @@ test('liveness query: same datapoint as the switch is refused', async t => {
         Object.assign(ad.config.devices[0], { pingId: SW, switchId: SW });
         ad._putForeign(SW, { type: 'state', common: { type: 'boolean' } }, true);
     });
-    assert.ok(a.logs.some(l => /Abfrage-Datenpunkt ist der Schalt-Datenpunkt/.test(l)));
+    assert.ok(a.logs.some(l => /Query datapoint is the switch datapoint/.test(l)));
     const feed = plug(a, clock);
     await feed(clock.t + MIN, 2000);
     for (let k = 0; k < 20; k++) {
@@ -1481,5 +1523,40 @@ test('system language not German: English default texts, units, status, logs and
     assert.ok(!a.logs.some(l => /Start erkannt/.test(l)));
     assert.match(st('waschmaschine.stats.historyHtml'), /Completed/);
     require('../lib/i18n').setLanguage('de');
+    a.onUnload(() => {});
+});
+
+test('foreign datapoints: values without ack are ignored, except from own scripts (0_userdata, javascript)', async t => {
+    const clock = useClock(t);
+    const a = await start(baseConfig(), clock);
+    const st = id => a.states.get(`${NS}.${id}`)?.val;
+    await a.onStateChange(P, { val: 1234, ts: clock.t, ack: false });
+    assert.notEqual(st('waschmaschine.power'), 1234);
+    await a.onStateChange(P, { val: 1234, ts: clock.t, ack: true });
+    assert.equal(st('waschmaschine.power'), 1234);
+    a.onUnload(() => {});
+
+    const U = '0_userdata.0.washer.power';
+    const b = await start(baseConfig(), clock, ad => {
+        Object.assign(ad.config.devices[0], { powerId: U, energyId: '' });
+        ad._putForeign(U, { type: 'state', common: { type: 'number', unit: 'W' } }, 0);
+    });
+    await b.onStateChange(U, { val: 777, ts: clock.t, ack: false });
+    assert.equal(b.states.get(`${NS}.waschmaschine.power`)?.val, 777);
+    b.onUnload(() => {});
+});
+
+test('timer delays from the settings stay within what setTimeout accepts', () => {
+    const { clampDelay, MAX_DELAY_MS } = require('../lib/detector');
+    assert.equal(clampDelay(1000 * 3_600_000), MAX_DELAY_MS);
+    assert.equal(clampDelay(-5), 0);
+    assert.equal(clampDelay(Number.NaN), 0);
+    assert.equal(clampDelay(420_000), 420_000);
+});
+
+test('object ID of an appliance whose name has no usable characters is English', async t => {
+    const clock = useClock(t);
+    const a = await start(baseConfig(), clock, ad => (ad.config.devices[0].name = '洗衣机'));
+    assert.ok(a.objects.has(`${NS}.appliance.status`));
     a.onUnload(() => {});
 });

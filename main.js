@@ -7,7 +7,7 @@
  */
 
 const utils = require('@iobroker/adapter-core');
-const { Detector } = require('./lib/detector');
+const { Detector, clampDelay } = require('./lib/detector');
 const { StateDetector } = require('./lib/statedetector');
 const { resolveDevice, globalOutageMax, isUnreachable, TEXT_KEYS, msgKey } = require('./lib/presets');
 const { Notifier } = require('./lib/notifier');
@@ -180,6 +180,7 @@ class ApplianceMonitor extends utils.Adapter {
     // ================================================================ lifecycle
 
     async onReady() {
+        await this.updateInstanceObjectNames();
         await this.setStateAsync('info.connection', false, true);
         this.notifier = new Notifier(this);
         // texts the adapter creates itself: German if the system language is German, English otherwise
@@ -254,9 +255,7 @@ class ApplianceMonitor extends utils.Adapter {
             }
             const src = row.source === 'state' ? row.stateId : row.powerId;
             if (!row.name || !src || !String(src).trim()) {
-                this.log.warn(
-                    t(`Gerät ohne Name oder Leistungs-/Status-Datenpunkt übersprungen: ${JSON.stringify(row)}`, `Appliance without name or power/status datapoint skipped: ${JSON.stringify(row)}`),
-                );
+                this.log.warn(`Appliance without name or power/status datapoint skipped: ${JSON.stringify(row)}`);
                 continue;
             }
             const cfg = resolveDevice(row, this.globalTexts);
@@ -270,7 +269,7 @@ class ApplianceMonitor extends utils.Adapter {
             try {
                 await this.setupDevice(cfg);
             } catch (e) {
-                this.log.error(t(`[${cfg.name}] Einrichtung fehlgeschlagen: ${e.message}`, `[${cfg.name}] Setup failed: ${e.message}`));
+                this.log.error(`[${cfg.name}] Setup failed: ${e.message}`);
             }
         }
 
@@ -281,7 +280,7 @@ class ApplianceMonitor extends utils.Adapter {
             this.config,
             rows.filter(r => r && r.name).map(r => String(r.name)),
         )) {
-            this.log.warn(t(`Empfänger: ${w} – bitte in den Einstellungen (Nachrichten) prüfen.`, `Recipients: ${w} – please check the settings (Messages).`));
+            this.log.warn(`Recipients: ${w} – please check the settings (Messages).`);
         }
         await this.updateSummary();
         // held texts from before a restart: send now if the quiet time is over, otherwise at its end
@@ -290,9 +289,9 @@ class ApplianceMonitor extends utils.Adapter {
         this.ticker = this.setInterval(() => this.tick().catch(e => this.log.error(`tick: ${e.message}`)), TICK_MS);
         await this.setStateAsync('info.connection', this.devices.size > 0, true);
         if (!this.devices.size) {
-            this.log.warn(t('Keine Geräte konfiguriert - bitte in den Instanz-Einstellungen Geräte anlegen.', 'No appliances configured - please add appliances in the instance settings.'));
+            this.log.warn('No appliances configured - please add appliances in the instance settings.');
         } else {
-            this.log.info(t(`Überwache ${this.devices.size} Gerät(e): `, `Monitoring ${this.devices.size} appliance(s): `) + [...this.devices.values()].map(d => d.cfg.name).join(', '));
+            this.log.info(`Monitoring ${this.devices.size} appliance(s): ${[...this.devices.values()].map(d => d.cfg.name).join(', ')}`);
         }
     }
 
@@ -359,16 +358,11 @@ class ApplianceMonitor extends utils.Adapter {
                     delete obj.native[k];
                 }
                 await this.setForeignObjectAsync(id, obj);
-                this.log.info(
-                    t(
-                        'Einstellungen an die neue Version angepasst (neue Felder mit Standardwert ergänzt) – Adapter startet neu',
-                        'Settings adapted to the new version (new fields added with default values) – adapter restarts',
-                    ),
-                );
+                this.log.info('Settings adapted to the new version (new fields added with default values) – adapter restarts');
                 return true;
             }
         } catch (e) {
-            this.log.warn(t(`Einstellungen nicht umgestellt: ${e.message}`, `Settings not migrated: ${e.message}`));
+            this.log.warn(`Settings not migrated: ${e.message}`);
         }
         return false;
     }
@@ -432,6 +426,37 @@ class ApplianceMonitor extends utils.Adapter {
         return out;
     }
 
+    /**
+     * Delete one of the adapter's own objects that is no longer needed. Objects with custom settings
+     * (history, InfluxDB, SQL …) are kept, so the user does not lose them; the log says so.
+     *
+     * @param {string} id full object ID
+     * @param {ioBroker.Object} [obj] object if already read
+     * @returns {Promise<boolean>} true if deleted
+     */
+    async removeObject(id, obj) {
+        const o = obj || (await this.getForeignObjectAsync(id).catch(() => null));
+        if (!o) {
+            return false;
+        }
+        const custom = o.common && o.common.custom;
+        if (custom && typeof custom === 'object' && Object.keys(custom).length) {
+            this.log.warn(`${id} is no longer used but has custom settings (${Object.keys(custom).join(', ')}) - not deleted. Delete it by hand if it is not needed.`);
+            return false;
+        }
+        await this.delForeignObjectAsync(id).catch(e => this.log.debug(`${id}: ${e}`));
+        return true;
+    }
+
+    /** The js-controller keeps the old names of instanceObjects on an update: take the names from io-package.json. */
+    async updateInstanceObjectNames() {
+        for (const o of require('./io-package.json').instanceObjects || []) {
+            if (o.common && o.common.name) {
+                await this.extendObjectAsync(o._id, { common: { name: o.common.name } }).catch(e => this.log.debug(`${o._id}: ${e}`));
+            }
+        }
+    }
+
     async setupOutputs() {
         const list = this.outputList();
         await this.extendObjectAsync('outputs', { type: 'channel', common: { name: I.name('Ausgaben ein/aus (true = wird benutzt)', 'Outputs on/off (true = used)') }, native: {} });
@@ -455,13 +480,13 @@ class ApplianceMonitor extends utils.Adapter {
         const objs = await this.getForeignObjectsAsync(`${this.namespace}.outputs.*`, 'state').catch(() => ({}));
         for (const id of Object.keys(objs || {})) {
             if (!wanted.has(id)) {
-                await this.delForeignObjectAsync(id).catch(e => this.log.debug(`${id}: ${e}`));
+                await this.removeObject(id, objs[id]);
             }
         }
         await this.subscribeStatesAsync('outputs.*');
         const off = list.filter(([id]) => this.outputs.get(id) === false).map(([, n]) => n);
         if (off.length) {
-            this.log.info(t(`Ausgaben ausgeschaltet (outputs.*): ${off.join(', ')}`, `Outputs switched off (outputs.*): ${off.join(', ')}`));
+            this.log.info(`Outputs switched off (outputs.*): ${off.join(', ')}`);
         }
     }
 
@@ -490,7 +515,7 @@ class ApplianceMonitor extends utils.Adapter {
             .replace(/ß/g, 'ss')
             .replace(/[^a-z0-9_-]+/g, '_')
             .replace(/^_+|_+$/g, '');
-        return k || 'geraet';
+        return k || 'appliance';
     }
 
     async setupDevice(cfg) {
@@ -574,12 +599,7 @@ class ApplianceMonitor extends utils.Adapter {
         if (cfg.energyId) {
             const eo = await this.getForeignObjectAsync(cfg.energyId).catch(() => null);
             if (!eo) {
-                this.log.warn(
-                    t(
-                        `[${cfg.name}] Energiezähler ${cfg.energyId} nicht gefunden - Verbrauch wird aus der Leistung berechnet.`,
-                        `[${cfg.name}] Energy meter ${cfg.energyId} not found - consumption is calculated from the power.`,
-                    ),
-                );
+                this.log.warn(`[${cfg.name}] Energy meter ${cfg.energyId} not found - consumption is calculated from the power.`);
                 cfg.energyId = '';
             } else {
                 dev.energyFactor = String(eo.common?.unit || '').toLowerCase() === 'kwh' ? 1000 : 1;
@@ -590,12 +610,7 @@ class ApplianceMonitor extends utils.Adapter {
         cfg.inputId = byState ? cfg.stateId : cfg.powerId;
         const po = await this.getForeignObjectAsync(cfg.inputId).catch(() => null);
         if (!po) {
-            this.log.warn(
-                t(
-                    `[${cfg.name}] ${byState ? 'Status' : 'Leistungs'}-Datenpunkt ${cfg.inputId} existiert (noch) nicht.`,
-                    `[${cfg.name}] ${byState ? 'Status' : 'Power'} datapoint ${cfg.inputId} does not exist (yet).`,
-                ),
-            );
+            this.log.warn(`[${cfg.name}] ${byState ? 'Status' : 'Power'} datapoint ${cfg.inputId} does not exist (yet).`);
         }
 
         const det = new (byState ? StateDetector : Detector)(cfg, {
@@ -611,7 +626,7 @@ class ApplianceMonitor extends utils.Adapter {
         det.on('status', s => this.onStatus(dev, s).catch(e => this.log.error(`[${cfg.name}] status: ${e.message}`)));
         det.on('start', i => this.onStart(dev, i).catch(e => this.log.error(`[${cfg.name}] start: ${e.message}`)));
         det.on('end', i => this.onEnd(dev, i).catch(e => this.log.error(`[${cfg.name}] end: ${e.message}`)));
-        det.on('discard', i => this.log.info(`${t(`[${cfg.name}] Kurzer Lauf ignoriert`, `[${cfg.name}] Short run ignored`)} (${this.fmt.durationShort(i.durationMs)}, ${round(i.energyWh, 0)} Wh)`));
+        det.on('discard', i => this.log.info(`[${cfg.name}] Short run ignored (${Math.round(i.durationMs / 60000)} min, ${round(i.energyWh, 0)} Wh)`));
         det.on('spike', i => {
             A.push(i.fromFinished ? dev.adv.spikesFinished : dev.adv.spikesIdle, i.ms, A.LIMITS.spikes);
             this.log.debug(`[${cfg.name}] Short spike without start: ${Math.round(i.ms / 1000)} s`);
@@ -621,10 +636,7 @@ class ApplianceMonitor extends utils.Adapter {
         det.on('emptied', i => this.onEmptied(dev, i).catch(e => this.log.error(`[${cfg.name}] emptied: ${e.message}`)));
         det.on('hidden', i =>
             this.log.info(
-                t(
-                    `[${cfg.name}] Läuft noch: Energiezähler +${round(i.wh, 1)} Wh in ${this.fmt.durationShort(i.gapMs)} ohne Leistungswerte (Ø ${Math.round(i.avgW)} W, Meldungen verloren?) - Ende verschoben`,
-                    `[${cfg.name}] Still running: energy meter +${round(i.wh, 1)} Wh in ${this.fmt.durationShort(i.gapMs)} without power values (avg. ${Math.round(i.avgW)} W, reports lost?) - end postponed`,
-                ),
+                `[${cfg.name}] Still running: energy meter +${round(i.wh, 1)} Wh in ${Math.round(i.gapMs / 60000)} min without power values (avg. ${Math.round(i.avgW)} W, reports lost?) - end postponed`,
             ),
         );
 
@@ -635,15 +647,10 @@ class ApplianceMonitor extends utils.Adapter {
                 det.restore(JSON.parse(String(rs.val)));
                 this.log.debug(`[${cfg.name}] State restored: ${det.phase}`);
                 if (det.restoreGapMs) {
-                    this.log.info(
-                        t(
-                            `[${cfg.name}] Adapter war ${this.fmt.durationShort(det.restoreGapMs)} aus (Stromausfall?) - zählt nicht zur Laufzeit, Ende-Erkennung läuft weiter`,
-                            `[${cfg.name}] Adapter was off for ${this.fmt.durationShort(det.restoreGapMs)} (power outage?) - not counted as runtime, end detection continues`,
-                        ),
-                    );
+                    this.log.info(`[${cfg.name}] Adapter was off for ${Math.round(det.restoreGapMs / 60000)} min (power outage?) - not counted as runtime, end detection continues`);
                 }
             } catch (e) {
-                this.log.warn(t(`[${cfg.name}] Gespeicherter Zustand ungültig: ${e.message}`, `[${cfg.name}] Saved state invalid: ${e.message}`));
+                this.log.warn(`[${cfg.name}] Saved state invalid: ${e.message}`);
             }
         }
 
@@ -664,9 +671,7 @@ class ApplianceMonitor extends utils.Adapter {
         if (cfg.switchId) {
             const so = await this.getForeignObjectAsync(cfg.switchId).catch(() => null);
             if (!so) {
-                this.log.warn(
-                    t(`[${cfg.name}] Schalt-Datenpunkt ${cfg.switchId} nicht gefunden - keine automatische Pause.`, `[${cfg.name}] Switch datapoint ${cfg.switchId} not found - no automatic pause.`),
-                );
+                this.log.warn(`[${cfg.name}] Switch datapoint ${cfg.switchId} not found - no automatic pause.`);
             } else {
                 const rl = this.byRelayId.get(cfg.switchId) || [];
                 rl.push(dev);
@@ -682,12 +687,7 @@ class ApplianceMonitor extends utils.Adapter {
         if (cfg.reachId) {
             const ro = await this.getForeignObjectAsync(cfg.reachId).catch(() => null);
             if (!ro) {
-                this.log.warn(
-                    t(
-                        `[${cfg.name}] Erreichbarkeits-Datenpunkt ${cfg.reachId} nicht gefunden - kein Schutz bei Stromausfall.`,
-                        `[${cfg.name}] Reachability datapoint ${cfg.reachId} not found - no power outage protection.`,
-                    ),
-                );
+                this.log.warn(`[${cfg.name}] Reachability datapoint ${cfg.reachId} not found - no power outage protection.`);
             } else {
                 const rl = this.byReachId.get(cfg.reachId) || [];
                 rl.push(dev);
@@ -702,17 +702,10 @@ class ApplianceMonitor extends utils.Adapter {
         if (cfg.pingId) {
             const pg = await this.getForeignObjectAsync(cfg.pingId).catch(() => null);
             if (!pg) {
-                this.log.warn(
-                    t(`[${cfg.name}] Abfrage-Datenpunkt ${cfg.pingId} nicht gefunden - keine Lebenszeichen-Abfrage.`, `[${cfg.name}] Query datapoint ${cfg.pingId} not found - no liveness query.`),
-                );
+                this.log.warn(`[${cfg.name}] Query datapoint ${cfg.pingId} not found - no liveness query.`);
                 cfg.pingId = '';
             } else if (cfg.switchId && cfg.pingId === cfg.switchId) {
-                this.log.warn(
-                    t(
-                        `[${cfg.name}] Abfrage-Datenpunkt ist der Schalt-Datenpunkt - würde die Steckdose schalten, Abfrage aus.`,
-                        `[${cfg.name}] Query datapoint is the switch datapoint - it would switch the plug, query off.`,
-                    ),
-                );
+                this.log.warn(`[${cfg.name}] Query datapoint is the switch datapoint - it would switch the plug, query off.`);
                 cfg.pingId = '';
             }
         }
@@ -720,13 +713,13 @@ class ApplianceMonitor extends utils.Adapter {
         if (cfg.offId) {
             const oo = await this.getForeignObjectAsync(cfg.offId).catch(() => null);
             if (!oo) {
-                this.log.warn(t(`[${cfg.name}] Ausschalt-Datenpunkt ${cfg.offId} nicht gefunden - Strom sparen aus.`, `[${cfg.name}] Switch-off datapoint ${cfg.offId} not found - power saving off.`));
+                this.log.warn(`[${cfg.name}] Switch-off datapoint ${cfg.offId} not found - power saving off.`);
                 cfg.offId = '';
             } else if (cfg.pingId && cfg.offId === cfg.pingId) {
-                this.log.warn(t(`[${cfg.name}] Ausschalt-Datenpunkt ist der Abfrage-Datenpunkt - Strom sparen aus.`, `[${cfg.name}] Switch-off datapoint is the query datapoint - power saving off.`));
+                this.log.warn(`[${cfg.name}] Switch-off datapoint is the query datapoint - power saving off.`);
                 cfg.offId = '';
             } else if (byState) {
-                this.log.warn(t(`[${cfg.name}] Strom sparen braucht die Erkennung über Leistung - aus.`, `[${cfg.name}] Power saving needs detection via power - off.`));
+                this.log.warn(`[${cfg.name}] Power saving needs detection via power - off.`);
                 cfg.offId = '';
             }
         }
@@ -756,8 +749,10 @@ class ApplianceMonitor extends utils.Adapter {
         await this.setStateAsync(`${cfg.key}.control.pause`, det.paused, true);
         if (dev.oldHistory) {
             // data is now in stats.historyJson
-            await this.delObjectAsync(`${cfg.key}.stats.history`).catch(e => this.log.debug(`stats.history: ${e}`));
-            this.log.info(t(`[${cfg.name}] stats.history in stats.historyJson umbenannt`, `[${cfg.name}] stats.history renamed to stats.historyJson`));
+            const oldId = `${this.namespace}.${cfg.key}.stats.history`;
+            if (await this.removeObject(oldId)) {
+                this.log.info(`[${cfg.name}] stats.history renamed to stats.historyJson`);
+            }
         }
         if (det.status === 'finished') {
             this.startReminder(dev);
@@ -942,6 +937,11 @@ class ApplianceMonitor extends utils.Adapter {
         if (!state) {
             return;
         }
+        // foreign datapoints: only confirmed values (ack) - a command is not yet the real state. Own scripts
+        // (0_userdata.0, javascript) often write without ack, those values are taken as they are.
+        if (!state.ack && !id.startsWith(`${this.namespace}.`) && !/^(0_userdata|javascript)\.\d+\./.test(id)) {
+            return;
+        }
         const devs = this.byPowerId.get(id);
         if (devs) {
             for (const dev of devs) {
@@ -950,7 +950,7 @@ class ApplianceMonitor extends utils.Adapter {
                     continue;
                 }
                 if (dev.learnRec && !L.addPoint(dev.learnRec, state.ts, Number(state.val))) {
-                    await this.stopLearn(dev, t('Speicher voll', 'memory full'));
+                    await this.stopLearn(dev, t('Speicher voll', 'memory full'), 'memory full');
                 }
                 dev.detector.update(Number(state.val), state.ts);
                 await this.setStateChangedAsync(`${dev.key}.power`, round(state.val), true);
@@ -998,7 +998,7 @@ class ApplianceMonitor extends utils.Adapter {
             const on = !(state.val === false || state.val === 0 || state.val === 'false');
             this.outputs.set(om[1], on);
             await this.setStateAsync(id, on, true);
-            this.log.info(t(`Ausgabe ${om[1]} ${on ? 'eingeschaltet' : 'ausgeschaltet'}`, `Output ${om[1]} ${on ? 'switched on' : 'switched off'}`));
+            this.log.info(`Output ${om[1]} ${on ? 'switched on' : 'switched off'}`);
             return;
         }
         const m = /^[^.]+\.\d+\.([^.]+)\.control\.(\w+)$/.exec(id);
@@ -1028,7 +1028,7 @@ class ApplianceMonitor extends utils.Adapter {
             case 'mute':
                 dev.muted = !!state.val;
                 await this.setStateAsync(id, dev.muted, true);
-                this.log.info(t(`[${dev.cfg.name}] Meldungen ${dev.muted ? 'stumm' : 'aktiv'}`, `[${dev.cfg.name}] Notifications ${dev.muted ? 'muted' : 'active'}`));
+                this.log.info(`[${dev.cfg.name}] Notifications ${dev.muted ? 'muted' : 'active'}`);
                 break;
             case 'resetStats':
                 if (state.val) {
@@ -1038,7 +1038,7 @@ class ApplianceMonitor extends utils.Adapter {
                     dev.adv.durations = [];
                     await this.writeStats(dev);
                     await this.updateSuggestions(dev, true);
-                    this.log.info(t(`[${dev.cfg.name}] Statistik zurückgesetzt`, `[${dev.cfg.name}] Statistics reset`));
+                    this.log.info(`[${dev.cfg.name}] Statistics reset`);
                 }
                 break;
         }
@@ -1062,7 +1062,7 @@ class ApplianceMonitor extends utils.Adapter {
         await this.setStateAsync(`${dev.key}.energyRun`, 0, true);
         await this.setStateAsync(`${dev.key}.costRun`, 0, true);
         await this.updateLive(dev);
-        this.log.info(t(`[${cfg.name}] Start erkannt (${this.fmt.time(info.ts)})`, `[${cfg.name}] Start detected (${this.fmt.time(info.ts)})`));
+        this.log.info(`[${cfg.name}] Start detected (${this.fmt.time(info.ts)})`);
         await this.send(dev, 'start', this.vars(dev, { startTs: info.ts }));
         await this.persist(dev);
     }
@@ -1108,12 +1108,7 @@ class ApplianceMonitor extends utils.Adapter {
         await this.writeStats(dev);
 
         const vars = this.vars(dev, { startTs: info.startTs, endTs: info.endTs, durationMs: info.durationMs, wh, cost });
-        this.log.info(
-            `${t(
-                `[${cfg.name}] ${aborted ? 'Abbruch' : 'Ende'} erkannt: `,
-                `[${cfg.name}] ${aborted ? 'Abort' : 'End'} detected: `,
-            )}${this.fmt.durationShort(info.durationMs)}, ${run.kwh} kWh, ${run.cost} ${this.currency}`,
-        );
+        this.log.info(`[${cfg.name}] ${aborted ? 'Abort' : 'End'} detected: ${Math.round(info.durationMs / 60000)} min, ${run.kwh} kWh, ${run.cost} ${this.currency}`);
         if (aborted) {
             await this.send(dev, 'abort', vars);
         } else {
@@ -1132,12 +1127,7 @@ class ApplianceMonitor extends utils.Adapter {
             dev.learnResult.runsSince = (dev.learnResult.runsSince || 0) + 1;
             if (dev.learnResult.runsSince >= A.MIN.runs) {
                 dev.learnResult = null;
-                this.log.info(
-                    t(
-                        `[${cfg.name}] Lernlauf-Ergebnis abgelöst - es gibt jetzt genug Läufe für die automatischen Vorschläge`,
-                        `[${cfg.name}] Learning run result replaced - there are enough runs for automatic suggestions now`,
-                    ),
-                );
+                this.log.info(`[${cfg.name}] Learning run result replaced - there are enough runs for automatic suggestions now`);
             }
             await this.saveLearn(dev);
         }
@@ -1147,11 +1137,11 @@ class ApplianceMonitor extends utils.Adapter {
 
     async onEmptied(dev, info) {
         this.stopReminder(dev);
-        this.log.info(t(`[${dev.cfg.name}] ${info.manual ? 'Quittiert' : 'Ausgeschaltet'} - erledigt`, `[${dev.cfg.name}] ${info.manual ? 'Acknowledged' : 'Switched off'} - done`));
+        this.log.info(`[${dev.cfg.name}] ${info.manual ? 'Acknowledged' : 'Switched off'} - done`);
         await this.setEvent(dev, 'done', info.ts);
         // learning run: stops by itself once the program is over and the device was switched off / confirmed
         if (dev.learnRec && dev.learnRec.sawEnd) {
-            await this.stopLearn(dev, info.manual ? 'quittiert' : 'ausgeschaltet');
+            await this.stopLearn(dev, info.manual ? t('quittiert', 'acknowledged') : t('ausgeschaltet', 'switched off'), info.manual ? 'acknowledged' : 'switched off');
         }
         await this.persist(dev);
     }
@@ -1171,30 +1161,20 @@ class ApplianceMonitor extends utils.Adapter {
         const before = !dev.detector.reachable;
         await this.setStateChangedAsync(`${dev.key}.unreachable`, un, true);
         if (un !== before) {
-            this.log.info(t(`[${dev.cfg.name}] Steckdose ${un ? 'nicht erreichbar' : 'wieder erreichbar'}`, `[${dev.cfg.name}] Plug ${un ? 'unreachable' : 'reachable again'}`));
+            this.log.info(`[${dev.cfg.name}] Plug ${un ? 'unreachable' : 'reachable again'}`);
         }
         dev.detector.setReachable(!un, Number.isFinite(ts) ? ts : Date.now());
     }
 
     async onPaused(dev, info) {
         if (info.source === 'outage') {
-            this.log.info(
-                t(
-                    `[${dev.cfg.name}] Unterbrochen (Steckdose nicht erreichbar - Stromausfall?), höchstens ${dev.cfg.outageMax} min`,
-                    `[${dev.cfg.name}] Interrupted (plug unreachable - power outage?), at most ${dev.cfg.outageMax} min`,
-                ),
-            );
+            this.log.info(`[${dev.cfg.name}] Interrupted (plug unreachable - power outage?), at most ${dev.cfg.outageMax} min`);
             await this.updateLive(dev, true);
             await this.send(dev, 'outage', this.vars(dev, { startTs: dev.detector.startTs }));
             await this.persist(dev);
             return;
         }
-        this.log.info(
-            t(
-                `[${dev.cfg.name}] Pausiert (${info.source === 'relay' ? 'Steckdose ausgeschaltet' : 'control.pause'})`,
-                `[${dev.cfg.name}] Paused (${info.source === 'relay' ? 'plug switched off' : 'control.pause'})`,
-            ),
-        );
+        this.log.info(`[${dev.cfg.name}] Paused (${info.source === 'relay' ? 'plug switched off' : 'control.pause'})`);
         await this.setStateAsync(`${dev.key}.control.pause`, true, true);
         await this.updateLive(dev, true);
         await this.send(dev, 'pause', this.vars(dev, { startTs: dev.detector.startTs }));
@@ -1203,19 +1183,14 @@ class ApplianceMonitor extends utils.Adapter {
 
     async onResumed(dev, info) {
         if (info.source === 'outage') {
-            this.log.info(
-                t(
-                    `[${dev.cfg.name}] Läuft weiter nach Unterbrechung (${this.fmt.durationShort(info.pausedMs)})`,
-                    `[${dev.cfg.name}] Running again after interruption (${this.fmt.durationShort(info.pausedMs)})`,
-                ),
-            );
+            this.log.info(`[${dev.cfg.name}] Running again after interruption (${Math.round(info.pausedMs / 60000)} min)`);
             dev.soonSent = false;
             await this.updateLive(dev);
             await this.send(dev, 'outageEnd', this.vars(dev, { startTs: dev.detector.startTs, pausedMs: info.pausedMs }));
             await this.persist(dev);
             return;
         }
-        this.log.info(t(`[${dev.cfg.name}] Läuft weiter (Pause ${this.fmt.durationShort(info.pausedMs)})`, `[${dev.cfg.name}] Running again (pause ${this.fmt.durationShort(info.pausedMs)})`));
+        this.log.info(`[${dev.cfg.name}] Running again (pause ${Math.round(info.pausedMs / 60000)} min)`);
         await this.setStateAsync(`${dev.key}.control.pause`, false, true);
         dev.soonSent = false;
         await this.updateLive(dev);
@@ -1241,18 +1216,21 @@ class ApplianceMonitor extends utils.Adapter {
         }
         dev.reminderCount = 0;
         const next = () => {
-            dev.reminderTimer = this.setTimeout(async () => {
-                dev.reminderTimer = null;
-                if (dev.detector.status !== 'finished') {
-                    return;
-                }
-                dev.reminderCount++;
-                const endTs = dev.detector.finishedTs || Date.now();
-                await this.send(dev, 'reminder', this.vars(dev, { endTs, sinceEnd: Date.now() - endTs })).catch(e => this.log.warn(`reminder: ${e.message}`));
-                if (dev.reminderCount < max) {
-                    next();
-                }
-            }, every * 60_000);
+            dev.reminderTimer = this.setTimeout(
+                async () => {
+                    dev.reminderTimer = null;
+                    if (dev.detector.status !== 'finished') {
+                        return;
+                    }
+                    dev.reminderCount++;
+                    const endTs = dev.detector.finishedTs || Date.now();
+                    await this.send(dev, 'reminder', this.vars(dev, { endTs, sinceEnd: Date.now() - endTs })).catch(e => this.log.warn(`reminder: ${e.message}`));
+                    if (dev.reminderCount < max) {
+                        next();
+                    }
+                },
+                clampDelay(every * 60_000),
+            );
         };
         next();
     }
@@ -1645,7 +1623,7 @@ class ApplianceMonitor extends utils.Adapter {
             this.sampleLevels(dev);
             await this.savePower(dev);
             if (dev.learnRec && Date.now() - dev.learnRec.startTs > L.MAX_LEARN_MS) {
-                await this.stopLearn(dev, t('nach 12 h automatisch', 'automatically after 12 h'));
+                await this.stopLearn(dev, t('nach 12 h automatisch', 'automatically after 12 h'), 'automatically after 12 h');
             }
             if (save) {
                 await this.updateSuggestions(dev, true);
@@ -1731,7 +1709,7 @@ class ApplianceMonitor extends utils.Adapter {
             await this.setStateAsync(`${k}.suggestions.data`, JSON.stringify(dev.adv), true);
         }
         if (JSON.stringify(sug) !== before && Object.keys(sug).length) {
-            this.log.info(`${t(`[${dev.cfg.name}] Neue Schwellwert-Vorschläge (nicht übernommen):`, `[${dev.cfg.name}] New threshold suggestions (not applied):`)}\n${A.describe(sug)}`);
+            this.log.info(`[${dev.cfg.name}] New threshold suggestions (not applied):\n${A.describe(sug, A.LABELS_EN, true)}`);
         }
     }
 
@@ -1756,7 +1734,7 @@ class ApplianceMonitor extends utils.Adapter {
         await this.setStateAsync(`${dev.key}.control.learn`, true, true);
         await this.updateSuggestions(dev);
         await this.saveLearn(dev);
-        this.log.info(t(`[${dev.cfg.name}] Lernlauf gestartet`, `[${dev.cfg.name}] Learning run started`));
+        this.log.info(`[${dev.cfg.name}] Learning run started`);
         return t(
             `Lernlauf für ${dev.cfg.name} gestartet. Jetzt Gerät einschalten und Programm starten. Er stoppt selbst, sobald das Gerät nach dem Programm ausgeschaltet bzw. quittiert wird (spätestens nach 12 h), oder mit erneutem Klick.`,
             `Learning run for ${dev.cfg.name} started. Now switch the appliance on and start a program. The run stops by itself when you switch the appliance off or acknowledge after the program (after 12 h at the latest), or when you click again.`,
@@ -1768,7 +1746,7 @@ class ApplianceMonitor extends utils.Adapter {
      * @param {string} why reason for the log
      * @returns {Promise<string>} result text
      */
-    async stopLearn(dev, why) {
+    async stopLearn(dev, why, whyEn = why) {
         const rec = dev.learnRec;
         dev.learnRec = null;
         await this.setStateAsync(`${dev.key}.control.learn`, false, true);
@@ -1794,7 +1772,11 @@ class ApplianceMonitor extends utils.Adapter {
         }
         await this.updateSuggestions(dev);
         await this.saveLearn(dev);
-        this.log.info(text);
+        this.log.info(
+            m.error
+                ? `[${dev.cfg.name}] Learning run finished (${whyEn}) without result`
+                : `[${dev.cfg.name}] Learning run finished (${whyEn}): program ${Math.round(m.durationS / 60)} min, highest power ${m.maxW} W`,
+        );
         return text;
     }
 
@@ -1828,7 +1810,7 @@ class ApplianceMonitor extends utils.Adapter {
         }
         await this.updateSuggestions(dev);
         await this.saveLearn(dev);
-        this.log.info(t(`[${dev.cfg.name}] Vorschläge verworfen`, `[${dev.cfg.name}] Suggestions discarded`));
+        this.log.info(`[${dev.cfg.name}] Suggestions discarded`);
         return t(
             `Vorschläge für ${dev.cfg.name} verworfen. Neue erscheinen erst, wenn sich ein anderer Wert ergibt.`,
             `Suggestions for ${dev.cfg.name} discarded. New ones appear only when a different value results.`,
@@ -1872,7 +1854,7 @@ class ApplianceMonitor extends utils.Adapter {
             await this.setForeignStateAsync(dev.cfg.pingId, dev.cfg.pingValue, false);
             this.log.debug(`[${dev.cfg.name}] Plug silent for ${this.fmt.durationShort(now - det.lastMsgTs)} - liveness query to ${dev.cfg.pingId}`);
         } catch (e) {
-            this.log.warn(t(`[${dev.cfg.name}] Lebenszeichen-Abfrage ${dev.cfg.pingId}: ${e.message}`, `[${dev.cfg.name}] Liveness query ${dev.cfg.pingId}: ${e.message}`));
+            this.log.warn(`[${dev.cfg.name}] Liveness query ${dev.cfg.pingId}: ${e.message}`);
         }
     }
 
@@ -1929,10 +1911,10 @@ class ApplianceMonitor extends utils.Adapter {
         try {
             await this.setForeignStateAsync(cfg.offId, cfg.offValue, false);
         } catch (e) {
-            this.log.warn(t(`[${cfg.name}] Strom sparen ${cfg.offId}: ${e.message}`, `[${cfg.name}] Power saving ${cfg.offId}: ${e.message}`));
+            this.log.warn(`[${cfg.name}] Power saving ${cfg.offId}: ${e.message}`);
             return;
         }
-        this.log.info(t(`[${cfg.name}] Steckdose ausgeschaltet (seit ${cfg.offAfterMin} min aus, Strom sparen)`, `[${cfg.name}] Plug switched off (off for ${cfg.offAfterMin} min, power saving)`));
+        this.log.info(`[${cfg.name}] Plug switched off (off for ${cfg.offAfterMin} min, power saving)`);
         await this.send(dev, 'plugOff', this.vars(dev, {}));
     }
 
@@ -2014,10 +1996,9 @@ class ApplianceMonitor extends utils.Adapter {
         obj.native = native;
         await this.setForeignObjectAsync(id, obj);
         this.log.info(
-            t(`[${n}] aus dem Admin übernommen und gespeichert: `, `[${n}] applied from the admin and saved: `) +
-                Object.entries(values)
-                    .map(([k, v]) => `${k}=${v}`)
-                    .join(', '),
+            `[${n}] applied from the admin and saved: ${Object.entries(values)
+                .map(([k, v]) => `${k}=${v}`)
+                .join(', ')}`,
         );
         return values;
     }
@@ -2108,7 +2089,7 @@ class ApplianceMonitor extends utils.Adapter {
                         reply({ error: t(`Gerät "${msg.name ?? ''}" nicht gefunden – erst speichern.`, `Appliance "${msg.name ?? ''}" not found – save first.`) });
                         break;
                     }
-                    (dev.learnRec ? this.stopLearn(dev, t('von Hand', 'manually')) : this.startLearn(dev)).then(text => reply({ result: text })).catch(e => reply({ error: e.message }));
+                    (dev.learnRec ? this.stopLearn(dev, t('von Hand', 'manually'), 'manually') : this.startLearn(dev)).then(text => reply({ result: text })).catch(e => reply({ error: e.message }));
                     break;
                 case 'discardSuggestions':
                     if (!dev) {

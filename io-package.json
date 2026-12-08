@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.8",
+    "version": "0.3.9",
     "news": {
+      "0.3.9": {
+        "en": "Log messages always in English; objects with custom settings are no longer deleted; values of other adapters only with ack (except 0_userdata and javascript); timer values limited; German guide moved to doc/de",
+        "de": "Log-Meldungen immer Englisch; Objekte mit Custom-Einstellungen werden nicht mehr gelöscht; Werte anderer Adapter nur mit ack (ausser 0_userdata und javascript); Zeitwerte begrenzt; deutsche Anleitung nach doc/de verschoben",
+        "ru": "Сообщения журнала всегда на английском; объекты с пользовательскими настройками (custom) больше не удаляются; значения других адаптеров только с ack (кроме 0_userdata и javascript); значения таймеров ограничены; немецкое руководство перенесено в doc/de",
+        "pt": "Mensagens de log sempre em inglês; objetos com configurações personalizadas (custom) já não são apagados; valores de outros adaptadores apenas com ack (exceto 0_userdata e javascript); valores de temporizador limitados; guia alemão movido para doc/de",
+        "nl": "Logberichten altijd in het Engels; objecten met custom-instellingen worden niet meer verwijderd; waarden van andere adapters alleen met ack (behalve 0_userdata en javascript); timerwaarden begrensd; Duitse handleiding verplaatst naar doc/de",
+        "fr": "Messages du journal toujours en anglais ; les objets avec des paramètres personnalisés (custom) ne sont plus supprimés ; valeurs des autres adaptateurs uniquement avec ack (sauf 0_userdata et javascript) ; valeurs des minuteries limitées ; guide allemand déplacé dans doc/de",
+        "it": "Messaggi di log sempre in inglese; gli oggetti con impostazioni personalizzate (custom) non vengono più eliminati; valori di altri adattatori solo con ack (tranne 0_userdata e javascript); valori dei timer limitati; guida tedesca spostata in doc/de",
+        "es": "Mensajes del registro siempre en inglés; los objetos con ajustes personalizados (custom) ya no se eliminan; valores de otros adaptadores solo con ack (excepto 0_userdata y javascript); valores de temporizador limitados; guía alemana movida a doc/de",
+        "pl": "Komunikaty dziennika zawsze po angielsku; obiekty z ustawieniami niestandardowymi (custom) nie są już usuwane; wartości innych adapterów tylko z ack (poza 0_userdata i javascript); wartości timerów ograniczone; niemiecka instrukcja przeniesiona do doc/de",
+        "uk": "Повідомлення журналу завжди англійською; об’єкти з користувацькими налаштуваннями (custom) більше не видаляються; значення інших адаптерів лише з ack (крім 0_userdata і javascript); значення таймерів обмежено; німецьку інструкцію перенесено в doc/de",
+        "zh-cn": "日志消息始终为英文；带有自定义设置（custom）的对象不再被删除；其他适配器的值仅在 ack 时处理（0_userdata 和 javascript 除外）；定时器数值受限；德语说明移至 doc/de"
+      },
       "0.3.8": {
         "en": "Datapoint names in all 11 languages; suggestion datapoints start with 0 instead of null; \"progress\" has the role \"value\"",
         "de": "Datenpunkt-Namen in allen 11 Sprachen; Vorschlags-Datenpunkte starten mit 0 statt null; „progress“ hat die Rolle „value“",
@@ -102,6 +115,10 @@
     "extIcon": "https://raw.githubusercontent.com/Kespri/ioBroker.appliance-monitor/main/admin/appliance-monitor.svg",
     "enabled": true,
     "readme": "https://github.com/Kespri/ioBroker.appliance-monitor/blob/main/README.md",
+    "docs": {
+      "en": "README.md",
+      "de": "doc/de/README.md"
+    },
     "loglevel": "info",
     "tier": 3,
     "mode": "daemon",

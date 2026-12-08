@@ -1,6 +1,10 @@
 # ioBroker.appliance-monitor
 
-**Deutsche Anleitung: [docs/de/README.md](docs/de/README.md)**
+**Deutsche Anleitung: [doc/de/README.md](doc/de/README.md)**
+
+> [!NOTE]
+> **Parts of the code were written with AI assistance.** Every change is reviewed, tested and run in everyday use by the
+> maintainer before it is released.
 
 The adapter watches washing machines, tumble dryers, dishwashers and other household appliances through the power of
 a smart plug (e.g. Homematic IP HmIP-PSM-CH, Shelly Plug, Tasmota) or through the appliance's status datapoint (e.g.
@@ -60,8 +64,8 @@ Ukrainian and Chinese.
 
 Texts the adapter creates itself follow the ioBroker system language: German if the system language is German,
 English otherwise. This covers the default notification texts, the words for durations, energy and money, status and
-summary texts, the history list and the log. Every one of these texts can be overwritten in the settings, in any
-language. Datapoint names are available in all 11 languages.
+summary texts and the history list. Every one of these texts can be overwritten in the settings, in any
+language. Datapoint names are available in all 11 languages. Log messages are always in English.
 
 ## Set up the first appliance
 
@@ -813,15 +817,7 @@ On the phone, notifications arrive more reliably through the messaging services,
 
 ## Development
 
-Node.js 20 or newer. The only runtime dependency is `@iobroker/adapter-core`.
-
-```
-npm test
-npm pack
-```
-
-Texts in the admin are English keys with translations in `admin/i18n/<lang>.json`; `test/i18n.test.js` checks keys
-and placeholders of every language.
+Building, tests and the release process are described in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
 
@@ -829,6 +825,16 @@ and placeholders of every language.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.9
+
+- Log messages are always in English (before: German with German system language)
+- Objects that are no longer used but have custom settings (history, InfluxDB, SQL …) are kept, with a warning in the log
+- Values of other adapters are only used when confirmed (`ack`); values from `0_userdata.0` and `javascript` are
+  taken as they are
+- Time values from the settings are limited to what a timer can hold (about 24.8 days)
+- Names of `info` and `info.connection` are updated on start
+- German guide moved to `doc/de`, development notes to `DEVELOPMENT.md`; note on AI assistance in the README
+
 ### 0.3.8
 
 - Datapoint names in all 11 languages (before only English and German)
