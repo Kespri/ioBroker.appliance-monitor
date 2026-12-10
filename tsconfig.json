@@ -1,4 +1,4 @@
-// Root tsconfig: type checking of the JavaScript sources (npm run typecheck), nothing is compiled
+// Root tsconfig: type checking of the JavaScript sources (npm run check), nothing is compiled
 {
     // To change the compilation target, install another version of @tsconfig/node... and reference it here
     // https://github.com/tsconfig/bases#node-22-tsconfigjson

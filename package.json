@@ -49,7 +49,7 @@
     "test:integration": "mocha test/integration.js --exit",
     "test": "npm run test:js && npm run test:package",
     "lint": "eslint -c eslint.config.mjs .",
-    "typecheck": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json",
     "translate": "translate-adapter",
     "release": "release-script"
   },

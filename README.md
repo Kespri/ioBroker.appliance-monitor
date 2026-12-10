@@ -828,7 +828,7 @@ Building, tests and the release process are described in [DEVELOPMENT.md](DEVELO
 ### **WORK IN PROGRESS**
 
 - Compact mode allowed (the adapter can run inside the js-controller process)
-- Type checking of the JavaScript sources with TypeScript (`npm run typecheck`, also in GitHub Actions); typed adapter settings
+- Type checking of the JavaScript sources with TypeScript (`npm run check`, also in GitHub Actions); typed adapter settings
 
 ### 0.3.9
 
