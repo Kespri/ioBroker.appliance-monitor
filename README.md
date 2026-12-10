@@ -825,6 +825,10 @@ Building, tests and the release process are described in [DEVELOPMENT.md](DEVELO
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- Compact mode allowed (the adapter can run inside the js-controller process)
+
 ### 0.3.9
 
 - Log messages are always in English (before: German with German system language)

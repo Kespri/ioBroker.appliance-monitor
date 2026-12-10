@@ -3,7 +3,9 @@ updates:
     - package-ecosystem: npm
       directory: '/'
       schedule:
-          interval: monthly
+          # once a month at a random time to spread the load on GitHub
+          interval: cron
+          cronjob: '37 4 11 * *'
       cooldown:
           default-days: 7
       open-pull-requests-limit: 15
@@ -15,7 +17,8 @@ updates:
     - package-ecosystem: github-actions
       directory: '/'
       schedule:
-          interval: monthly
+          interval: cron
+          cronjob: '52 5 11 * *'
       cooldown:
           default-days: 7
       open-pull-requests-limit: 15

@@ -2,7 +2,8 @@ node_modules/
 *.tgz
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # private notes live in Kespri/ioBroker-Adapter-notes

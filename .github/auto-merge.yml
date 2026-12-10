@@ -1,0 +1,15 @@
+# Which dependency updates Dependabot may merge on its own (used by automerge-dependabot.yml)
+- match:
+      # production dependencies: patches only
+      dependency_type: production
+      update_type: 'semver:patch'
+- match:
+      # except for security fixes, which may be minor updates
+      dependency_type: production
+      update_type: 'security:minor'
+- match:
+      # development dependencies may get minor updates
+      dependency_type: development
+      update_type: 'semver:minor'
+
+# The syntax follows the legacy Dependabot v1 "automerged_updates" format

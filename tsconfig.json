@@ -1,0 +1,23 @@
+// Root tsconfig: type checking of the JavaScript sources (npm run typecheck), nothing is compiled
+{
+    // To change the compilation target, install another version of @tsconfig/node... and reference it here
+    // https://github.com/tsconfig/bases#node-22-tsconfigjson
+    "extends": "@tsconfig/node22/tsconfig.json",
+    "compilerOptions": {
+        // do not compile anything, this file only configures type checking
+        "noEmit": true,
+
+        // check JS files
+        "allowJs": true,
+        "checkJs": true,
+
+        // needed for the automatic typing of the adapter config
+        "resolveJsonModule": true,
+
+        "strict": false,
+        "noImplicitAny": false,
+        "useUnknownInCatchVariables": false
+    },
+    "include": ["**/*.js", "**/*.d.ts"],
+    "exclude": ["node_modules/**", "admin/**", "test/**"]
+}
