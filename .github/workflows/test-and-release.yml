@@ -29,6 +29,8 @@ jobs:
             - uses: ioBroker/testing-action-check@v2
               with:
                   node-version: '22.x'
+                  type-checking: true
+                  type-checking-command: npm run typecheck
                   lint: true
 
     # Runs adapter tests on all supported node versions and OSes

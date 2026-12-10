@@ -398,6 +398,7 @@ class ApplianceMonitor extends utils.Adapter {
      */
     outputList() {
         const c = this.config;
+        /** @type {[string, string][]} */
         const out = [];
         if ((Array.isArray(c.alexaDevices) ? c.alexaDevices : []).some(e => e && e.enabled !== false && e.id)) {
             out.push(['alexa', 'Alexa']);
@@ -868,6 +869,7 @@ class ApplianceMonitor extends utils.Adapter {
         for (const [id, common] of sug) {
             await this.extendObjectAsync(`${k}.${id}`, { type: 'state', common: { read: true, write: false, ...common }, native: {} });
         }
+        /** @type {[string, Partial<ioBroker.StateCommon>][]} */
         const controls = [
             ['control.confirm', { name: I.name('Erledigt / Quittieren', 'Done / acknowledge'), type: 'boolean', role: 'button', read: false, write: true, def: false }],
             ['control.pause', { name: I.name('Pause (true) / weiter (false)', 'Pause (true) / resume (false)'), type: 'boolean', role: 'switch', read: true, write: true, def: false }],
@@ -1290,7 +1292,7 @@ class ApplianceMonitor extends utils.Adapter {
      *
      * @param {any} dev device
      * @param {Record<string, any>} o values
-     * @returns {Record<string, string>} placeholder map
+     * @returns {Record<string, string | number>} placeholder map
      */
     vars(dev, o = {}) {
         const now = Date.now();
@@ -1351,8 +1353,8 @@ class ApplianceMonitor extends utils.Adapter {
         }
         const heldNow = new Set();
         const before = JSON.stringify(dev.held);
-        // table in the e-mail (only filled values)
-        const details = [
+        // table in the e-mail (only filled values; these placeholders are always formatted texts)
+        const details = /** @type {Array<[string, string]>} */ ([
             [t('Start', 'Start'), vars.start],
             [t('Ende', 'End'), vars.end],
             [t('Laufzeit', 'Runtime'), vars.duration],
@@ -1361,7 +1363,7 @@ class ApplianceMonitor extends utils.Adapter {
             [t('Kosten', 'Cost'), vars.cost],
             [t('Restzeit', 'Remaining'), vars.remaining],
             [t('Fertig seit', 'Finished since'), vars.sinceEnd],
-        ].filter(([, v]) => v !== undefined && v !== null && String(v) !== '');
+        ]).filter(([, v]) => v !== undefined && v !== null && String(v) !== '');
         await this.notifier.notify(event, { speech, message, details }, dev.cfg, (kind, text) => {
             // only the latest held text per device and output kind survives
             dev.held[kind] = { event, text, ts: Date.now() };
@@ -1948,6 +1950,7 @@ class ApplianceMonitor extends utils.Adapter {
      */
     async datapointValues(msg, fields) {
         const powerId = D.clean(msg.powerId);
+        /** @type {Record<string, string>} */
         const native = {};
         if (!powerId) {
             return native;
