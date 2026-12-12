@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.9",
+    "version": "0.3.10",
     "news": {
+      "0.3.10": {
+        "en": "Datapoint suggestions search only next to the power datapoint (its folder, one folder up with the device name) and follow aliases to their target; no more suggestions from other devices; compact mode allowed; type checking of the sources",
+        "de": "Datenpunkt-Vorschläge suchen nur neben dem Leistungs-Datenpunkt (sein Ordner, ein Ordner höher mit dem Gerätenamen) und folgen Aliasen zu ihrem Ziel; keine Vorschläge fremder Geräte mehr; Kompaktmodus erlaubt; Typprüfung der Quellen",
+        "ru": "Подсказки точек данных ищутся только рядом с точкой мощности (её папка, одна папка выше с именем устройства) и следуют за алиасами к их цели; больше нет подсказок от других устройств; разрешён компактный режим; проверка типов исходников",
+        "pt": "As sugestões de pontos de dados procuram apenas junto ao ponto de potência (a sua pasta, uma pasta acima com o nome do aparelho) e seguem aliases até ao destino; sem sugestões de outros aparelhos; modo compacto permitido; verificação de tipos do código",
+        "nl": "Datapuntsuggesties zoeken alleen naast het vermogensdatapunt (zijn map, één map hoger met de apparaatnaam) en volgen aliassen naar hun doel; geen suggesties van andere apparaten meer; compacte modus toegestaan; typecontrole van de broncode",
+        "fr": "Les suggestions de points de données cherchent uniquement à côté du point de puissance (son dossier, un dossier plus haut avec le nom de l’appareil) et suivent les alias jusqu’à leur cible ; plus de suggestions d’autres appareils ; mode compact autorisé ; vérification des types des sources",
+        "it": "I suggerimenti dei datapoint cercano solo accanto al datapoint di potenza (la sua cartella, una cartella sopra con il nome del dispositivo) e seguono gli alias fino alla destinazione; nessun suggerimento da altri dispositivi; modalità compatta consentita; controllo dei tipi del codice",
+        "es": "Las sugerencias de puntos de datos buscan solo junto al punto de potencia (su carpeta, una carpeta más arriba con el nombre del aparato) y siguen los alias hasta su destino; sin sugerencias de otros aparatos; modo compacto permitido; comprobación de tipos del código",
+        "pl": "Podpowiedzi punktów danych szukają tylko obok punktu mocy (jego folder, jeden folder wyżej z nazwą urządzenia) i podążają za aliasami do celu; koniec z podpowiedziami innych urządzeń; tryb kompaktowy dozwolony; sprawdzanie typów źródeł",
+        "uk": "Підказки точок даних шукають лише поруч із точкою потужності (її тека, одна тека вище з назвою пристрою) і йдуть за аліасами до їхньої цілі; більше немає підказок від інших пристроїв; дозволено компактний режим; перевірка типів джерел",
+        "zh-cn": "数据点建议仅在功率数据点附近搜索（其所在文件夹，以及带有设备名称的上一级文件夹），并跟随别名到其目标；不再建议其他设备的数据点；允许紧凑模式；源代码类型检查"
+      },
       "0.3.9": {
         "en": "Log messages always in English; objects with custom settings are no longer deleted; values of other adapters only with ack (except 0_userdata and javascript); timer values limited; German guide moved to doc/de",
         "de": "Log-Meldungen immer Englisch; Objekte mit Custom-Einstellungen werden nicht mehr gelöscht; Werte anderer Adapter nur mit ack (ausser 0_userdata und javascript); Zeitwerte begrenzt; deutsche Anleitung nach doc/de verschoben",

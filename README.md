@@ -828,7 +828,7 @@ Building, tests and the release process are described in [DEVELOPMENT.md](DEVELO
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)
 - Type checking of the JavaScript sources with TypeScript (`npm run check`, also in GitHub Actions); typed adapter settings
