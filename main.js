@@ -1820,7 +1820,8 @@ class ApplianceMonitor extends utils.Adapter {
     }
 
     /**
-     * Datapoints of the plug that fit the optional fields (same device as the power datapoint).
+     * Datapoints of the plug that fit the optional fields: next to the power datapoint (its folder, one folder up with
+     * the device name). An alias is also followed to its target device; found targets are mapped back to aliases.
      *
      * @param {string} powerId power datapoint
      * @returns {Promise<Record<string, {id: string, more: string[]} | null>>} per field
@@ -1830,8 +1831,16 @@ class ApplianceMonitor extends utils.Adapter {
         if (!prefix) {
             return {};
         }
-        const objects = await this.getForeignObjectsAsync(`${prefix}.*`, 'state').catch(() => ({}));
-        return D.guess(powerId, objects || {});
+        const objects = (await this.getForeignObjectsAsync(`${prefix}.*`, 'state').catch(() => ({}))) || {};
+        let g = D.guess(powerId, objects);
+        const powerObj = objects[powerId] || (await this.getForeignObjectAsync(powerId).catch(() => null));
+        const target = D.aliasTarget(powerObj);
+        const tPrefix = target && target !== powerId ? D.devicePrefix(target) : '';
+        if (tPrefix && D.FIELDS.some(f => !g[f])) {
+            const tObjects = (await this.getForeignObjectsAsync(`${tPrefix}.*`, 'state').catch(() => ({}))) || {};
+            g = D.mergeAlias(g, D.guess(target, tObjects), objects);
+        }
+        return g;
     }
 
     /**
@@ -1935,7 +1944,9 @@ class ApplianceMonitor extends utils.Adapter {
         }
         const g = (await this.guessDatapoints(powerId))[field];
         if (!g) {
-            return field === 'reachId' ? `${explain}; ${t('z. B.', 'e.g.')} UNREACH (Homematic), online (Shelly), alive (Tasmota)` : explain;
+            const none = t('ℹ️ Beim Leistungs-Datenpunkt nichts Passendes gefunden, bitte von Hand wählen', 'ℹ️ Nothing suitable found next to the power datapoint, please choose by hand');
+            const eg = field === 'reachId' ? `; ${t('z. B.', 'e.g.')} UNREACH (Homematic), online (Shelly), alive (Tasmota)` : '';
+            return `${none}. ${explain}${eg}`;
         }
         const more = g.more.map(id => id.split('.').slice(-2).join('.')).join(', ');
         return `💡 ${t('gefunden', 'found')}: ${g.id}${g.more.length ? ` (${t('weitere', 'more')}: ${more})` : ''}`;

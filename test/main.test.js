@@ -1560,3 +1560,30 @@ test('object ID of an appliance whose name has no usable characters is English',
     assert.ok(a.objects.has(`${NS}.appliance.status`));
     a.onUnload(() => {});
 });
+
+test('datapoint suggestions: alias power datapoint is followed to the Shelly, hint says when nothing fits', async t => {
+    const clock = new FakeClock();
+    const st = (role, type, unit, write, alias) => ({ type: 'state', common: { role, type, unit, write: !!write, ...(alias ? { alias: { id: alias } } : {}) } });
+    const ap = 'alias.0.Haus.EG.Waschküche.Trockner.Power';
+    const a = await start(baseConfig(), clock, x => {
+        x._putForeign(ap, st('value.power', 'number', 'W', false, 'shelly.0.plug1.Relay0.Power'), 0);
+        x._putForeign('alias.0.Haus.EG.Waschküche.Waschmaschine.Switch', st('switch', 'boolean', '', true, 'shelly.0.plug2.Relay0.Switch'));
+        x._putForeign('alias.0.Haus.EG.Garage.Tortaster.Switch', st('switch', 'boolean', '', true));
+        x._putForeign('shelly.0.plug1.Relay0.Power', st('value.power', 'number', 'W'), 0);
+        x._putForeign('shelly.0.plug1.Relay0.Energy', st('value.power.consumption', 'number', 'Wh'), 0);
+        x._putForeign('shelly.0.plug1.Relay0.Switch', st('switch', 'boolean', '', true), true);
+        x._putForeign('shelly.0.plug1.online', st('indicator.reachable', 'boolean'), true);
+        x._putForeign('javascript.0.Keller.Tumbler.Leistung', st('value.power', 'number', 'W'), 0);
+        x._putForeign('javascript.0.Keller.Steckdose.Switch', st('switch', 'boolean', '', true), true);
+    });
+    t.after(() => a.onUnload(() => {}));
+    const g = await a.guessDatapoints(ap);
+    assert.equal(g.energyId.id, 'shelly.0.plug1.Relay0.Energy');
+    assert.equal(g.switchId.id, 'shelly.0.plug1.Relay0.Switch'); // never the washer's or the garage's switch
+    assert.equal(g.reachId.id, 'shelly.0.plug1.online');
+    assert.match(await a.datapointHint({ field: 'switchId', powerId: ap, value: '' }), /^💡 gefunden: shelly\.0\.plug1\.Relay0\.Switch$/);
+    // nothing next to the power datapoint: say so instead of guessing
+    const none = await a.datapointHint({ field: 'switchId', powerId: 'javascript.0.Keller.Tumbler.Leistung', value: '' });
+    assert.match(none, /^ℹ️ Beim Leistungs-Datenpunkt nichts Passendes gefunden, bitte von Hand wählen\. /);
+    assert.deepEqual(await a.guessDatapoints('javascript.0.Keller.Tumbler.Leistung'), { energyId: null, switchId: null, reachId: null, pingId: null, offId: null });
+});
