@@ -828,6 +828,12 @@ Building, tests and the release process are described in [DEVELOPMENT.md](DEVELO
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- Decimal values can be typed into the power fields (W), the electricity price and the maximum pause: the admin's number
+  field deleted the decimal point while typing (0.7 became 7), these fields are now plain text fields; comma or point
+  both work
+
 ### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)

@@ -1262,11 +1262,12 @@
                             "attr": "_p_standbyPower",
                             "items": {
                                 "standbyPower": {
-                                    "type": "number",
+                                    "type": "text",
                                     "label": "Off below (W)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "trim": true
                                 },
                                 "_hint_standbyPower": {
                                     "type": "textSendTo",
@@ -1330,11 +1331,12 @@
                             "attr": "_p_startPower",
                             "items": {
                                 "startPower": {
-                                    "type": "number",
+                                    "type": "text",
                                     "label": "Start above (W)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "trim": true
                                 },
                                 "_hint_startPower": {
                                     "type": "textSendTo",
@@ -1460,14 +1462,14 @@
                             },
                             "items": {
                                 "maxPauseHours": {
-                                    "type": "number",
+                                    "type": "text",
                                     "label": "Max. pause (h)",
                                     "help": "longer pause = abort, 0 = unlimited",
                                     "default": 12,
-                                    "min": 0,
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "trim": true
                                 }
                             }
                         },
@@ -1513,11 +1515,12 @@
                             "attr": "_p_endPower",
                             "items": {
                                 "endPower": {
-                                    "type": "number",
+                                    "type": "text",
                                     "label": "End below (W)",
                                     "xs": 12,
                                     "sm": 12,
-                                    "md": 12
+                                    "md": 12,
+                                    "trim": true
                                 },
                                 "_hint_endPower": {
                                     "type": "textSendTo",
@@ -11745,16 +11748,15 @@
                             },
                             "items": {
                                 "pricePerKwh": {
-                                    "type": "number",
+                                    "type": "text",
                                     "label": "Electricity price per kWh",
                                     "help": "e.g. 0.30 (30 ct/kWh)",
-                                    "min": 0,
-                                    "step": 0.001,
                                     "xs": 12,
                                     "sm": 12,
                                     "md": 12,
                                     "lg": 12,
-                                    "xl": 12
+                                    "xl": 12,
+                                    "trim": true
                                 }
                             }
                         },
