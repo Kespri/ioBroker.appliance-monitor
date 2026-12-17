@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "appliance-monitor",
-    "version": "0.3.10",
+    "version": "0.3.11",
     "news": {
+      "0.3.11": {
+        "en": "Decimal values (0.7) can be typed into the power fields, electricity price and maximum pause (text fields); \"Off below\"/\"End below\" show ✅ instead of waiting for readings when the appliance drops to 0 W right after the end; clearer learning-run hint; README names the adapters each message service needs",
+        "de": "Dezimalwerte (0.7) lassen sich in Leistungsfelder, Strompreis und maximale Pause tippen (Textfelder); „Aus unter“/„Ende unter“ zeigen ✅ statt auf Messwerte zu warten, wenn das Gerät nach dem Ende direkt auf 0 W geht; klarerer Lernlauf-Hinweis; README nennt die Adapter, die jeder Nachrichtendienst braucht",
+        "ru": "Десятичные значения (0.7) можно вводить в поля мощности, цены и максимальной паузы (текстовые поля); «Выкл. ниже»/«Конец ниже» показывают ✅ вместо ожидания измерений, если прибор сразу после окончания падает до 0 Вт; понятнее подсказка обучающего прогона; README называет адаптеры для каждого сервиса сообщений",
+        "pt": "Valores decimais (0.7) podem ser digitados nos campos de potência, preço da eletricidade e pausa máxima (campos de texto); \"Desligado abaixo\"/\"Fim abaixo\" mostram ✅ em vez de esperar por leituras quando o aparelho cai para 0 W logo após o fim; dica da execução de aprendizagem mais clara; README indica os adaptadores de cada serviço de mensagens",
+        "nl": "Decimale waarden (0.7) kunnen in de vermogensvelden, stroomprijs en maximale pauze worden getypt (tekstvelden); \"Uit onder\"/\"Einde onder\" tonen ✅ in plaats van op metingen te wachten als het apparaat direct na het einde naar 0 W gaat; duidelijkere leerrun-hint; README noemt de adapters die elke berichtendienst nodig heeft",
+        "fr": "Les valeurs décimales (0.7) peuvent être saisies dans les champs de puissance, le prix de l'électricité et la pause maximale (champs texte) ; « Éteint en dessous »/« Fin en dessous » affichent ✅ au lieu d'attendre des mesures quand l'appareil tombe à 0 W juste après la fin ; indication d'apprentissage plus claire ; le README nomme les adaptateurs requis par chaque service de messages",
+        "it": "I valori decimali (0.7) si possono digitare nei campi di potenza, prezzo dell'energia e pausa massima (campi di testo); \"Spento sotto\"/\"Fine sotto\" mostrano ✅ invece di attendere letture quando l'apparecchio scende a 0 W subito dopo la fine; suggerimento della corsa di apprendimento più chiaro; il README indica gli adattatori necessari a ogni servizio di messaggi",
+        "es": "Los valores decimales (0.7) se pueden escribir en los campos de potencia, precio de la electricidad y pausa máxima (campos de texto); \"Apagado por debajo\"/\"Fin por debajo\" muestran ✅ en vez de esperar lecturas cuando el aparato cae a 0 W justo después del fin; aviso del ciclo de aprendizaje más claro; el README nombra los adaptadores que necesita cada servicio de mensajes",
+        "pl": "Wartości dziesiętne (0.7) można wpisywać w polach mocy, ceny prądu i maksymalnej pauzy (pola tekstowe); „Wył. poniżej”/„Koniec poniżej” pokazują ✅ zamiast czekać na pomiary, gdy urządzenie zaraz po końcu spada do 0 W; czytelniejsza wskazówka przebiegu uczącego; README wymienia adaptery potrzebne każdej usłudze wiadomości",
+        "uk": "Десяткові значення (0.7) можна вводити в поля потужності, ціни та максимальної паузи (текстові поля); «Вимк. нижче»/«Кінець нижче» показують ✅ замість очікування вимірювань, якщо прилад одразу після завершення падає до 0 Вт; зрозуміліша підказка навчального запуску; README називає адаптери для кожного сервісу повідомлень",
+        "zh-cn": "功率、电价和最长暂停字段可输入小数（0.7，文本字段）；设备在结束后立即降至 0 W 时，“低于则关机”/“低于则结束”显示 ✅ 而不再等待测量值；学习运行提示更清晰；README 列出各消息服务所需的适配器"
+      },
       "0.3.10": {
         "en": "Datapoint suggestions search only next to the power datapoint (its folder, one folder up with the device name) and follow aliases to their target; no more suggestions from other devices; compact mode allowed; type checking of the sources",
         "de": "Datenpunkt-Vorschläge suchen nur neben dem Leistungs-Datenpunkt (sein Ordner, ein Ordner höher mit dem Gerätenamen) und folgen Aliasen zu ihrem Ziel; keine Vorschläge fremder Geräte mehr; Kompaktmodus erlaubt; Typprüfung der Quellen",

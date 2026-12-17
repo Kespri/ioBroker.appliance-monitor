@@ -128,6 +128,20 @@ test('ranges: wait while runs or readings are missing', () => {
     assert.deepEqual(r2.endPower, { wait: true, runs: 3 });
 });
 
+test('ranges: appliance that drops to 0 W right after the end never collects readings – any value fits', () => {
+    // washer on a Shelly: 6 runs, 0 W while idle, "finished" ends within a minute, 5 readings of 0 W in total
+    const data = { ...A.emptyData(), idle: rep(0, 300), finished: rep(0, 5), pauses: rep(0, 6), durations: rep(7_500_000, 6) };
+    const r = A.ranges({ standbyPower: 10, startPower: 10, endPower: 4 }, data);
+    assert.equal(r.endPower.note, 'Gerät geht nach dem Ende direkt aus, jeder Wert passt');
+    assert.equal(r.standbyPower.note, r.endPower.note);
+    assert.equal(A.fieldInfo('washer', 'endPower', {}, null, r, 4), 'Standard: 4 · ✅ passt (6 Läufe, Gerät geht nach dem Ende direkt aus, jeder Wert passt)');
+    // no readings at all (off within the first minute) counts the same; below 3 runs still waits
+    assert.ok(A.ranges({ standbyPower: 10, startPower: 10, endPower: 4 }, { ...data, finished: [] }).endPower.note);
+    assert.deepEqual(A.ranges({ standbyPower: 10, startPower: 10, endPower: 4 }, { ...data, durations: rep(7_500_000, 2) }).endPower, { wait: true, runs: 2 });
+    // readings above standby after the end (dryer with anti-crease) take the normal path
+    assert.equal(A.ranges(dryer({ standbyPower: 2.5 }), dryerData()).endPower.note, undefined);
+});
+
 test('fieldInfo: ✅ inside the range, ℹ️ outside, ⏳ without data, suggestion first', () => {
     const r = A.ranges(dryer({ standbyPower: 2.5 }), dryerData());
     assert.equal(A.fieldInfo('dryer', 'endPower', {}, null, r, 15), 'Standard: 15 · ✅ passt (3 Läufe, sinnvoll 9–59 W)');

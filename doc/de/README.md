@@ -214,7 +214,9 @@ Anwesenheits-Datenpunkt lässt nur sprechen, wenn er true oder eine Zahl über 0
 
 ### Nachrichten und Empfänger
 
-Jeder Dienst hat eine Tabelle **Empfänger**. Pro Zeile geht eine eigene Nachricht hinaus. **Nur für Geräte** schränkt
+Jeder Dienst braucht den passenden ioBroker-Adapter mit einer laufenden Instanz: `whatsapp-cmb` für WhatsApp,
+`signal-cmb` für Signal, `telegram`, `email`, `pushover`, `discord`, `matrix-org`, `pushsafer`, `ntfy-client`.
+Die Instanz-Liste im Admin bleibt auf „kein“, bis dieser Adapter installiert ist. Jeder Dienst hat eine Tabelle **Empfänger**. Pro Zeile geht eine eigene Nachricht hinaus. **Nur für Geräte** schränkt
 eine Zeile auf einzelne Geräte ein („Alle“ = jedes Gerät); wird ein Gerät umbenannt, steht beim Start eine Warnung im Log.
 Der Name einer Zeile erscheint nur im Log und in den Schaltern `outputs.*`.
 
